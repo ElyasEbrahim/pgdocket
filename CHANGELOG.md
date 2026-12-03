@@ -2,6 +2,35 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-03
+
+### Measured (guarantees on 18 other deciders, #51)
+- **The question.** pgdocket's guarantees had been measured on one model (Jev) and two datasets.
+  - DecideSQL (Hassanzadeh, Vu & Subramanian, 2026) ships 1.0 million recorded decisions from 18 deciders: 3 decision models, 12 LLMs and 3 small models, on vehicle complaints, movie reviews and product reviews.
+  - From probabilities calibrated on 200 labels, it shows an expected precision, a recall estimate and count intervals.
+  - So: do pgdocket's guarantees hold on deciders and data it has never seen? Where DecideSQL's numbers miss, do pgdocket's hold, and at what cost?
+- **Measured** by `jevbench decidesql` (new), with no model call.
+  - **Design:** 269 cells (domain × question × decider × reference: the data's own labels, and DecideSQL's text reference), 500 draws each. Each draw gives each system 200 labels, drawn as that system is designed to draw them.
+  - **Whose code:** pgdocket's side calls `calibration.fit`, `estimate.ppi_share` and `betting.interval`. DecideSQL's stratified draw and Platt map were reimplemented from its source, since the study runs no downloaded code.
+  - **Data:** the Movies and Products labels were rebuilt from the sources DecideSQL names and checked against its text keys. All 9,800 Movies texts matched, and 9,458 of 9,460 Products texts.
+  - **Rule:** fixed in #51 before any decision was compared with a label.
+- **The thresholds held.**
+  - Precision and recall thresholds missed in 0.11 % and 0.34 % of draws, against a 5 % bound. The worst cell missed in 1.8 % and 4.8 %.
+  - When pgdocket certified a threshold, the accepted rows averaged 96.0 % precision.
+- **One cell's count intervals fell short, so the rule allows no claim.**
+  - `estimate`'s intervals held in 96.8 % of draws (the normal one in 95.2 %, betting in 99.3 %). In one cell they held in only 91.0 %, significantly below 95 %.
+  - That cell was an LLM whose errors were on 4.5 % of rows, 94 % of them false yeses. 200 labels held a median of 9 disagreements; with fewer, the interval held in 82 %.
+  - The floor of 10 labels each way counts labels, not the model's errors. The counts and rare-answers write-ups, `estimate`'s docstring and the READMEs now say so. Behaviour is unchanged.
+- **DecideSQL's numbers leave a gap.**
+  - Used as rules, its expected precision missed in 36.7 % of draws and its recall estimate in 36.1 %. Its whole-table count intervals held in 23.0 %.
+  - A quarter of the times its precision rule accepted rows, they were below 85 % precision.
+  - Its report presents these numbers as estimates, not guarantees.
+- **The cost.**
+  - pgdocket accepted 71 % as many rows as the best threshold could have, and dismissed 15 % as many.
+  - With 200 random labels it certified no threshold for questions answered yes on 13 % of rows or fewer, which includes every Vehicles question. There only 3.2 % of rows could be accepted anyway.
+  - On common questions it accepted 81 % of what was achievable.
+- **Docs.** [Guarantees on 18 other deciders](docs/phase1/deciders.md). REFERENCES cites DecideSQL, its study, and the data's sources.
+
 ## 2026-11-17
 
 ### Examined, not built (a sentence against claims, #50)

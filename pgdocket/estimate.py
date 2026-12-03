@@ -17,6 +17,10 @@ Validity needs the labelled rows to be a uniform random sample of the rows being
 The interval is a normal approximation: simulations show it holds (≈ 95 %) once the labels contain at least
 MIN_EACH_SIDE examples with and without the answer, and can fall well short with fewer (75 % at 5–9). Estimates
 below that are returned but marked `reliable = False`.
+The floor counts labels, not the model's disagreements with them, which drive the correction. Where those are rare
+and run one way it can fall short above the floor too. On DecideSQL's recorded decisions (#51), one LLM's errors
+were on 4.5 % of rows, 94 % of them false yeses; 200 labels held a median of 9 disagreements, and the interval held
+in 91 % of draws (95.2 % over all 269 cells).
 The SQL function docket.estimate() implements the same formulas; tests check they agree.
 """
 import math

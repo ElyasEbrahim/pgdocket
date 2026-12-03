@@ -1,0 +1,577 @@
+{
+ "commit": "96aaac7bb991dbd15639b513da44ed26457a3f33",
+ "draws": 500,
+ "labels": 200,
+ "target": 0.9,
+ "alpha": 0.05,
+ "verdict": {
+  "cells": 269,
+  "divisor": 269,
+  "per_cell_level": 0.00018587360594795541,
+  "pgdocket": {
+   "precision": {
+    "mean_miss": 0.001137546468401487,
+    "cells_significantly_above": [],
+    "holds": true
+   },
+   "recall": {
+    "mean_miss": 0.0033903345724907064,
+    "cells_significantly_above": [],
+    "holds": true
+   },
+   "counts": {
+    "mean_coverage": 0.9681635687732342,
+    "cells_significantly_below": [
+     "products/positive/llama-4-maverick-8shot/text"
+    ],
+    "holds": false
+   }
+  },
+  "guarantees_hold": false,
+  "decidesql": {
+   "precision_mean_miss": 0.3671598513011153,
+   "recall_mean_miss": 0.36063940520446097,
+   "counts_mean_coverage": 0.2296728624535316,
+   "gap": true
+  },
+  "cost": {
+   "pg": {
+    "accept": 0.14612900241674354,
+    "dismiss": 0.09721904580328489,
+    "accept_of_achievable": 0.7114286485029024,
+    "dismiss_of_achievable": 0.1491345291349843
+   },
+   "ds": {
+    "accept": 0.20043258419820373,
+    "dismiss": 0.633391805035639,
+    "accept_of_achievable": 0.9758054878484125,
+    "dismiss_of_achievable": 0.9716263703418915
+   },
+   "achievable": {
+    "accept": 0.20540218997962853,
+    "dismiss": 0.6518882405515238
+   }
+  }
+ },
+ "notes": {
+  "sources": {
+   "movies": {
+    "items": 9800,
+    "matched": 9800,
+    "no review": 0,
+    "text differs": 0
+   },
+   "products": {
+    "items": 9460,
+    "matched": 9458,
+    "labels disagree": 2,
+    "no review": 0
+   }
+  },
+  "refused": {
+   "vehicles": 182,
+   "movies": 55,
+   "products": 74
+  },
+  "unlabelled": {
+   "vehicles/data": 0,
+   "vehicles/text": 0,
+   "movies/data": 0,
+   "movies/text": 0,
+   "products/data": 68,
+   "products/text": 0
+  }
+ },
+ "diagnostics": {
+  "pg": {
+   "accept_claims": 0.22087732342007435,
+   "dismiss_claims": 0.2895167286245353,
+   "accept_miss_when_claiming": 0.005150127911673623,
+   "accept_short_by_5_points": 0.0,
+   "accept_mean_precision": 0.9602072156426595,
+   "dismiss_miss_when_claiming": 0.011710323574730355,
+   "dismiss_short_by_5_points": 0.00043656908063687726,
+   "dismiss_mean_recall": 0.9639306493668585,
+   "count_too_high": 0.016743494423791822,
+   "count_too_low": 0.015092936802973978,
+   "count_none": 0.0,
+   "cover_by_method": {
+    "normal": 0.951505412509187,
+    "betting": 0.9928259225789794
+   },
+   "draws_by_method": {
+    "normal": 80277,
+    "betting": 54223
+   },
+   "never_certified": {
+    "cells": 200,
+    "by_domain": {
+     "vehicles": 165,
+     "movies": 1,
+     "products": 34
+    },
+    "max_yes_share": 0.5089795918367347
+   },
+   "certified_somewhere": {
+    "cells": 69,
+    "min_yes_share": 0.5086841029832447
+   }
+  },
+  "ds": {
+   "accept_claims": 0.8003197026022305,
+   "dismiss_claims": 0.9236877323420074,
+   "accept_miss_when_claiming": 0.45876647808032106,
+   "accept_short_by_5_points": 0.2572949471865333,
+   "accept_mean_precision": 0.8701389308405714,
+   "dismiss_miss_when_claiming": 0.3904343346534016,
+   "dismiss_short_by_5_points": 0.18305483112785345,
+   "dismiss_mean_recall": 0.9003718367883353,
+   "count_too_high": 0.38537546468401485,
+   "count_too_low": 0.3849516728624535,
+   "count_none": 0.0,
+   "cover_by_method": {
+    "normal": 0.2311561926863046,
+    "no map": 0.013114754098360656
+   },
+   "draws_by_method": {
+    "normal": 133585,
+    "no map": 915
+   }
+  }
+ },
+ "examined": {
+  "products/positive/llama-4-maverick-8shot/text": {
+   "rows": 9460,
+   "yes": 0.7427061310782241,
+   "disagree": 0.04482029598308668,
+   "disagree_false_yes": 0.9363207547169812,
+   "labelled_disagreements": {
+    "min": 2,
+    "median": 9,
+    "max": 20
+   },
+   "cover_below_median": 0.8208333333333333,
+   "cover_at_or_above_median": 0.9923076923076923,
+   "misses": {
+    "too high": 43,
+    "too low": 2
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "movies/positive/llama-3.1-405b-token/data": {
+   "rows": 9800,
+   "yes": 0.658469387755102,
+   "disagree": 0.08918367346938776,
+   "disagree_false_yes": 0.16704805491990846,
+   "labelled_disagreements": {
+    "min": 5,
+    "median": 18,
+    "max": 33
+   },
+   "cover_below_median": 0.915929203539823,
+   "cover_at_or_above_median": 0.9197080291970803,
+   "misses": {
+    "too high": 20,
+    "too low": 21
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "movies/positive/nli-bart/text": {
+   "rows": 9800,
+   "yes": 0.5089795918367347,
+   "disagree": 0.1739795918367347,
+   "disagree_false_yes": 0.5788856304985337,
+   "labelled_disagreements": {
+    "min": 19,
+    "median": 35,
+    "max": 53
+   },
+   "cover_below_median": 0.926829268292683,
+   "cover_at_or_above_median": 0.9133858267716536,
+   "misses": {
+    "too high": 22,
+    "too low": 18
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "products/negative/pplx-flash/text": {
+   "rows": 9460,
+   "yes": 0.12959830866807612,
+   "disagree": 0.04048625792811839,
+   "disagree_false_yes": 0.9451697127937336,
+   "labelled_disagreements": {
+    "min": 2,
+    "median": 8,
+    "max": 18
+   },
+   "cover_below_median": 0.897196261682243,
+   "cover_at_or_above_median": 0.9405594405594405,
+   "misses": {
+    "too high": 20,
+    "too low": 19
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "products/negative/gpt-oss-120b/text": {
+   "rows": 9460,
+   "yes": 0.12959830866807612,
+   "disagree": 0.04376321353065539,
+   "disagree_false_yes": 0.966183574879227,
+   "labelled_disagreements": {
+    "min": 1,
+    "median": 9,
+    "max": 20
+   },
+   "cover_below_median": 0.9116465863453815,
+   "cover_at_or_above_median": 0.9362549800796812,
+   "misses": {
+    "too high": 20,
+    "too low": 18
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "products/positive/elephant-1/data": {
+   "rows": 9458,
+   "yes": 0.8036582787058575,
+   "disagree": 0.060900824698667796,
+   "disagree_false_yes": 0.2013888888888889,
+   "labelled_disagreements": {
+    "min": 2,
+    "median": 12,
+    "max": 26
+   },
+   "cover_below_median": 0.9402985074626866,
+   "cover_at_or_above_median": 0.9163879598662207,
+   "misses": {
+    "too high": 24,
+    "too low": 13
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "movies/positive/nli-bart/data": {
+   "rows": 9800,
+   "yes": 0.658469387755102,
+   "disagree": 0.19,
+   "disagree_false_yes": 0.17883995703544575,
+   "labelled_disagreements": {
+    "min": 21,
+    "median": 38,
+    "max": 53
+   },
+   "cover_below_median": 0.9251101321585903,
+   "cover_at_or_above_median": 0.9304029304029304,
+   "misses": {
+    "too high": 20,
+    "too low": 16
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "products/negative/gpt-oss-120b-8shot/text": {
+   "rows": 9459,
+   "yes": 0.12950629030552913,
+   "disagree": 0.04355640131092082,
+   "disagree_false_yes": 0.970873786407767,
+   "labelled_disagreements": {
+    "min": 1,
+    "median": 8,
+    "max": 21
+   },
+   "cover_below_median": 0.8810810810810811,
+   "cover_at_or_above_median": 0.9555555555555556,
+   "misses": {
+    "too high": 20,
+    "too low": 16
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "products/negative/nli-bart/text": {
+   "rows": 9460,
+   "yes": 0.12959830866807612,
+   "disagree": 0.20274841437632135,
+   "disagree_false_yes": 0.9551616266944735,
+   "labelled_disagreements": {
+    "min": 25,
+    "median": 40,
+    "max": 62
+   },
+   "cover_below_median": 0.920704845814978,
+   "cover_at_or_above_median": 0.9340659340659341,
+   "misses": {
+    "too high": 12,
+    "too low": 24
+   },
+   "methods": {
+    "normal": 500
+   }
+  },
+  "products/positive/llama-3.1-405b-token/text": {
+   "rows": 9460,
+   "yes": 0.7427061310782241,
+   "disagree": 0.040697674418604654,
+   "disagree_false_yes": 0.9584415584415584,
+   "labelled_disagreements": {
+    "min": 1,
+    "median": 8,
+    "max": 16
+   },
+   "cover_below_median": 0.8634361233480177,
+   "cover_at_or_above_median": 0.9816849816849816,
+   "misses": {
+    "too high": 32,
+    "too low": 4
+   },
+   "methods": {
+    "normal": 500
+   }
+  }
+ },
+ "breakdown": {
+  "domain": {
+   "movies": {
+    "cells": 36,
+    "achievable_accept": 0.5631702223087974,
+    "achievable_dismiss": 0.42041119704612195,
+    "pg": {
+     "acc_miss": 0.004944444444444444,
+     "dis_miss": 0.0165,
+     "coverage": 0.9483333333333334,
+     "acc_claims": 0.7355555555555555,
+     "dis_claims": 0.9692777777777777,
+     "accept": 0.38483128392221966,
+     "dismiss": 0.3488000295406086,
+     "width": 0.0881312688750814
+    },
+    "ds": {
+     "acc_miss": 0.3108333333333333,
+     "dis_miss": 0.2752777777777778,
+     "coverage": 0.2178888888888889,
+     "acc_claims": 0.9799444444444444,
+     "dis_claims": 0.9775555555555555,
+     "accept": 0.5339096079981694,
+     "dismiss": 0.3993189816465055,
+     "width": 0.010783941225062543
+    }
+   },
+   "products": {
+    "cells": 68,
+    "achievable_accept": 0.4548643796684404,
+    "achievable_dismiss": 0.520214111016043,
+    "pg": {
+     "acc_miss": 0.0018823529411764706,
+     "dis_miss": 0.004411764705882353,
+     "coverage": 0.9442058823529412,
+     "acc_claims": 0.4843529411764706,
+     "dis_claims": 0.6201470588235294,
+     "accept": 0.37433493277800156,
+     "dismiss": 0.19020690016290578,
+     "width": 0.062459639631301106
+    },
+    "ds": {
+     "acc_miss": 0.27635294117647063,
+     "dis_miss": 0.296,
+     "coverage": 0.22167647058823528,
+     "acc_claims": 0.9263529411764706,
+     "dis_claims": 0.9910588235294117,
+     "accept": 0.4467336302122229,
+     "dismiss": 0.5236082729718748,
+     "width": 0.0075455949782918565
+    }
+   },
+   "vehicles": {
+    "cells": 165,
+    "achievable_accept": 0.024535050205754087,
+    "achievable_dismiss": 0.7566580246400522,
+    "pg": {
+     "acc_miss": 0.0,
+     "dis_miss": 0.0001090909090909091,
+     "coverage": 0.9823636363636364,
+     "acc_claims": 0.0,
+     "dis_claims": 0.004945454545454545,
+     "accept": 0.0,
+     "dismiss": 0.004006382100267447,
+     "width": 0.05856370326617495
+    },
+    "ds": {
+     "acc_miss": 0.4168727272727273,
+     "dis_miss": 0.4059030303030303,
+     "coverage": 0.2355393939393939,
+     "acc_claims": 0.7091878787878788,
+     "dis_claims": 0.884169696969697,
+     "accept": 0.026168075193645748,
+     "dismiss": 0.729706361534698,
+     "width": 0.0046656468999191165
+    }
+   }
+  },
+  "family": {
+   "decision model": {
+    "cells": 63,
+    "achievable_accept": 0.17594019394367114,
+    "achievable_dismiss": 0.8126000128800354,
+    "pg": {
+     "acc_miss": 0.0008888888888888889,
+     "dis_miss": 0.0031746031746031746,
+     "coverage": 0.972031746031746,
+     "acc_claims": 0.1807936507936508,
+     "dis_claims": 0.21879365079365082,
+     "accept": 0.12011003133491896,
+     "dismiss": 0.07931343583157946,
+     "width": 0.05906852068371074
+    },
+    "ds": {
+     "acc_miss": 0.5225079365079365,
+     "dis_miss": 0.5151111111111111,
+     "coverage": 0.236984126984127,
+     "acc_claims": 0.9390793650793651,
+     "dis_claims": 1.0,
+     "accept": 0.1772951963667326,
+     "dismiss": 0.7827747167039627,
+     "width": 0.005134200109527201
+    }
+   },
+   "hosted LLM": {
+    "cells": 56,
+    "achievable_accept": 0.23176526483491422,
+    "achievable_dismiss": 0.5741180619272447,
+    "pg": {
+     "acc_miss": 0.001392857142857143,
+     "dis_miss": 0.0032142857142857142,
+     "coverage": 0.9710714285714285,
+     "acc_claims": 0.2624642857142857,
+     "dis_claims": 0.30289285714285713,
+     "accept": 0.17516984716473644,
+     "dismiss": 0.10775735321345224,
+     "width": 0.06101899090170481
+    },
+    "ds": {
+     "acc_miss": 0.29582142857142857,
+     "dis_miss": 0.3058214285714286,
+     "coverage": 0.21021428571428571,
+     "acc_claims": 0.7738214285714287,
+     "dis_claims": 0.7901785714285714,
+     "accept": 0.22153773657475703,
+     "dismiss": 0.5715349854667293,
+     "width": 0.005705085444679104
+    }
+   },
+   "open LLM": {
+    "cells": 108,
+    "achievable_accept": 0.2128492899252322,
+    "achievable_dismiss": 0.6465747115397217,
+    "pg": {
+     "acc_miss": 0.0006481481481481482,
+     "dis_miss": 0.001962962962962963,
+     "coverage": 0.9654074074074074,
+     "acc_claims": 0.24944444444444447,
+     "dis_claims": 0.30996296296296294,
+     "accept": 0.1621270922337147,
+     "dismiss": 0.10498385443058711,
+     "width": 0.06304113399152202
+    },
+    "ds": {
+     "acc_miss": 0.27135185185185184,
+     "dis_miss": 0.23488888888888887,
+     "coverage": 0.23246296296296298,
+     "acc_claims": 0.7573333333333333,
+     "dis_claims": 0.921074074074074,
+     "accept": 0.20631562937112097,
+     "dismiss": 0.6147169952309921,
+     "width": 0.0061274486729986045
+    }
+   },
+   "small model": {
+    "cells": 42,
+    "achievable_accept": 0.19529473198544095,
+    "achievable_dismiss": 0.5281775138738583,
+    "pg": {
+     "acc_miss": 0.002428571428571429,
+     "dis_miss": 0.007619047619047619,
+     "coverage": 0.9655714285714286,
+     "acc_claims": 0.1520952380952381,
+     "dis_claims": 0.3251904761904762,
+     "accept": 0.1052983874651831,
+     "dismiss": 0.09005973345803323,
+     "width": 0.07467070115944405
+    },
+    "ds": {
+     "acc_miss": 0.4756190476190476,
+     "dis_miss": 0.5253809523809524,
+     "coverage": 0.23747619047619048,
+     "acc_claims": 0.7380476190476191,
+     "dis_claims": 0.993952380952381,
+     "accept": 0.19187063233202842,
+     "dismiss": 0.5398141364560293,
+     "width": 0.008725005538729982
+    }
+   }
+  },
+  "ref": {
+   "data": {
+    "cells": 139,
+    "achievable_accept": 0.2082371417803484,
+    "achievable_dismiss": 0.553941669656626,
+    "pg": {
+     "acc_miss": 0.00120863309352518,
+     "dis_miss": 0.0029640287769784174,
+     "coverage": 0.9682302158273381,
+     "acc_claims": 0.2362302158273381,
+     "dis_claims": 0.2707625899280576,
+     "accept": 0.1662992556516847,
+     "dismiss": 0.07629995107643991,
+     "width": 0.06578185218572971
+    },
+    "ds": {
+     "acc_miss": 0.3451942446043165,
+     "dis_miss": 0.43080575539568344,
+     "coverage": 0.2349496402877698,
+     "acc_claims": 0.733956834532374,
+     "dis_claims": 0.8664604316546762,
+     "accept": 0.20461069250548103,
+     "dismiss": 0.5381106679842363,
+     "width": 0.0070964553260764555
+    }
+   },
+   "text": {
+    "cells": 130,
+    "achievable_accept": 0.20237097228501266,
+    "achievable_dismiss": 0.7566157278929917,
+    "pg": {
+     "acc_miss": 0.0010615384615384616,
+     "dis_miss": 0.0038461538461538464,
+     "coverage": 0.9680923076923077,
+     "acc_claims": 0.20446153846153847,
+     "dis_claims": 0.30956923076923076,
+     "accept": 0.12456234703476798,
+     "dismiss": 0.11958638554968065,
+     "width": 0.06107165199641418
+    },
+    "ds": {
+     "acc_miss": 0.39064615384615387,
+     "dis_miss": 0.28561538461538466,
+     "coverage": 0.22403076923076923,
+     "acc_claims": 0.8712769230769232,
+     "dis_claims": 0.984876923076923,
+     "accept": 0.19596522223888416,
+     "dismiss": 0.7352693284982924,
+     "width": 0.005267283006062498
+    }
+   }
+  }
+ }
+}

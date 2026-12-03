@@ -70,5 +70,9 @@ Each row reports:
 - **Validity needs random labels.** If the labelled rows were chosen because they were hard, recent or interesting, the interval can be wrong. That's why `manual` labels are excluded by default.
 - **The interval is a normal approximation.** It needs about 10 labelled rows with *and* without the answer. For rare answers that means more labels overall. Stratified sampling, which over-samples rare answers and weights them back, is the next improvement.
 - **Built since:** below that floor, a betting interval valid at any number of labels (#30), given by `docket.estimate()` in SQL too (#32). On these 300 issues it gives every rare SIG an interval that holds its true count, instrumentation's included. See [rare answers](rare-answers.md).
+- **The floor counts labels, not the model's errors (#51).** The correction comes from the labelled rows where the model and the label disagree. When those are rare and run one way, the normal interval can fall short even above the floor.
+  - Example: on DecideSQL's recorded decisions, one LLM disagreed with the reference on 4.5 % of rows, 94 % of them false yeses.
+  - 200 labels held a median of 9 disagreements, and the interval held in 91 % of draws (82 % with fewer than 9), not 95 %.
+  - Over 269 cells the normal interval held in 95.2 % of 80,277 draws. Only this cell fell significantly short. See [other deciders](deciders.md#where-estimate-fell-short-the-models-errors-were-rare-and-ran-one-way).
 - **It counts judged rows only.** Rows still `pending` in the scope are reported, not estimated.
 - **A `--where` scope uses only the labels inside it,** so a narrow scope needs its own labels.

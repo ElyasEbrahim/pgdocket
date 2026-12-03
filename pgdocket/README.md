@@ -160,6 +160,10 @@ SELECT answer, model_count, estimate, ci_low, ci_high, reliable, method FROM doc
 - **Only labels drawn at random count.** `--sample N` records labels as random, and so does a CSV imported with `--random`. Everything else needs `--include-manual`.
 - **Below 10 labelled rows with or without an answer, the interval is by betting,** marked `(betting)`. It is valid at any number of labels, so a rare answer gets an interval long before the usual one could be trusted, even with no labelled example of it. On the 300 Kubernetes issues of the live replay, all seven rare SIGs' intervals hold their true counts. `docket.estimate()` in SQL gives the same interval with `method = 'betting'` (#32), so every SQL client gets it. See [docs/phase1/rare-answers.md](../docs/phase1/rare-answers.md).
 - **Validation:** coverage tests run in CI, and on 500 real Kubernetes issues the intervals held 98–100 % when reliable and were 30–50 % narrower than labels alone. See [docs/phase1/counts.md](../docs/phase1/counts.md).
+- **On 18 other deciders** (DecideSQL's recorded decisions, 269 cells, 200 labels each), the intervals held in 96.8 % of draws.
+  - The usual interval held in 95.2 % of its draws, and betting in 99.3 %.
+  - One cell fell to 91 %. Its model's errors were rare (4.5 % of rows) and nearly all false yeses, so 200 labels held few of them. The floor counts labels, not the model's errors.
+  - See [docs/phase1/deciders.md](../docs/phase1/deciders.md).
 
 ## Shares by group
 

@@ -6,6 +6,8 @@ PPI++'s interval, estimate ± z·se, rests on the central limit theorem. It hold
 - an answer on 1.8 % of rows needs about 550 labels before the interval can be trusted, whatever precision was asked for;
 - below the floor the normal interval is often wrong. On real answers at 50–200 labels it held the truth in 28–98 % of draws (median 87 %), not 95 %.
 
+The floor counts labels with and without the answer, not the labelled rows where the model is wrong. When the model's errors are rare and run one way, it can pass the floor with only a few of them. On DecideSQL's recorded decisions, a cell with errors on 4.5 % of rows held a median of 9 disagreements in 200 labels, and its normal interval held in 91 % of draws (#51, [other deciders](deciders.md)).
+
 ## What pgdocket does
 
 Below the floor, `estimate` and `estimate --by` give a **betting interval** instead, marked `(betting)`. So does `docket.estimate()` in SQL, with `method = 'betting'` (#32). Here it is on the 300 Kubernetes issues of the live replay, judged by Jev, with 80 labels drawn at random:

@@ -2,7 +2,7 @@
 
 Every source pgdocket builds on, applies or measures itself against, grouped by the feature it shaped. Each entry says where it is used. Titles and authors of arXiv papers were checked against arXiv's metadata when they were added (most on 2026-10-27); venues are given where the paper or its arXiv record states one.
 
-[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
+[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
 
 ## At a glance
 
@@ -22,6 +22,7 @@ The work behind each feature; details and links in the sections below.
 | [Audits](#audits) (`audit`) | Harmful-shift tracking (Podkopaev & Ramdas, 2022) with betting e-processes (Waudby-Smith & Ramdas, 2024) and Ville's inequality. Prediction-powered audits (Zhang et al., 2026; Csillag et al., 2025) examined and not built (#41). |
 | [Rows that steer the model](#rows-that-steer-the-model) (`check --steer`, `--untrusted`, `--harden`) | The attacks reported by Datadog Security Labs, Check Point and HiddenLayer (2026) and by Wu & Lim (2026). Erase-and-check (Kumar et al., 2024), the vote of structured ablation for keep-one (Levine & Feizi, 2020), and spotlighting (Hines et al., 2024). Adaptive attacks (Nasr et al., 2025), the reason #49 let an author try again; bias-aware prompting (Yin et al., 2026), the basis of #50's sentence against claims. |
 | [Other backends](#other-backends) (`check --backend URL`, `jevbench backends`) | Laya (Convai Innovations, 2026), open weights, run locally and measured against Jev on the same labels. Earlier comparisons of the two reviewed their published specifications (dos Santos Barbosa, 2026). |
+| [Other deciders](#other-deciders) (`jevbench decidesql`) | DecideSQL's 1.0 million recorded decisions from 18 deciders (Hassanzadeh, Vu & Subramanian, 2026). pgdocket's thresholds and counts were replayed on them, and compared with the numbers DecideSQL shows from its own calibration: Platt scaling on labels stratified by score. |
 | [Design](#built-on) | pg-jev (realZachi) and TypeSafe's Jev, which pgdocket builds on. winkrun's list of pg-jev caveats (4 October 2026) shaped the design. |
 
 ## Built on
@@ -35,6 +36,10 @@ The work behind each feature; details and links in the sections below.
 
 - **CFPB Consumer Complaint Database.** [consumerfinance.gov](https://www.consumerfinance.gov/data-research/consumer-complaints/). The bureau stopped publishing narratives in August 2026 ([American Banker](https://americanbanker.com/news/cfpb-will-no-longer-publish-consumer-complaint-narratives), [Sheppard Mullin](https://www.sheppard.com/insights/blogs/cfpb-stops-publishing-consumer-complaint-narratives-and-visualizations)). The 2,000 narratives used here come from a [CC0 mirror on Hugging Face](https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints). Used in Phase 0 ([findings](docs/phase0/FINDINGS-jev-1.13.md)), `check`, recall targets, drift and audits; the consumer's state, from the same source shard, groups them by region for [shares by group](docs/phase1/groups.md), and the complaints in that shard that carry each narrative word for word give the join for [weighted shares](docs/phase1/weights.md). Three stored sets of answers to the same complaints (Jev one row and 20 rows per request, Laya) compare models for [several models](docs/phase1/models.md), by region for [several models by group](docs/phase1/models.md#by-group), and over the complaints that carry the texts for [several models, weighted](docs/phase1/models.md#weighted-shares).
 - **Kubernetes issues.** Public issues of [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes), with the SIG and kind labels its maintainers applied, fetched with the GitHub CLI (`jevbench.ghissues`). Used in the [triage study](docs/phase1/kubernetes-triage.md) and every Phase 1 evaluation.
+- **DecideBench**, DecideSQL's three datasets, through [decidesql/decide-sql](https://github.com/decidesql/decide-sql) at commit `96aaac7`. Not redistributed here. Used in [guarantees on 18 other deciders](docs/phase1/deciders.md) (#51). The data's own labels come from three sources:
+  - *Vehicles.* NHTSA Office of Defects Investigation, consumer complaints received 2020–2024 ([static.nhtsa.gov/odi/ffdd/cmpl](https://static.nhtsa.gov/odi/ffdd/cmpl/)), public data. The labels are the complaint form and the component codes.
+  - *Movies.* Rotten Tomatoes critic reviews: the Kaggle dataset [andrezaza/clapper-massive-rotten-tomatoes-movies-and-reviews](https://www.kaggle.com/datasets/andrezaza/clapper-massive-rotten-tomatoes-movies-and-reviews), version 4 (Andrea Villa). Kaggle lists it as CC0, but the reviews belong to their critics. It is used as in SemBench's Movie scenario: Lao, J., Zimmerer, A., Ovcharenko, O., Cong, T., Russo, M., Vitagliano, G., Cochez, M., Özcan, F., Gupta, G., Hottelier, T., Jagadish, H. V., Kissel, K., Schelter, S., Kipf, A. & Trummer, I. (2025). *SemBench: A Benchmark for Semantic Query Processing Engines.* VLDB 2026. [arXiv:2511.01716](https://arxiv.org/abs/2511.01716). The label is the critic's verdict.
+  - *Products.* Amazon Reviews 2023 (McAuley Lab), Electronics, the first 250,000 lines: Hou, Y., Li, J., Fu, X., He, Z., Yan, A., Chen, X. & McAuley, J. (2024). *Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders.* ACL 2026. [arXiv:2403.03952](https://arxiv.org/abs/2403.03952). The label is the star rating.
 
 ## Thresholds and calibration
 
@@ -180,6 +185,16 @@ The work behind each feature; details and links in the sections below.
 - Convai Innovations (2026). *Laya*, version 0.4.16: a decision model with open weights that serves `/v1/systemone`. [convaiinnovations/laya](https://huggingface.co/convaiinnovations/laya) on Hugging Face (Apache-2.0) · [NandhaKishorM/laya](https://github.com/NandhaKishorM/laya) · [laya on PyPI](https://pypi.org/project/laya/0.4.16/) · [documentation](https://nandhakishorm.github.io/laya/). The second backend measured; the comparison tests its README's statements on zero-shot accuracy and checkpoint routing.
 - dos Santos Barbosa, J. A. (2026), listed under [Jev in applied studies](#jev-in-applied-studies), reviews the published specifications of Jev and Laya; the comparison measures both on the same labelled rows.
 - Ratner, N., Levine, Y., Belinkov, Y., Ram, O., Magar, I., Abend, O., Karpas, E., Shashua, A., Leyton-Brown, K. & Shoham, Y. (2023). *Parallel Context Windows for Large Language Models.* ACL 2023. [arXiv:2212.10947](https://arxiv.org/abs/2212.10947). The idea behind the order-free option layout Laya describes for checkpoints trained with it; its published checkpoints don't use it, and the comparison measures their order sensitivity.
+
+## Other deciders
+
+*`jevbench decidesql` ([guarantees on 18 other deciders](docs/phase1/deciders.md), #51).*
+
+- Hassanzadeh, O., Vu, L. & Subramanian, D. (2026). *DecideSQL: Probabilistic Semantic Query Processing with Decision Models.* [arXiv:2612.00962](https://arxiv.org/abs/2612.00962) · [decidesql/decide-sql](https://github.com/decidesql/decide-sql) (Apache-2.0), commit `96aaac7`. #51 replays and compares several of its parts:
+  - its recorded decisions and references;
+  - its stratified label draw and Platt map, reimplemented from its source;
+  - the numbers it shows next to answers: expected precision, recall estimate and count intervals. Its §8.3 calls these optimistic.
+- Hassanzadeh, O., Vu, L. & Subramanian, D. (2026). *Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models.* [arXiv:2612.00949](https://arxiv.org/abs/2612.00949). The study behind the recorded decisions: 18 deciders, with 200 calibration labels per predicate.
 
 ## Jev in applied studies
 

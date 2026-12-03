@@ -36,6 +36,7 @@
   steeradapt  an author who tries again: K tries against both defences (real Jev calls, capped at $0.40)
   steerclaims a sentence that tells the model to doubt the author's own conclusions (real Jev calls, capped at $0.50)
   backends    Jev and Laya on the same labelled rows, from the stored check reports (no API calls)
+  decidesql   pgdocket's guarantees on DecideSQL's 18 deciders, against its own numbers (recorded decisions, no API calls)
 """
 import argparse
 import json
@@ -129,6 +130,11 @@ def main(argv=None):
     sub.add_parser("auditvalidate")
     sub.add_parser("stratvalidate")
     sub.add_parser("backends")
+    dq = sub.add_parser("decidesql")
+    dq.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources")
+    dq.add_argument("--draws", type=int, default=500, help="draws per cell (500 in issue #51)")
+    dq.add_argument("--workers", type=int, help="processes (default: one per CPU)")
+    dq.add_argument("--check", action="store_true", help="load and check the data and count the cells; compare nothing")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -280,6 +286,10 @@ def main(argv=None):
     elif args.cmd == "backends":
         from . import backends
         print("report:", backends.run() + "/report.md")
+    elif args.cmd == "decidesql":
+        from . import decidesql
+        out = decidesql.run(args.data, args.draws, args.workers, args.check)
+        print(json.dumps(out, indent=2) if args.check else "report: " + out + "/report.md")
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")
