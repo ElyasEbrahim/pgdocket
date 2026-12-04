@@ -159,10 +159,12 @@ SELECT answer, model_count, estimate, ci_low, ci_high, reliable, method FROM doc
 
 - **Only labels drawn at random count.** `--sample N` records labels as random, and so does a CSV imported with `--random`. Everything else needs `--include-manual`.
 - **Below 10 labelled rows with or without an answer, the interval is by betting,** marked `(betting)`. It is valid at any number of labels, so a rare answer gets an interval long before the usual one could be trusted, even with no labelled example of it. On the 300 Kubernetes issues of the live replay, all seven rare SIGs' intervals hold their true counts. `docket.estimate()` in SQL gives the same interval with `method = 'betting'` (#32), so every SQL client gets it. See [docs/phase1/rare-answers.md](../docs/phase1/rare-answers.md).
-- **Validation:** coverage tests run in CI, and on 500 real Kubernetes issues the intervals held 98–100 % when reliable and were 30–50 % narrower than labels alone. See [docs/phase1/counts.md](../docs/phase1/counts.md).
+- **Below 5 labelled rows where the model's answer and the label disagree, too** (#52). The usual interval's correction is made of those rows; with fewer, it rests on too few of the model's errors. `docket.estimate()` returns the count as `disagreements`.
+- **Validation:** coverage tests run in CI, and on 500 real Kubernetes issues the intervals held 98–100 % when reliable and were 30–50 % narrower than labels alone. Jev is so accurate there that at 50–100 labels its common answers often hold fewer than 5 disagreements (#52), and get the betting interval instead, up to 1.9 times wider. See [docs/phase1/counts.md](../docs/phase1/counts.md).
 - **On 18 other deciders** (DecideSQL's recorded decisions, 269 cells, 200 labels each), the intervals held in 96.8 % of draws.
   - The usual interval held in 95.2 % of its draws, and betting in 99.3 %.
   - One cell fell to 91 %. Its model's errors were rare (4.5 % of rows) and nearly all false yeses, so 200 labels held few of them. The floor counts labels, not the model's errors.
+  - Since #52, a second floor of 5 disagreements sends such draws to betting. That cell then held in 95.0 %.
   - See [docs/phase1/deciders.md](../docs/phase1/deciders.md).
 
 ## Shares by group
@@ -174,9 +176,9 @@ pgdocket estimate complaints --by region --answer "debt collection" --target 0.0
 pgdocket label complaints --csv next.csv --stratified region     # once people have filled in `label`
 ```
 
-Labels imported with `--stratified region` count for `--by region` only: they are a random sample of their group, not of the table. On 2,000 CFPB complaints, drawing labels within groups needed 24–64 % fewer than drawing them across the table for every group to reach ± 5 points. See [docs/phase1/groups.md](../docs/phase1/groups.md).
+Labels imported with `--stratified region` count for `--by region` only: they are a random sample of their group, not of the table. On 2,000 CFPB complaints, drawing labels within groups needed 36–66 % fewer than drawing them across the table for every group to reach ± 5 points (re-measured in #52). See [docs/phase1/groups.md](../docs/phase1/groups.md).
 
-Groups below the floor get a betting interval too, and `--target` plans each group on whichever reaches the target with fewer labels: the usual interval, which needs 10 labelled rows each way, or betting, which needs none. For every region and year to reach ± 5 points, that took 64–71 % fewer labels for an answer on 1.8 % of complaints, and 34–39 % fewer for one on 5.5 %.
+Groups below the floor get a betting interval too, and `--target` plans each group on whichever reaches the target with fewer labels: the usual interval, which needs 10 labelled rows each way and 5 disagreements, or betting, which needs none. For every region and year to reach ± 5 points, that took 65–72 % fewer labels for an answer on 1.8 % of complaints, and 37–55 % fewer for one on 5.5 %.
 
 ## Weighted shares
 

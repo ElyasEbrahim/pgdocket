@@ -270,3 +270,33 @@ def test_a_group_below_the_floor_asks_for_the_rows_it_still_misses():
     floor = groups.plan([g], 0.03, Z, bet=False)["groups"][0]
     p_hat = g["est"]["theta"] if g["est"] else 8 / 229
     assert floor["need"] >= 229 + math.ceil(2 / min(p_hat, 1 - p_hat)) or floor["kind"] == "exact"
+
+
+def test_disagreements_come_from_the_sums_and_only_without_weights():
+    rng = np.random.default_rng(5)
+    f, y, lab = _sample(rng, 400, 0.4, 0.9, 120)
+    s = _group("g", f, y, lab)
+    assert groups.disagreements(s) == int((f != y)[lab].sum())
+    w = groups.sums("g", rng.uniform(1, 3, 400), f, y, lab, lab)
+    assert groups.disagreements(w) is None
+
+
+def test_a_group_short_of_disagreements_gets_betting_and_a_plan_for_more(monkeypatch):
+    """#52: a group with 60 labels each way but few disagreements is reliable with no disagreement floor, and not with
+    a floor of 10; its plan then asks for more labels or takes the betting route."""
+    from pgdocket import estimate
+    N = 2000
+    y = np.r_[np.ones(1000, int), np.zeros(1000, int)]
+    f = y.copy()
+    f[np.arange(0, 2000, 50)] ^= 1                                     # 2 % wrong, both ways
+    lab = np.zeros(N, bool)
+    lab[np.r_[np.arange(0, 1000, 17), np.arange(1001, 2000, 17)][:120]] = True
+    monkeypatch.setattr(estimate, "MIN_DISAGREE", 0)                   # before #52
+    g = groups.summarise([_group("g", f, y, lab)], Z)[0]
+    d = int((f != y)[lab].sum())
+    assert g["disagree"] == d and d < 10 and min(g["k"], g["n"] - g["k"]) >= 10 and g["reliable"]
+    monkeypatch.setattr(estimate, "MIN_DISAGREE", 10)
+    g = groups.summarise([_group("g", f, y, lab)], Z)[0]
+    assert not g["reliable"]
+    p = groups.plan([g], 0.02, Z, bet=False)["groups"][0]
+    assert p["need"] >= g["n"] + math.ceil((10 - d) / ((d + 0.5) / (g["n"] + 1))) or p["kind"] == "exact"

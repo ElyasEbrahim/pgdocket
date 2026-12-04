@@ -17,10 +17,13 @@ Validity needs the labelled rows to be a uniform random sample of the rows being
 The interval is a normal approximation: simulations show it holds (≈ 95 %) once the labels contain at least
 MIN_EACH_SIDE examples with and without the answer, and can fall well short with fewer (75 % at 5–9). Estimates
 below that are returned but marked `reliable = False`.
-The floor counts labels, not the model's disagreements with them, which drive the correction. Where those are rare
-and run one way it can fall short above the floor too. On DecideSQL's recorded decisions (#51), one LLM's errors
-were on 4.5 % of rows, 94 % of them false yeses; 200 labels held a median of 9 disagreements, and the interval held
-in 91 % of draws (95.2 % over all 269 cells).
+That floor counts labels, not the model's disagreements with them, which make up the correction; where those are rare
+and run one way it can fall short above it too. On DecideSQL's recorded decisions (#51), one LLM's errors were on 4.5 %
+of rows, 94 % of them false yeses; 200 labels held a median of 9 disagreements, and the interval held in 91 % of draws.
+So the usual interval also needs MIN_DISAGREE labelled rows where the model's answer and the label disagree (#52).
+Below either floor `docket.estimate()` gives the betting interval. Chosen among 5, 10, 15, 20 and 30 by a rule fixed
+beforehand (the smallest with no cell significantly below 95 %, on #51's draws, fresh ones and #30's data): that cell
+held in 95.0 % (97.2 % on fresh draws), and cells under 93 % fell from 12 and 7 of 269 to 5 and 1, what chance gives.
 The SQL function docket.estimate() implements the same formulas; tests check they agree.
 """
 import math
@@ -28,6 +31,7 @@ import math
 import numpy as np
 
 MIN_EACH_SIDE = 10
+MIN_DISAGREE = 5       # labelled rows where the model's answer and the label disagree that the usual interval needs (#52)
 
 
 def norm_ppf(p):
@@ -57,6 +61,12 @@ def _var(x):
     return float(np.var(x, ddof=1)) if len(x) > 1 else float("nan")
 
 
+def disagreements(f_labeled, y_labeled):
+    """Labelled rows where the model's answer and the label disagree: the rows PPI++'s correction is made of. A
+    probability counts as the answer it rounds to."""
+    return int(np.sum(np.abs(np.asarray(y_labeled, float) - np.asarray(f_labeled, float)) >= 0.5))
+
+
 def ppi_share(f_unlabeled, f_labeled, y_labeled, level=0.95):
     """Estimate the share of rows whose true label is positive.
 
@@ -73,7 +83,9 @@ def ppi_share(f_unlabeled, f_labeled, y_labeled, level=0.95):
                    reliable=False)
         return out
     k = int(round(float(y.sum())))
-    out.update(labels_with=k, labels_without=n - k, reliable=min(k, n - k) >= MIN_EACH_SIDE)
+    d = disagreements(fl, y)
+    out.update(labels_with=k, labels_without=n - k, disagreements=d,
+               reliable=min(k, n - k) >= MIN_EACH_SIDE and d >= MIN_DISAGREE)
     if k == 0 or k == n:
         # No labelled example on one side: nothing tells us how often the model is wrong there. No interval.
         out.update(estimate=None, ci_low=None, ci_high=None, labels_low=None, labels_high=None, lam=None, se=None)

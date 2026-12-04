@@ -7,21 +7,21 @@
         "node": {
           "50": {
             "truth": 0.334,
-            "below_floor": 0.01,
+            "below_floor": 0.914,
             "normal": {
               "coverage": 0.982,
               "draws": 500,
               "half_width": 0.06831584494476745
             },
             "normal_above": {
-              "coverage": 0.9858585858585859,
-              "draws": 495,
-              "half_width": 0.06832808658155805
+              "coverage": 0.9767441860465116,
+              "draws": 43,
+              "half_width": 0.09216523988227213
             },
             "normal_below": {
-              "coverage": 0.6,
-              "draws": 5,
-              "half_width": 0.0671039229024988
+              "coverage": 0.9824945295404814,
+              "draws": 457,
+              "half_width": 0.0660718099725296
             },
             "betting": {
               "coverage": 0.982,
@@ -29,39 +29,43 @@
               "half_width": 0.140816
             },
             "reported": {
-              "coverage": 0.984,
+              "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.06894080571574247
+              "half_width": 0.1342322106298754
             }
           },
           "100": {
             "truth": 0.334,
-            "below_floor": 0.0,
+            "below_floor": 0.416,
             "normal": {
               "coverage": 0.994,
               "draws": 500,
               "half_width": 0.056086211549553636
             },
             "normal_above": {
-              "coverage": 0.994,
-              "draws": 500,
-              "half_width": 0.056086211549553636
+              "coverage": 0.9931506849315068,
+              "draws": 292,
+              "half_width": 0.05954296872606747
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 0.9951923076923077,
+              "draws": 208,
+              "half_width": 0.05123345628252461
+            },
             "betting": {
               "coverage": 0.984,
               "draws": 500,
               "half_width": 0.09109
             },
             "reported": {
-              "coverage": 0.994,
+              "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.056086211549553636
+              "half_width": 0.06955709373602341
             }
           },
           "200": {
             "truth": 0.334,
-            "below_floor": 0.0,
+            "below_floor": 0.004,
             "normal": {
               "coverage": 1.0,
               "draws": 500,
@@ -69,10 +73,14 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 500,
-              "half_width": 0.047469068782198906
+              "draws": 498,
+              "half_width": 0.04748545510994005
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 1.0,
+              "draws": 2,
+              "half_width": 0.04338887317465123
+            },
             "betting": {
               "coverage": 0.976,
               "draws": 500,
@@ -81,7 +89,7 @@
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.047469068782198906
+              "half_width": 0.04746751328950029
             }
           },
           "300": {
@@ -113,61 +121,65 @@
         "api-machinery": {
           "50": {
             "truth": 0.228,
-            "below_floor": 0.216,
+            "below_floor": 0.924,
             "normal": {
               "coverage": 0.974,
               "draws": 500,
               "half_width": 0.06583593066946078
             },
             "normal_above": {
-              "coverage": 0.9948979591836735,
-              "draws": 392,
-              "half_width": 0.0664391709443906
+              "coverage": 1.0,
+              "draws": 38,
+              "half_width": 0.08871287218465666
             },
             "normal_below": {
-              "coverage": 0.8981481481481481,
-              "draws": 108,
-              "half_width": 0.06364639189378953
+              "coverage": 0.9718614718614719,
+              "draws": 462,
+              "half_width": 0.0639542774712412
             },
             "betting": {
               "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.12987800000000002
+              "half_width": 0.129876
             },
             "reported": {
-              "coverage": 0.99,
+              "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.07862831002040224
+              "half_width": 0.1253821782860339
             }
           },
           "100": {
             "truth": 0.228,
-            "below_floor": 0.0,
+            "below_floor": 0.514,
             "normal": {
               "coverage": 0.99,
               "draws": 500,
               "half_width": 0.051564680895486346
             },
             "normal_above": {
-              "coverage": 0.99,
-              "draws": 500,
-              "half_width": 0.051564680895486346
+              "coverage": 0.9835390946502057,
+              "draws": 243,
+              "half_width": 0.05539560268140827
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 0.9961089494163424,
+              "draws": 257,
+              "half_width": 0.047942447455879236
+            },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
               "half_width": 0.08533400000000001
             },
             "reported": {
-              "coverage": 0.99,
+              "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.051564680895486346
+              "half_width": 0.06800226290316443
             }
           },
           "200": {
             "truth": 0.228,
-            "below_floor": 0.0,
+            "below_floor": 0.016,
             "normal": {
               "coverage": 1.0,
               "draws": 500,
@@ -175,10 +187,14 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 500,
-              "half_width": 0.04306077147371983
+              "draws": 492,
+              "half_width": 0.04311627868464688
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 1.0,
+              "draws": 8,
+              "half_width": 0.03964707800170654
+            },
             "betting": {
               "coverage": 0.972,
               "draws": 500,
@@ -187,7 +203,7 @@
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.04306077147371983
+              "half_width": 0.04310041822569253
             }
           },
           "300": {
@@ -207,7 +223,7 @@
             "betting": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.03730800000000001
+              "half_width": 0.037298000000000005
             },
             "reported": {
               "coverage": 1.0,
@@ -219,90 +235,90 @@
         "scheduling": {
           "50": {
             "truth": 0.128,
-            "below_floor": 0.902,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.912,
               "draws": 500,
               "half_width": 0.04602746252227924
             },
-            "normal_above": {
-              "coverage": 0.9795918367346939,
-              "draws": 49,
-              "half_width": 0.05703701472774449
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9046563192904656,
-              "draws": 451,
-              "half_width": 0.04483130274829299
+              "coverage": 0.912,
+              "draws": 500,
+              "half_width": 0.04602746252227924
             },
             "betting": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.10847799999999999
+              "half_width": 0.108448
             },
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.10212362744331896
+              "half_width": 0.108448
             }
           },
           "100": {
             "truth": 0.128,
-            "below_floor": 0.13,
+            "below_floor": 0.966,
             "normal": {
               "coverage": 0.978,
               "draws": 500,
               "half_width": 0.03836682537197609
             },
             "normal_above": {
-              "coverage": 0.9954022988505747,
-              "draws": 435,
-              "half_width": 0.03897173660422627
+              "coverage": 1.0,
+              "draws": 17,
+              "half_width": 0.05041169019673602
             },
             "normal_below": {
-              "coverage": 0.8615384615384616,
-              "draws": 65,
-              "half_width": 0.0343185732792249
+              "coverage": 0.9772256728778468,
+              "draws": 483,
+              "half_width": 0.037942886030317875
             },
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.07135
+              "half_width": 0.071336
             },
             "reported": {
-              "coverage": 0.994,
+              "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.04269341084567685
+              "half_width": 0.07010199746668903
             }
           },
           "200": {
             "truth": 0.128,
-            "below_floor": 0.0,
+            "below_floor": 0.652,
             "normal": {
               "coverage": 0.998,
               "draws": 500,
               "half_width": 0.032674032746884074
             },
             "normal_above": {
-              "coverage": 0.998,
-              "draws": 500,
-              "half_width": 0.032674032746884074
+              "coverage": 1.0,
+              "draws": 174,
+              "half_width": 0.03475747745988826
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 0.9969325153374233,
+              "draws": 326,
+              "half_width": 0.031562010108654844
+            },
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.04256224899598394
+              "half_width": 0.04255421686746988
             },
             "reported": {
-              "coverage": 0.998,
+              "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.032674032746884074
+              "half_width": 0.03839238692990092
             }
           },
           "300": {
             "truth": 0.128,
-            "below_floor": 0.0,
+            "below_floor": 0.176,
             "normal": {
               "coverage": 1.0,
               "draws": 500,
@@ -310,113 +326,113 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 500,
-              "half_width": 0.030821138207832832
+              "draws": 412,
+              "half_width": 0.031064229466435698
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 1.0,
+              "draws": 88,
+              "half_width": 0.029683029133464864
+            },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.02916265060240964
+              "half_width": 0.029150602409638553
             },
             "reported": {
-              "coverage": 1.0,
+              "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.030821138207832832
+              "half_width": 0.030232925080343014
             }
           }
         },
         "network": {
           "50": {
             "truth": 0.086,
-            "below_floor": 0.998,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.948,
               "draws": 500,
               "half_width": 0.037644626164929355
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 1,
-              "half_width": 0.04584448777675268
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9478957915831663,
-              "draws": 499,
-              "half_width": 0.037628094185873255
+              "coverage": 0.948,
+              "draws": 500,
+              "half_width": 0.037644626164929355
             },
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.09363199999999999
+              "half_width": 0.09357399999999999
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.0934856889755535
+              "half_width": 0.09357399999999999
             }
           },
           "100": {
             "truth": 0.086,
-            "below_floor": 0.664,
+            "below_floor": 0.998,
             "normal": {
               "coverage": 0.972,
               "draws": 500,
               "half_width": 0.03183642983209699
             },
             "normal_above": {
-              "coverage": 0.9880952380952381,
-              "draws": 168,
-              "half_width": 0.033981972986977575
+              "coverage": 1.0,
+              "draws": 1,
+              "half_width": 0.04541516528496821
             },
             "normal_below": {
-              "coverage": 0.963855421686747,
-              "draws": 332,
-              "half_width": 0.030750733295892365
+              "coverage": 0.9719438877755511,
+              "draws": 499,
+              "half_width": 0.03180921793740186
             },
             "betting": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.061256
+              "half_width": 0.061234
             },
             "reported": {
-              "coverage": 0.986,
+              "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.05097794292362447
+              "half_width": 0.061194830330569945
             }
           },
           "200": {
             "truth": 0.086,
-            "below_floor": 0.01,
+            "below_floor": 0.934,
             "normal": {
               "coverage": 0.986,
               "draws": 500,
               "half_width": 0.02721634080201454
             },
             "normal_above": {
-              "coverage": 0.9939393939393939,
-              "draws": 495,
-              "half_width": 0.027256921080744075
+              "coverage": 1.0,
+              "draws": 33,
+              "half_width": 0.029779967419934886
             },
             "normal_below": {
-              "coverage": 0.2,
-              "draws": 5,
-              "half_width": 0.023198893207790623
+              "coverage": 0.9850107066381156,
+              "draws": 467,
+              "half_width": 0.02703518517376749
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.037236000000000005
+              "half_width": 0.03722
             },
             "reported": {
-              "coverage": 0.994,
+              "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.027294351869936635
+              "half_width": 0.03649347784971571
             }
           },
           "300": {
             "truth": 0.086,
-            "below_floor": 0.0,
+            "below_floor": 0.592,
             "normal": {
               "coverage": 1.0,
               "draws": 500,
@@ -424,19 +440,23 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 500,
-              "half_width": 0.025766977491058708
+              "draws": 204,
+              "half_width": 0.026319288107025274
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 1.0,
+              "draws": 296,
+              "half_width": 0.025386330985460136
+            },
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.024821643286573148
+              "half_width": 0.024789579158316637
             },
             "reported": {
-              "coverage": 1.0,
+              "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.025766977491058708
+              "half_width": 0.025132534616900116
             }
           }
         },
@@ -458,46 +478,42 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.086512
+              "half_width": 0.08645399999999999
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.086512
+              "half_width": 0.08645399999999999
             }
           },
           "100": {
             "truth": 0.068,
-            "below_floor": 0.882,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.974,
               "draws": 500,
               "half_width": 0.02784631269506152
             },
-            "normal_above": {
-              "coverage": 0.9830508474576272,
-              "draws": 59,
-              "half_width": 0.030615152995674917
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9727891156462585,
-              "draws": 441,
-              "half_width": 0.02747587827842617
+              "coverage": 0.974,
+              "draws": 500,
+              "half_width": 0.02784631269506152
             },
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.05713800000000001
+              "half_width": 0.05710200000000001
             },
             "reported": {
-              "coverage": 0.992,
+              "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.05368258805348964
+              "half_width": 0.05710200000000001
             }
           },
           "200": {
             "truth": 0.068,
-            "below_floor": 0.06,
+            "below_floor": 0.984,
             "normal": {
               "coverage": 0.992,
               "draws": 500,
@@ -505,28 +521,28 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 470,
-              "half_width": 0.024299719161241514
+              "draws": 8,
+              "half_width": 0.02789385080564469
             },
             "normal_below": {
-              "coverage": 0.8666666666666667,
-              "draws": 30,
-              "half_width": 0.021536328761249293
+              "coverage": 0.991869918699187,
+              "draws": 492,
+              "half_width": 0.024072778581658193
             },
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.0346
+              "half_width": 0.034566
             },
             "reported": {
-              "coverage": 0.998,
+              "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.02487573601156702
+              "half_width": 0.03443230161289031
             }
           },
           "300": {
             "truth": 0.068,
-            "below_floor": 0.0,
+            "below_floor": 0.952,
             "normal": {
               "coverage": 1.0,
               "draws": 500,
@@ -534,19 +550,23 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 500,
-              "half_width": 0.022988837182070756
+              "draws": 24,
+              "half_width": 0.023824957747159325
             },
-            "normal_below": null,
+            "normal_below": {
+              "coverage": 1.0,
+              "draws": 476,
+              "half_width": 0.02294667984265453
+            },
             "betting": {
               "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.023008032128514058
+              "half_width": 0.022981927710843373
             },
             "reported": {
-              "coverage": 1.0,
+              "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.022988837182070756
+              "half_width": 0.022897186718738603
             }
           }
         },
@@ -568,75 +588,71 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.07866799999999999
+              "half_width": 0.078624
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.07866799999999999
+              "half_width": 0.078624
             }
           },
           "100": {
             "truth": 0.046,
-            "below_floor": 0.99,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.904,
               "draws": 500,
               "half_width": 0.02958244826918709
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 5,
-              "half_width": 0.03557855026373158
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9030303030303031,
-              "draws": 495,
-              "half_width": 0.02952151227330757
+              "coverage": 0.904,
+              "draws": 500,
+              "half_width": 0.02958244826918709
             },
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.053166000000000005
+              "half_width": 0.05314
             },
             "reported": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.05279178550263732
+              "half_width": 0.05314
             }
           },
           "200": {
             "truth": 0.046,
-            "below_floor": 0.556,
+            "below_floor": 0.794,
             "normal": {
               "coverage": 0.968,
               "draws": 500,
               "half_width": 0.02310736169536435
             },
             "normal_above": {
-              "coverage": 0.990990990990991,
-              "draws": 222,
-              "half_width": 0.024588216516360888
+              "coverage": 1.0,
+              "draws": 103,
+              "half_width": 0.026304101750596727
             },
             "normal_below": {
-              "coverage": 0.9496402877697842,
-              "draws": 278,
-              "half_width": 0.021924808564928268
+              "coverage": 0.9596977329974811,
+              "draws": 397,
+              "half_width": 0.022277980774233534
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.03380360721442886
+              "half_width": 0.03376953907815631
             },
             "reported": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.028559168133264236
+              "half_width": 0.031323291543710344
             }
           },
           "300": {
             "truth": 0.046,
-            "below_floor": 0.02,
+            "below_floor": 0.192,
             "normal": {
               "coverage": 0.992,
               "draws": 500,
@@ -644,23 +660,23 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 490,
-              "half_width": 0.02068214011331204
+              "draws": 404,
+              "half_width": 0.020976075043894205
             },
             "normal_below": {
-              "coverage": 0.6,
-              "draws": 10,
-              "half_width": 0.016620028313563174
+              "coverage": 0.9583333333333334,
+              "draws": 96,
+              "half_width": 0.019022027301304922
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.02303607214428858
+              "half_width": 0.022993987975951907
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.020678497311045804
+              "half_width": 0.02122866863546652
             }
           }
         },
@@ -682,12 +698,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.06912799999999998
+              "half_width": 0.069088
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.06912799999999998
+              "half_width": 0.069088
             }
           },
           "100": {
@@ -707,17 +723,17 @@
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.04686800000000001
+              "half_width": 0.04684400000000001
             },
             "reported": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.04686800000000001
+              "half_width": 0.04684400000000001
             }
           },
           "200": {
             "truth": 0.034,
-            "below_floor": 0.918,
+            "below_floor": 0.936,
             "normal": {
               "coverage": 0.954,
               "draws": 500,
@@ -725,28 +741,28 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 41,
-              "half_width": 0.024580184361008537
+              "draws": 32,
+              "half_width": 0.025427935828758415
             },
             "normal_below": {
-              "coverage": 0.9498910675381264,
-              "draws": 459,
-              "half_width": 0.0208204024924355
+              "coverage": 0.9508547008547008,
+              "draws": 468,
+              "half_width": 0.020834740077583284
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.030692
+              "half_width": 0.030670000000000003
             },
             "reported": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.029773575117602705
+              "half_width": 0.02995538789304054
             }
           },
           "300": {
             "truth": 0.034,
-            "below_floor": 0.318,
+            "below_floor": 0.342,
             "normal": {
               "coverage": 0.992,
               "draws": 500,
@@ -754,23 +770,23 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 341,
-              "half_width": 0.019335685701739894
+              "draws": 329,
+              "half_width": 0.019385176964385027
             },
             "normal_below": {
-              "coverage": 0.9748427672955975,
-              "draws": 159,
-              "half_width": 0.017048172634641395
+              "coverage": 0.9766081871345029,
+              "draws": 171,
+              "half_width": 0.017113479835781355
             },
             "betting": {
               "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.020923999999999998
+              "half_width": 0.02089
             },
             "reported": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.01950293764858661
+              "half_width": 0.01957944644256535
             }
           }
         },
@@ -792,12 +808,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.06666
+              "half_width": 0.06663
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.06666
+              "half_width": 0.06663
             }
           },
           "100": {
@@ -817,70 +833,62 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.043424000000000004
+              "half_width": 0.043388
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.043424000000000004
+              "half_width": 0.043388
             }
           },
           "200": {
             "truth": 0.03,
-            "below_floor": 0.964,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.972,
               "draws": 500,
               "half_width": 0.0158604270774036
             },
-            "normal_above": {
-              "coverage": 0.8888888888888888,
-              "draws": 18,
-              "half_width": 0.015579011295948384
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.975103734439834,
-              "draws": 482,
-              "half_width": 0.01587095822930837
+              "coverage": 0.972,
+              "draws": 500,
+              "half_width": 0.0158604270774036
             },
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.025908000000000004
+              "half_width": 0.025882000000000006
             },
             "reported": {
-              "coverage": 0.982,
+              "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.025534844406654145
+              "half_width": 0.025882000000000006
             }
           },
           "300": {
             "truth": 0.03,
-            "below_floor": 0.586,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.998,
               "draws": 500,
               "half_width": 0.015216176316282222
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 207,
-              "half_width": 0.015465874390159456
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9965870307167235,
-              "draws": 293,
-              "half_width": 0.015039768462041313
+              "coverage": 0.998,
+              "draws": 500,
+              "half_width": 0.015216176316282222
             },
             "betting": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.01746
+              "half_width": 0.017432000000000003
             },
             "reported": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.016886871997526014
+              "half_width": 0.017432000000000003
             }
           }
         },
@@ -902,12 +910,12 @@
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.05801
+              "half_width": 0.057988
             },
             "reported": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.05801
+              "half_width": 0.057988
             }
           },
           "100": {
@@ -927,12 +935,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.03491
+              "half_width": 0.03489199999999999
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.03491
+              "half_width": 0.03489199999999999
             }
           },
           "200": {
@@ -952,12 +960,12 @@
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.020954
+              "half_width": 0.02094
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.020954
+              "half_width": 0.02094
             }
           },
           "300": {
@@ -977,12 +985,12 @@
             "betting": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.013926000000000003
+              "half_width": 0.013908000000000002
             },
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.013926000000000003
+              "half_width": 0.013908000000000002
             }
           }
         },
@@ -1004,12 +1012,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.065886
+              "half_width": 0.06586
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.065886
+              "half_width": 0.06586
             }
           },
           "100": {
@@ -1029,46 +1037,42 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.041608000000000006
+              "half_width": 0.041592000000000004
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.041608000000000006
+              "half_width": 0.041592000000000004
             }
           },
           "200": {
             "truth": 0.028,
-            "below_floor": 0.982,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.962,
               "draws": 500,
               "half_width": 0.0168553200865664
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 9,
-              "half_width": 0.017557023081644557
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9613034623217923,
-              "draws": 491,
-              "half_width": 0.01684243166420782
+              "coverage": 0.962,
+              "draws": 500,
+              "half_width": 0.0168553200865664
             },
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.026028000000000006
+              "half_width": 0.026014000000000002
             },
             "reported": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.025858026415469606
+              "half_width": 0.026014000000000002
             }
           },
           "300": {
             "truth": 0.028,
-            "below_floor": 0.702,
+            "below_floor": 0.986,
             "normal": {
               "coverage": 0.996,
               "draws": 500,
@@ -1076,23 +1080,23 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 149,
-              "half_width": 0.016260045000086116
+              "draws": 7,
+              "half_width": 0.01634617385144239
             },
             "normal_below": {
-              "coverage": 0.9943019943019943,
-              "draws": 351,
-              "half_width": 0.015210119590784846
+              "coverage": 0.9959432048681541,
+              "draws": 493,
+              "half_width": 0.015511309258454798
             },
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.01746
+              "half_width": 0.017428000000000006
             },
             "reported": {
-              "coverage": 0.994,
+              "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.01710149341002566
+              "half_width": 0.017420846433920195
             }
           }
         }
@@ -1195,7 +1199,7 @@
             "betting": {
               "coverage": 0.966,
               "draws": 500,
-              "half_width": 0.08402199999999999
+              "half_width": 0.08398599999999999
             },
             "reported": {
               "coverage": 0.998,
@@ -1207,21 +1211,21 @@
         "api-machinery": {
           "50": {
             "truth": 0.228,
-            "below_floor": 0.246,
+            "below_floor": 0.258,
             "normal": {
               "coverage": 0.952,
               "draws": 500,
               "half_width": 0.10329444615948581
             },
             "normal_above": {
-              "coverage": 0.9946949602122016,
-              "draws": 377,
-              "half_width": 0.1065411783726156
+              "coverage": 0.9946091644204852,
+              "draws": 371,
+              "half_width": 0.107003308981778
             },
             "normal_below": {
-              "coverage": 0.8211382113821138,
-              "draws": 123,
-              "half_width": 0.09334307994525876
+              "coverage": 0.8294573643410853,
+              "draws": 129,
+              "half_width": 0.09262787168607182
             },
             "betting": {
               "coverage": 0.976,
@@ -1231,7 +1235,7 @@
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.11495604849295217
+              "half_width": 0.11570845526447929
             }
           },
           "100": {
@@ -1301,7 +1305,7 @@
             "betting": {
               "coverage": 0.96,
               "draws": 500,
-              "half_width": 0.062044
+              "half_width": 0.06202200000000001
             },
             "reported": {
               "coverage": 1.0,
@@ -1313,31 +1317,31 @@
         "scheduling": {
           "50": {
             "truth": 0.128,
-            "below_floor": 0.914,
+            "below_floor": 0.924,
             "normal": {
               "coverage": 0.9,
               "draws": 500,
               "half_width": 0.07869625009639802
             },
             "normal_above": {
-              "coverage": 0.8604651162790697,
-              "draws": 43,
-              "half_width": 0.09665539686684312
+              "coverage": 0.868421052631579,
+              "draws": 38,
+              "half_width": 0.09958313604912025
             },
             "normal_below": {
-              "coverage": 0.9037199124726477,
-              "draws": 457,
-              "half_width": 0.07700273406322009
+              "coverage": 0.9025974025974026,
+              "draws": 462,
+              "half_width": 0.07697455450810423
             },
             "betting": {
               "coverage": 0.974,
               "draws": 500,
-              "half_width": 0.119696
+              "half_width": 0.11965
             },
             "reported": {
               "coverage": 0.97,
               "draws": 500,
-              "half_width": 0.11491436413054851
+              "half_width": 0.11544231833973313
             }
           },
           "100": {
@@ -1361,7 +1365,7 @@
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.08644
+              "half_width": 0.08643799999999999
             },
             "reported": {
               "coverage": 0.99,
@@ -1386,7 +1390,7 @@
             "betting": {
               "coverage": 0.97,
               "draws": 500,
-              "half_width": 0.05850503018108653
+              "half_width": 0.058488933601609665
             },
             "reported": {
               "coverage": 0.978,
@@ -1411,7 +1415,7 @@
             "betting": {
               "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.043525050100200406
+              "half_width": 0.04349298597194389
             },
             "reported": {
               "coverage": 1.0,
@@ -1442,41 +1446,41 @@
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.10414599999999999
+              "half_width": 0.104108
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.10341494503593396
+              "half_width": 0.10337694503593395
             }
           },
           "100": {
             "truth": 0.086,
-            "below_floor": 0.62,
+            "below_floor": 0.632,
             "normal": {
               "coverage": 0.934,
               "draws": 500,
               "half_width": 0.04774159782102087
             },
             "normal_above": {
-              "coverage": 0.9842105263157894,
-              "draws": 190,
-              "half_width": 0.0539611044102118
+              "coverage": 0.9891304347826086,
+              "draws": 184,
+              "half_width": 0.0543797352584974
             },
             "normal_below": {
-              "coverage": 0.9032258064516129,
-              "draws": 310,
-              "half_width": 0.04392964216958128
+              "coverage": 0.9018987341772152,
+              "draws": 316,
+              "half_width": 0.04387635323717378
             },
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.076392
+              "half_width": 0.076352
             },
             "reported": {
-              "coverage": 0.984,
+              "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.06402921967588049
+              "half_width": 0.06435174257512705
             }
           },
           "200": {
@@ -1500,7 +1504,7 @@
             "betting": {
               "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.05184400000000001
+              "half_width": 0.05182199999999999
             },
             "reported": {
               "coverage": 0.994,
@@ -1525,7 +1529,7 @@
             "betting": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.036486000000000005
+              "half_width": 0.036426
             },
             "reported": {
               "coverage": 0.992,
@@ -1556,12 +1560,12 @@
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.09247
+              "half_width": 0.092432
             },
             "reported": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.0923859371883066
+              "half_width": 0.09234793718830658
             }
           },
           "100": {
@@ -1585,12 +1589,12 @@
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.06671
+              "half_width": 0.06667000000000001
             },
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.06253423409839166
+              "half_width": 0.06249623409839167
             }
           },
           "200": {
@@ -1614,7 +1618,7 @@
             "betting": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.044936000000000004
+              "half_width": 0.044902000000000004
             },
             "reported": {
               "coverage": 0.994,
@@ -1639,7 +1643,7 @@
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.032004000000000005
+              "half_width": 0.031948000000000004
             },
             "reported": {
               "coverage": 0.986,
@@ -1666,12 +1670,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.07754599999999999
+              "half_width": 0.077508
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.07754599999999999
+              "half_width": 0.077508
             }
           },
           "100": {
@@ -1695,41 +1699,41 @@
             "betting": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.05536
+              "half_width": 0.055330000000000004
             },
             "reported": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.05506988455867463
+              "half_width": 0.05503988455867463
             }
           },
           "200": {
             "truth": 0.046,
-            "below_floor": 0.554,
+            "below_floor": 0.556,
             "normal": {
               "coverage": 0.944,
               "draws": 500,
               "half_width": 0.026241242740689594
             },
             "normal_above": {
-              "coverage": 0.9955156950672646,
-              "draws": 223,
-              "half_width": 0.02890453843108427
+              "coverage": 1.0,
+              "draws": 222,
+              "half_width": 0.028947120393154228
             },
             "normal_below": {
-              "coverage": 0.9025270758122743,
-              "draws": 277,
-              "half_width": 0.024097145488133583
+              "coverage": 0.8992805755395683,
+              "draws": 278,
+              "half_width": 0.02408043396785812
             },
             "betting": {
               "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.038124000000000005
+              "half_width": 0.038094
             },
             "reported": {
-              "coverage": 0.982,
+              "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.03183742414026359
+              "half_width": 0.031852521454560474
             }
           },
           "300": {
@@ -1753,12 +1757,12 @@
             "betting": {
               "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.027633266533066136
+              "half_width": 0.027589178356713432
             },
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.022224419761859873
+              "half_width": 0.022220419761859872
             }
           }
         },
@@ -1780,12 +1784,12 @@
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.07023399999999998
+              "half_width": 0.070182
             },
             "reported": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.07023399999999998
+              "half_width": 0.070182
             }
           },
           "100": {
@@ -1805,70 +1809,70 @@
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.046686
+              "half_width": 0.046650000000000004
             },
             "reported": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.046686
+              "half_width": 0.046650000000000004
             }
           },
           "200": {
             "truth": 0.034,
-            "below_floor": 0.908,
+            "below_floor": 0.922,
             "normal": {
               "coverage": 0.932,
               "draws": 500,
               "half_width": 0.02116567658261213
             },
             "normal_above": {
-              "coverage": 0.9782608695652174,
-              "draws": 46,
-              "half_width": 0.024629227764140768
+              "coverage": 1.0,
+              "draws": 39,
+              "half_width": 0.02548423417490964
             },
             "normal_below": {
-              "coverage": 0.9273127753303965,
-              "draws": 454,
-              "half_width": 0.020814744084043147
+              "coverage": 0.9262472885032538,
+              "draws": 461,
+              "half_width": 0.02080033223098609
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.0318
+              "half_width": 0.031774000000000004
             },
             "reported": {
-              "coverage": 0.982,
+              "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.03081188895430095
+              "half_width": 0.030929770265642954
             }
           },
           "300": {
             "truth": 0.034,
-            "below_floor": 0.376,
+            "below_floor": 0.398,
             "normal": {
               "coverage": 0.978,
               "draws": 500,
               "half_width": 0.018342527210424144
             },
             "normal_above": {
-              "coverage": 0.9967948717948718,
-              "draws": 312,
-              "half_width": 0.019241341620164006
+              "coverage": 1.0,
+              "draws": 301,
+              "half_width": 0.019382710481179337
             },
             "normal_below": {
-              "coverage": 0.9468085106382979,
-              "draws": 188,
-              "half_width": 0.01685087776447288
+              "coverage": 0.9447236180904522,
+              "draws": 199,
+              "half_width": 0.016769184675261763
             },
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.022506
+              "half_width": 0.022484
             },
             "reported": {
-              "coverage": 0.984,
+              "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.019782597170982342
+              "half_width": 0.01990039170966996
             }
           }
         },
@@ -1890,12 +1894,12 @@
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.06419
+              "half_width": 0.06415000000000001
             },
             "reported": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.06419
+              "half_width": 0.06415000000000001
             }
           },
           "100": {
@@ -1915,12 +1919,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.044026
+              "half_width": 0.044004
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.044026
+              "half_width": 0.044004
             }
           },
           "200": {
@@ -1944,12 +1948,12 @@
             "betting": {
               "coverage": 0.974,
               "draws": 500,
-              "half_width": 0.029532
+              "half_width": 0.029516
             },
             "reported": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.029083752139151556
+              "half_width": 0.029067752139151554
             }
           },
           "300": {
@@ -1973,12 +1977,12 @@
             "betting": {
               "coverage": 0.976,
               "draws": 500,
-              "half_width": 0.020626000000000002
+              "half_width": 0.020592
             },
             "reported": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.01964029612530948
+              "half_width": 0.01961829612530948
             }
           }
         },
@@ -2000,12 +2004,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.056224
+              "half_width": 0.056198000000000005
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.056224
+              "half_width": 0.056198000000000005
             }
           },
           "100": {
@@ -2025,12 +2029,12 @@
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.03294
+              "half_width": 0.03292400000000001
             },
             "reported": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.03294
+              "half_width": 0.03292400000000001
             }
           },
           "200": {
@@ -2050,12 +2054,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.019388000000000002
+              "half_width": 0.019370000000000005
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.019388000000000002
+              "half_width": 0.019370000000000005
             }
           },
           "300": {
@@ -2075,12 +2079,12 @@
             "betting": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.013006000000000002
+              "half_width": 0.012998000000000003
             },
             "reported": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.013006000000000002
+              "half_width": 0.012998000000000003
             }
           }
         },
@@ -2102,12 +2106,12 @@
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.063094
+              "half_width": 0.06306199999999999
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.063094
+              "half_width": 0.06306199999999999
             }
           },
           "100": {
@@ -2127,12 +2131,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.040805999999999995
+              "half_width": 0.040771999999999996
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.040805999999999995
+              "half_width": 0.040771999999999996
             }
           },
           "200": {
@@ -2156,12 +2160,12 @@
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.025846000000000004
+              "half_width": 0.025824000000000007
             },
             "reported": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.02579038016661315
+              "half_width": 0.025768380166613144
             }
           },
           "300": {
@@ -2185,12 +2189,12 @@
             "betting": {
               "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.017976000000000002
+              "half_width": 0.017956000000000003
             },
             "reported": {
               "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.017949132893047923
+              "half_width": 0.017935132893047927
             }
           }
         }
@@ -2216,89 +2220,89 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.09054750000000002
+              "half_width": 0.090537
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.09054750000000002
+              "half_width": 0.090537
             }
           },
           "100": {
             "truth": 0.062,
-            "below_floor": 0.906,
+            "below_floor": 0.98,
             "normal": {
               "coverage": 0.922,
               "draws": 500,
               "half_width": 0.029041313753446853
             },
             "normal_above": {
-              "coverage": 0.9574468085106383,
-              "draws": 47,
-              "half_width": 0.035811777877119214
+              "coverage": 1.0,
+              "draws": 10,
+              "half_width": 0.04761981423803571
             },
             "normal_below": {
-              "coverage": 0.9183222958057395,
-              "draws": 453,
-              "half_width": 0.028338859418319703
+              "coverage": 0.9204081632653062,
+              "draws": 490,
+              "half_width": 0.028662160682332797
             },
             "betting": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.0629925
+              "half_width": 0.062985
             },
             "reported": {
-              "coverage": 0.986,
+              "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.05958230712044921
+              "half_width": 0.062305396284760714
             }
           },
           "200": {
             "truth": 0.062,
-            "below_floor": 0.16,
+            "below_floor": 0.464,
             "normal": {
               "coverage": 0.948,
               "draws": 500,
               "half_width": 0.02246543494954551
             },
             "normal_above": {
-              "coverage": 0.9714285714285714,
-              "draws": 420,
-              "half_width": 0.02295343064163969
+              "coverage": 0.9664179104477612,
+              "draws": 268,
+              "half_width": 0.024955707827771373
             },
             "normal_below": {
-              "coverage": 0.825,
-              "draws": 80,
-              "half_width": 0.01990345756605109
+              "coverage": 0.9267241379310345,
+              "draws": 232,
+              "half_width": 0.019588740417801852
             },
             "betting": {
               "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.0437435
+              "half_width": 0.0437425
             },
             "reported": {
               "coverage": 0.97,
               "draws": 500,
-              "half_width": 0.025671381738977334
+              "half_width": 0.032410759395685454
             }
           },
           "300": {
             "truth": 0.062,
-            "below_floor": 0.004,
+            "below_floor": 0.082,
             "normal": {
               "coverage": 0.962,
               "draws": 500,
               "half_width": 0.018820529801770392
             },
             "normal_above": {
-              "coverage": 0.9658634538152611,
-              "draws": 498,
-              "half_width": 0.018830143888278316
+              "coverage": 0.9629629629629629,
+              "draws": 459,
+              "half_width": 0.01912860634998953
             },
             "normal_below": {
-              "coverage": 0.0,
-              "draws": 2,
-              "half_width": 0.01642662226129642
+              "coverage": 0.9512195121951219,
+              "draws": 41,
+              "half_width": 0.015371575274146402
             },
             "betting": {
               "coverage": 0.974,
@@ -2306,16 +2310,16 @@
               "half_width": 0.034497
             },
             "reported": {
-              "coverage": 0.964,
+              "coverage": 0.958,
               "draws": 500,
-              "half_width": 0.018875323312725203
+              "half_width": 0.020166060629290387
             }
           }
         },
         "credit card": {
           "50": {
             "truth": 0.071,
-            "below_floor": 0.992,
+            "below_floor": 0.996,
             "normal": {
               "coverage": 0.87,
               "draws": 500,
@@ -2323,81 +2327,81 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 4,
-              "half_width": 0.08402197183222618
+              "draws": 2,
+              "half_width": 0.09310666893759523
             },
             "normal_below": {
-              "coverage": 0.8689516129032258,
-              "draws": 496,
-              "half_width": 0.053650100121778094
+              "coverage": 0.8694779116465864,
+              "draws": 498,
+              "half_width": 0.053736986548737604
             },
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.09419049999999998
+              "half_width": 0.09417599999999998
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.09382767577465781
+              "half_width": 0.09401592667575037
             }
           },
           "100": {
             "truth": 0.071,
-            "below_floor": 0.852,
+            "below_floor": 0.862,
             "normal": {
               "coverage": 0.906,
               "draws": 500,
               "half_width": 0.040745280867833376
             },
             "normal_above": {
-              "coverage": 0.9324324324324325,
-              "draws": 74,
-              "half_width": 0.048867494127844205
+              "coverage": 1.0,
+              "draws": 69,
+              "half_width": 0.049773401564513944
             },
             "normal_below": {
-              "coverage": 0.9014084507042254,
-              "draws": 426,
-              "half_width": 0.039327724780001294
+              "coverage": 0.8909512761020881,
+              "draws": 431,
+              "half_width": 0.03929320551102461
             },
             "betting": {
               "coverage": 0.976,
               "draws": 500,
-              "half_width": 0.06742685370741483
+              "half_width": 0.06742284569138278
             },
             "reported": {
-              "coverage": 0.968,
+              "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.06275389692477047
+              "half_width": 0.06319111163918129
             }
           },
           "200": {
             "truth": 0.071,
-            "below_floor": 0.082,
+            "below_floor": 0.084,
             "normal": {
               "coverage": 0.954,
               "draws": 500,
               "half_width": 0.029432686924105257
             },
             "normal_above": {
-              "coverage": 0.9891067538126361,
-              "draws": 459,
-              "half_width": 0.02988913732715911
+              "coverage": 0.9912663755458515,
+              "draws": 458,
+              "half_width": 0.02990312978081347
             },
             "normal_below": {
-              "coverage": 0.5609756097560976,
-              "draws": 41,
-              "half_width": 0.02432266899723412
+              "coverage": 0.5476190476190477,
+              "draws": 42,
+              "half_width": 0.024302619581906208
             },
             "betting": {
               "coverage": 0.976,
               "draws": 500,
-              "half_width": 0.04762349999999999
+              "half_width": 0.047623
             },
             "reported": {
-              "coverage": 0.978,
+              "coverage": 0.98,
               "draws": 500,
-              "half_width": 0.030595728066332064
+              "half_width": 0.030630766879225134
             }
           },
           "300": {
@@ -2429,21 +2433,21 @@
         "credit reporting": {
           "50": {
             "truth": 0.624,
-            "below_floor": 0.004,
+            "below_floor": 0.094,
             "normal": {
               "coverage": 0.952,
               "draws": 500,
               "half_width": 0.09443926603591242
             },
             "normal_above": {
-              "coverage": 0.9558232931726908,
-              "draws": 498,
-              "half_width": 0.09446835595612853
+              "coverage": 0.9646799116997793,
+              "draws": 453,
+              "half_width": 0.0968633458806549
             },
             "normal_below": {
-              "coverage": 0.0,
-              "draws": 2,
-              "half_width": 0.08719587590210492
+              "coverage": 0.8297872340425532,
+              "draws": 47,
+              "half_width": 0.07107526242594789
             },
             "betting": {
               "coverage": 0.97,
@@ -2451,9 +2455,9 @@
               "half_width": 0.1762185
             },
             "reported": {
-              "coverage": 0.952,
+              "coverage": 0.962,
               "draws": 500,
-              "half_width": 0.094637982532304
+              "half_width": 0.10254369136787332
             }
           },
           "100": {
@@ -2535,60 +2539,60 @@
         "debt collection": {
           "50": {
             "truth": 0.1195,
-            "below_floor": 0.95,
+            "below_floor": 0.956,
             "normal": {
               "coverage": 0.906,
               "draws": 500,
               "half_width": 0.07013672390567915
             },
             "normal_above": {
-              "coverage": 0.72,
-              "draws": 25,
-              "half_width": 0.09234868183316344
+              "coverage": 0.6818181818181818,
+              "draws": 22,
+              "half_width": 0.09561043600626974
             },
             "normal_below": {
-              "coverage": 0.9157894736842105,
-              "draws": 475,
-              "half_width": 0.06896024308324884
+              "coverage": 0.9163179916317992,
+              "draws": 478,
+              "half_width": 0.06895688881891497
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.12192499999999999
+              "half_width": 0.1219185
             },
             "reported": {
               "coverage": 0.972,
               "draws": 500,
-              "half_width": 0.11868493409165816
+              "half_width": 0.11915985918427587
             }
           },
           "100": {
             "truth": 0.1195,
-            "below_floor": 0.196,
+            "below_floor": 0.248,
             "normal": {
               "coverage": 0.938,
               "draws": 500,
               "half_width": 0.050862431606428025
             },
             "normal_above": {
-              "coverage": 0.9900497512437811,
-              "draws": 402,
-              "half_width": 0.05272694826814423
+              "coverage": 0.9920212765957447,
+              "draws": 376,
+              "half_width": 0.053805960705595825
             },
             "normal_below": {
-              "coverage": 0.7244897959183674,
-              "draws": 98,
-              "half_width": 0.04321410815734724
+              "coverage": 0.7741935483870968,
+              "draws": 124,
+              "half_width": 0.041936891757338564
             },
             "betting": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.0887995
+              "half_width": 0.088799
             },
             "reported": {
-              "coverage": 0.982,
+              "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.05718896640758796
+              "half_width": 0.059195082450608054
             }
           },
           "200": {
@@ -2660,12 +2664,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.06364949999999998
+              "half_width": 0.0636455
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.06364949999999998
+              "half_width": 0.0636455
             }
           },
           "100": {
@@ -2685,46 +2689,42 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0402465
+              "half_width": 0.0402425
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0402465
+              "half_width": 0.0402425
             }
           },
           "200": {
             "truth": 0.0195,
-            "below_floor": 0.998,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.888,
               "draws": 500,
               "half_width": 0.01320079002910433
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 1,
-              "half_width": 0.01790597957988161
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.8877755511022044,
-              "draws": 499,
-              "half_width": 0.01319118760144968
+              "coverage": 0.888,
+              "draws": 500,
+              "half_width": 0.01320079002910433
             },
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.0296605
+              "half_width": 0.029656500000000002
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.029628811959159763
+              "half_width": 0.029656500000000002
             }
           },
           "300": {
             "truth": 0.0195,
-            "below_floor": 0.956,
+            "below_floor": 0.984,
             "normal": {
               "coverage": 0.924,
               "draws": 500,
@@ -2732,141 +2732,133 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 22,
-              "half_width": 0.014377531658801351
+              "draws": 8,
+              "half_width": 0.016506036877226682
             },
             "normal_below": {
-              "coverage": 0.9205020920502092,
-              "draws": 478,
-              "half_width": 0.011205176561795507
+              "coverage": 0.9227642276422764,
+              "draws": 492,
+              "half_width": 0.011261178462839841
             },
             "betting": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.0246105
+              "half_width": 0.024604
             },
             "reported": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.02400361139298726
+              "half_width": 0.024391596590035626
             }
           }
         },
         "mortgage": {
           "50": {
             "truth": 0.055,
-            "below_floor": 0.998,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.94,
               "draws": 500,
               "half_width": 0.02803399424913511
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 1,
-              "half_width": 0.040526434005694764
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9398797595190381,
-              "draws": 499,
-              "half_width": 0.028007583171425685
+              "coverage": 0.94,
+              "draws": 500,
+              "half_width": 0.02803399424913511
             },
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.08604550000000001
+              "half_width": 0.08603450000000001
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.08586755286801138
+              "half_width": 0.08603450000000001
             }
           },
           "100": {
             "truth": 0.055,
-            "below_floor": 0.962,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.918,
               "draws": 500,
               "half_width": 0.021627577491996456
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 19,
-              "half_width": 0.025818906438263484
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9147609147609148,
-              "draws": 481,
-              "half_width": 0.02146201564172811
+              "coverage": 0.918,
+              "draws": 500,
+              "half_width": 0.021627577491996456
             },
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.058724000000000005
+              "half_width": 0.058716
             },
             "reported": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.05726761844465401
+              "half_width": 0.058716
             }
           },
           "200": {
             "truth": 0.055,
-            "below_floor": 0.302,
+            "below_floor": 0.902,
             "normal": {
               "coverage": 0.968,
               "draws": 500,
               "half_width": 0.017302899501378883
             },
             "normal_above": {
-              "coverage": 0.9914040114613181,
-              "draws": 349,
-              "half_width": 0.01784036574452263
+              "coverage": 0.9387755102040817,
+              "draws": 49,
+              "half_width": 0.023015366715040553
             },
             "normal_below": {
-              "coverage": 0.9139072847682119,
-              "draws": 151,
-              "half_width": 0.016060676197689017
+              "coverage": 0.9711751662971175,
+              "draws": 451,
+              "half_width": 0.016682254504772624
             },
             "betting": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.040709
+              "half_width": 0.0407065
             },
             "reported": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.024336575289676803
+              "half_width": 0.03873400593807397
             }
           },
           "300": {
             "truth": 0.055,
-            "below_floor": 0.028,
+            "below_floor": 0.68,
             "normal": {
               "coverage": 0.97,
               "draws": 500,
               "half_width": 0.015023821233716931
             },
             "normal_above": {
-              "coverage": 0.9897119341563786,
-              "draws": 486,
-              "half_width": 0.015054213492782083
+              "coverage": 0.975,
+              "draws": 160,
+              "half_width": 0.01683582548648548
             },
             "normal_below": {
-              "coverage": 0.2857142857142857,
-              "draws": 14,
-              "half_width": 0.013968775669026637
+              "coverage": 0.9676470588235294,
+              "draws": 340,
+              "half_width": 0.014171113350061142
             },
             "betting": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.031295
+              "half_width": 0.031294499999999996
             },
             "reported": {
-              "coverage": 0.984,
+              "coverage": 0.972,
               "draws": 500,
-              "half_width": 0.015431695514984184
+              "half_width": 0.026251964155675354
             }
           }
         },
@@ -2888,12 +2880,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0553805
+              "half_width": 0.05537899999999999
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0553805
+              "half_width": 0.05537899999999999
             }
           },
           "100": {
@@ -2913,12 +2905,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.03388650000000001
+              "half_width": 0.033886
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.03388650000000001
+              "half_width": 0.033886
             }
           },
           "200": {
@@ -2938,12 +2930,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.022772999999999995
+              "half_width": 0.0227715
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.022772999999999995
+              "half_width": 0.0227715
             }
           },
           "300": {
@@ -2963,12 +2955,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0184165
+              "half_width": 0.018413
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0184165
+              "half_width": 0.018413
             }
           }
         },
@@ -2990,12 +2982,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.061346
+              "half_width": 0.061342
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.061346
+              "half_width": 0.061342
             }
           },
           "100": {
@@ -3015,70 +3007,66 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.039876999999999996
+              "half_width": 0.039869
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.039876999999999996
+              "half_width": 0.039869
             }
           },
           "200": {
             "truth": 0.018,
-            "below_floor": 0.998,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.866,
               "draws": 500,
               "half_width": 0.013093825882209247
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 1,
-              "half_width": 0.018438970544246626
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.8657314629258517,
-              "draws": 499,
-              "half_width": 0.013082713315344302
+              "coverage": 0.866,
+              "draws": 500,
+              "half_width": 0.013093825882209247
             },
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0274895
+              "half_width": 0.0274865
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.027451377941088494
+              "half_width": 0.0274865
             }
           },
           "300": {
             "truth": 0.018,
-            "below_floor": 0.964,
+            "below_floor": 0.972,
             "normal": {
               "coverage": 0.922,
               "draws": 500,
               "half_width": 0.011307234228039965
             },
             "normal_above": {
-              "coverage": 0.8888888888888888,
-              "draws": 18,
-              "half_width": 0.014594566464704504
+              "coverage": 1.0,
+              "draws": 14,
+              "half_width": 0.014920916485135221
             },
             "normal_below": {
-              "coverage": 0.9232365145228216,
-              "draws": 482,
-              "half_width": 0.011184215558060834
+              "coverage": 0.9197530864197531,
+              "draws": 486,
+              "half_width": 0.011202921750515566
             },
             "betting": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.022237
+              "half_width": 0.0222335
             },
             "reported": {
-              "coverage": 0.986,
+              "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.021765904392729362
+              "half_width": 0.021864285661583785
             }
           }
         },
@@ -3100,12 +3088,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.06050299999999999
+              "half_width": 0.06049849999999999
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.06050299999999999
+              "half_width": 0.06049849999999999
             }
           },
           "100": {
@@ -3125,70 +3113,66 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.04042149999999999
+              "half_width": 0.04041499999999999
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.04042149999999999
+              "half_width": 0.04041499999999999
             }
           },
           "200": {
             "truth": 0.019,
-            "below_floor": 0.998,
+            "below_floor": 1.0,
             "normal": {
               "coverage": 0.914,
               "draws": 500,
               "half_width": 0.013633633621470971
             },
-            "normal_above": {
-              "coverage": 1.0,
-              "draws": 1,
-              "half_width": 0.015557274270879067
-            },
+            "normal_above": null,
             "normal_below": {
-              "coverage": 0.9138276553106213,
-              "draws": 499,
-              "half_width": 0.013629763117146206
+              "coverage": 0.914,
+              "draws": 500,
+              "half_width": 0.013633633621470971
             },
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.027745
+              "half_width": 0.027741999999999996
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.027679614548541755
+              "half_width": 0.027741999999999996
             }
           },
           "300": {
             "truth": 0.019,
-            "below_floor": 0.968,
+            "below_floor": 0.976,
             "normal": {
               "coverage": 0.924,
               "draws": 500,
               "half_width": 0.0118350854696188
             },
             "normal_above": {
-              "coverage": 0.9375,
-              "draws": 16,
-              "half_width": 0.015717786661155093
+              "coverage": 1.0,
+              "draws": 12,
+              "half_width": 0.016693217145561875
             },
             "normal_below": {
-              "coverage": 0.9235537190082644,
-              "draws": 484,
-              "half_width": 0.011706465968449894
+              "coverage": 0.9221311475409836,
+              "draws": 488,
+              "half_width": 0.011715377912922051
             },
             "betting": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.023267
+              "half_width": 0.023263
             },
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.02284196917315696
+              "half_width": 0.022952137211493487
             }
           }
         }
@@ -3216,60 +3200,60 @@
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.0924745
+              "half_width": 0.09246199999999999
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.09237709098443204
+              "half_width": 0.09236459098443203
             }
           },
           "100": {
             "truth": 0.062,
-            "below_floor": 0.92,
+            "below_floor": 0.924,
             "normal": {
               "coverage": 0.918,
               "draws": 500,
               "half_width": 0.04037233497206077
             },
             "normal_above": {
-              "coverage": 0.95,
-              "draws": 40,
-              "half_width": 0.052352552202539
+              "coverage": 0.9473684210526315,
+              "draws": 38,
+              "half_width": 0.053141631048976117
             },
             "normal_below": {
-              "coverage": 0.9152173913043479,
-              "draws": 460,
-              "half_width": 0.03933057695201919
+              "coverage": 0.9155844155844156,
+              "draws": 462,
+              "half_width": 0.039322046550149994
             },
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.06978749999999999
+              "half_width": 0.06978
             },
             "reported": {
               "coverage": 0.99,
               "draws": 500,
-              "half_width": 0.06671120417620313
+              "half_width": 0.06686476395972218
             }
           },
           "200": {
             "truth": 0.062,
-            "below_floor": 0.192,
+            "below_floor": 0.196,
             "normal": {
               "coverage": 0.932,
               "draws": 500,
               "half_width": 0.029032523053102773
             },
             "normal_above": {
-              "coverage": 0.9801980198019802,
-              "draws": 404,
-              "half_width": 0.03011611941598471
+              "coverage": 0.9850746268656716,
+              "draws": 402,
+              "half_width": 0.030161318954634614
             },
             "normal_below": {
-              "coverage": 0.7291666666666666,
-              "draws": 96,
-              "half_width": 0.024472388359307984
+              "coverage": 0.7142857142857143,
+              "draws": 98,
+              "half_width": 0.024402156191717074
             },
             "betting": {
               "coverage": 0.978,
@@ -3277,9 +3261,9 @@
               "half_width": 0.050787
             },
             "reported": {
-              "coverage": 0.968,
+              "coverage": 0.972,
               "draws": 500,
-              "half_width": 0.03227632448811565
+              "half_width": 0.03237620043952623
             }
           },
           "300": {
@@ -3303,7 +3287,7 @@
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.042322000000000005
+              "half_width": 0.0423215
             },
             "reported": {
               "coverage": 0.944,
@@ -3334,12 +3318,12 @@
             "betting": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.09515200000000001
+              "half_width": 0.09514
             },
             "reported": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.09501338506284512
+              "half_width": 0.09500138506284511
             }
           },
           "100": {
@@ -3363,12 +3347,12 @@
             "betting": {
               "coverage": 0.96,
               "draws": 500,
-              "half_width": 0.06833600000000001
+              "half_width": 0.068334
             },
             "reported": {
               "coverage": 0.962,
               "draws": 500,
-              "half_width": 0.06364164440675353
+              "half_width": 0.06363964440675353
             }
           },
           "200": {
@@ -3392,12 +3376,12 @@
             "betting": {
               "coverage": 0.968,
               "draws": 500,
-              "half_width": 0.050482
+              "half_width": 0.050481500000000006
             },
             "reported": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.03334743025153983
+              "half_width": 0.03334693025153983
             }
           },
           "300": {
@@ -3554,12 +3538,12 @@
             "betting": {
               "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.12106
+              "half_width": 0.12105350000000001
             },
             "reported": {
               "coverage": 0.976,
               "draws": 500,
-              "half_width": 0.11751540922632751
+              "half_width": 0.11750890922632752
             }
           },
           "100": {
@@ -3660,12 +3644,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.060429000000000004
+              "half_width": 0.060423500000000005
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.060429000000000004
+              "half_width": 0.060423500000000005
             }
           },
           "100": {
@@ -3685,17 +3669,17 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.04055
+              "half_width": 0.0405445
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.04055
+              "half_width": 0.0405445
             }
           },
           "200": {
             "truth": 0.0195,
-            "below_floor": 0.992,
+            "below_floor": 0.994,
             "normal": {
               "coverage": 0.874,
               "draws": 500,
@@ -3703,28 +3687,28 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 4,
-              "half_width": 0.02529133965559224
+              "draws": 3,
+              "half_width": 0.02702075613602325
             },
             "normal_below": {
-              "coverage": 0.8729838709677419,
-              "draws": 496,
-              "half_width": 0.015936051305706658
+              "coverage": 0.8732394366197183,
+              "draws": 497,
+              "half_width": 0.015944590319863613
             },
             "betting": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.029581
+              "half_width": 0.0295765
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.029414330717244738
+              "half_width": 0.029449624536816137
             }
           },
           "300": {
             "truth": 0.0195,
-            "below_floor": 0.936,
+            "below_floor": 0.938,
             "normal": {
               "coverage": 0.934,
               "draws": 500,
@@ -3732,23 +3716,23 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 32,
-              "half_width": 0.01861711323296918
+              "draws": 31,
+              "half_width": 0.01876488027540319
             },
             "normal_below": {
-              "coverage": 0.9294871794871795,
-              "draws": 468,
-              "half_width": 0.013366482023775807
+              "coverage": 0.929637526652452,
+              "draws": 469,
+              "half_width": 0.013367910281544973
             },
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.024239999999999998
+              "half_width": 0.024236999999999998
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.023343495246910026
+              "half_width": 0.023372422577074996
             }
           }
         },
@@ -3770,17 +3754,17 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.0863305
+              "half_width": 0.086315
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.0863305
+              "half_width": 0.086315
             }
           },
           "100": {
             "truth": 0.055,
-            "below_floor": 0.964,
+            "below_floor": 0.992,
             "normal": {
               "coverage": 0.914,
               "draws": 500,
@@ -3788,81 +3772,81 @@
             },
             "normal_above": {
               "coverage": 1.0,
-              "draws": 18,
-              "half_width": 0.03613373220876554
+              "draws": 4,
+              "half_width": 0.04722939495081327
             },
             "normal_below": {
-              "coverage": 0.9107883817427386,
-              "draws": 482,
-              "half_width": 0.02867180867595392
+              "coverage": 0.9133064516129032,
+              "draws": 496,
+              "half_width": 0.028793191056744168
             },
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.061211
+              "half_width": 0.06120350000000001
             },
             "reported": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.059864814359515565
+              "half_width": 0.06091183515960651
             }
           },
           "200": {
             "truth": 0.055,
-            "below_floor": 0.33,
+            "below_floor": 0.524,
             "normal": {
               "coverage": 0.93,
               "draws": 500,
               "half_width": 0.021865886876713723
             },
             "normal_above": {
-              "coverage": 0.982089552238806,
-              "draws": 335,
-              "half_width": 0.023091020526452448
+              "coverage": 0.9831932773109243,
+              "draws": 238,
+              "half_width": 0.02462413457051962
             },
             "normal_below": {
-              "coverage": 0.8242424242424242,
-              "draws": 165,
-              "half_width": 0.019378494315122986
+              "coverage": 0.8816793893129771,
+              "draws": 262,
+              "half_width": 0.01936030309379081
             },
             "betting": {
               "coverage": 0.982,
               "draws": 500,
-              "half_width": 0.04295040080160321
+              "half_width": 0.04294739478957916
             },
             "reported": {
-              "coverage": 0.976,
+              "coverage": 0.978,
               "draws": 500,
-              "half_width": 0.02842298375272314
+              "half_width": 0.03266108805556734
             }
           },
           "300": {
             "truth": 0.055,
-            "below_floor": 0.022,
+            "below_floor": 0.126,
             "normal": {
               "coverage": 0.956,
               "draws": 500,
               "half_width": 0.01818354068476479
             },
             "normal_above": {
-              "coverage": 0.9754601226993865,
-              "draws": 489,
-              "half_width": 0.018280978523656524
+              "coverage": 0.9725400457665904,
+              "draws": 437,
+              "half_width": 0.018669208974093927
             },
             "normal_below": {
-              "coverage": 0.09090909090909091,
-              "draws": 11,
-              "half_width": 0.013851985846759446
+              "coverage": 0.8412698412698413,
+              "draws": 63,
+              "half_width": 0.014814698741323035
             },
             "betting": {
               "coverage": 0.984,
               "draws": 500,
-              "half_width": 0.033590499999999995
+              "half_width": 0.03359
             },
             "reported": {
               "coverage": 0.97,
               "draws": 500,
-              "half_width": 0.018430296996136086
+              "half_width": 0.02015888864335809
             }
           }
         },
@@ -3884,12 +3868,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0535
+              "half_width": 0.053495499999999994
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.0535
+              "half_width": 0.053495499999999994
             }
           },
           "100": {
@@ -3909,12 +3893,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.033095
+              "half_width": 0.033091
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.033095
+              "half_width": 0.033091
             }
           },
           "200": {
@@ -3934,12 +3918,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.021439999999999997
+              "half_width": 0.021436
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.021439999999999997
+              "half_width": 0.021436
             }
           },
           "300": {
@@ -3959,12 +3943,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.016886500000000002
+              "half_width": 0.0168825
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.016886500000000002
+              "half_width": 0.0168825
             }
           }
         },
@@ -3986,12 +3970,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.05908449999999999
+              "half_width": 0.05907949999999999
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.05908449999999999
+              "half_width": 0.05907949999999999
             }
           },
           "100": {
@@ -4011,12 +3995,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.039548
+              "half_width": 0.039543999999999996
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.039548
+              "half_width": 0.039543999999999996
             }
           },
           "200": {
@@ -4040,41 +4024,41 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.029372
+              "half_width": 0.0293695
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.029331297957136477
+              "half_width": 0.029328797957136478
             }
           },
           "300": {
             "truth": 0.018,
-            "below_floor": 0.964,
+            "below_floor": 0.966,
             "normal": {
               "coverage": 0.91,
               "draws": 500,
               "half_width": 0.01254276279009866
             },
             "normal_above": {
-              "coverage": 0.9444444444444444,
-              "draws": 18,
-              "half_width": 0.017539324732941994
+              "coverage": 0.9411764705882353,
+              "draws": 17,
+              "half_width": 0.017746253206673272
             },
             "normal_below": {
-              "coverage": 0.9087136929460581,
-              "draws": 482,
-              "half_width": 0.012355391717242037
+              "coverage": 0.9089026915113871,
+              "draws": 483,
+              "half_width": 0.012358855644398519
             },
             "betting": {
               "coverage": 0.988,
               "draws": 500,
-              "half_width": 0.023784499999999997
+              "half_width": 0.023780499999999996
             },
             "reported": {
               "coverage": 0.986,
               "draws": 500,
-              "half_width": 0.023181915690385912
+              "half_width": 0.023235872609026893
             }
           }
         },
@@ -4096,12 +4080,12 @@
             "betting": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.05978699999999999
+              "half_width": 0.059781499999999994
             },
             "reported": {
               "coverage": 1.0,
               "draws": 500,
-              "half_width": 0.05978699999999999
+              "half_width": 0.059781499999999994
             }
           },
           "100": {
@@ -4121,12 +4105,12 @@
             "betting": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.0395895
+              "half_width": 0.039586500000000004
             },
             "reported": {
               "coverage": 0.998,
               "draws": 500,
-              "half_width": 0.0395895
+              "half_width": 0.039586500000000004
             }
           },
           "200": {
@@ -4150,12 +4134,12 @@
             "betting": {
               "coverage": 0.996,
               "draws": 500,
-              "half_width": 0.028669
+              "half_width": 0.028663499999999998
             },
             "reported": {
               "coverage": 0.994,
               "draws": 500,
-              "half_width": 0.02865882306277896
+              "half_width": 0.02865332306277896
             }
           },
           "300": {
@@ -4179,12 +4163,12 @@
             "betting": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.024067500000000002
+              "half_width": 0.0240635
             },
             "reported": {
               "coverage": 0.992,
               "draws": 500,
-              "half_width": 0.023363462069998654
+              "half_width": 0.023359462069998657
             }
           }
         }
@@ -4220,66 +4204,66 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 662.77,
-                    "labels_p90": 800.2,
-                    "group_coverage": 0.996,
+                    "labels": 731.54,
+                    "labels_p90": 871.4000000000001,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 609.21,
-                    "labels_p90": 694.1,
-                    "group_coverage": 0.984,
+                    "labels": 632.37,
+                    "labels_p90": 700.5,
+                    "group_coverage": 0.986,
                     "reached": 1.0,
-                    "betting_share": 0.012
+                    "betting_share": 0.008
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 652.23,
-                    "labels_p90": 763.0000000000001,
-                    "group_coverage": 0.995,
+                    "labels": 716.64,
+                    "labels_p90": 893.9000000000001,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 598.03,
-                    "labels_p90": 701.4000000000001,
-                    "group_coverage": 0.99,
+                    "labels": 626.51,
+                    "labels_p90": 721.1,
+                    "group_coverage": 0.975,
                     "reached": 1.0,
-                    "betting_share": 0.0125
+                    "betting_share": 0.015
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1398.72,
-                    "labels_p90": 1508.1000000000001,
+                    "labels": 1406.3,
+                    "labels_p90": 1507.4,
                     "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1403.27,
-                    "labels_p90": 1507.0,
-                    "group_coverage": 0.994,
+                    "labels": 1405.96,
+                    "labels_p90": 1543.0,
+                    "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1408.31,
-                    "labels_p90": 1551.0,
-                    "group_coverage": 0.9925,
+                    "labels": 1404.73,
+                    "labels_p90": 1523.3000000000002,
+                    "group_coverage": 0.995,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1396.6,
-                    "labels_p90": 1511.2,
-                    "group_coverage": 0.995,
+                    "labels": 1400.76,
+                    "labels_p90": 1497.2,
+                    "group_coverage": 0.9975,
                     "reached": 1.0,
                     "betting_share": 0.0
                   }
@@ -4290,66 +4274,66 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 715.17,
-                    "labels_p90": 847.4000000000001,
-                    "group_coverage": 0.992,
+                    "labels": 716.63,
+                    "labels_p90": 816.1,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 678.65,
-                    "labels_p90": 752.4000000000001,
-                    "group_coverage": 0.98,
+                    "labels": 687.56,
+                    "labels_p90": 773.1,
+                    "group_coverage": 0.982,
                     "reached": 1.0,
-                    "betting_share": 0.014
+                    "betting_share": 0.006
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 712.23,
-                    "labels_p90": 839.1000000000001,
-                    "group_coverage": 0.9925,
+                    "labels": 729.54,
+                    "labels_p90": 838.3000000000001,
+                    "group_coverage": 0.9875,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 667.48,
-                    "labels_p90": 762.0,
-                    "group_coverage": 0.9875,
+                    "labels": 666.51,
+                    "labels_p90": 746.0,
+                    "group_coverage": 0.9775,
                     "reached": 1.0,
-                    "betting_share": 0.005
+                    "betting_share": 0.0225
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1493.42,
-                    "labels_p90": 1604.7,
-                    "group_coverage": 0.998,
+                    "labels": 1496.85,
+                    "labels_p90": 1624.6000000000001,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1487.08,
-                    "labels_p90": 1619.5,
-                    "group_coverage": 0.996,
+                    "labels": 1489.08,
+                    "labels_p90": 1611.0,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1483.43,
-                    "labels_p90": 1584.8000000000002,
+                    "labels": 1466.08,
+                    "labels_p90": 1570.0,
                     "group_coverage": 0.9975,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1451.62,
-                    "labels_p90": 1515.8000000000002,
-                    "group_coverage": 0.9975,
+                    "labels": 1474.02,
+                    "labels_p90": 1594.9,
+                    "group_coverage": 0.9925,
                     "reached": 1.0,
                     "betting_share": 0.0
                   }
@@ -4371,68 +4355,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 793.64,
-                    "labels_p90": 971.1,
-                    "group_coverage": 0.996,
+                    "labels": 825.83,
+                    "labels_p90": 991.1,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 602.31,
-                    "labels_p90": 666.3000000000001,
-                    "group_coverage": 0.99,
+                    "labels": 610.04,
+                    "labels_p90": 683.1000000000001,
+                    "group_coverage": 0.988,
                     "reached": 1.0,
-                    "betting_share": 0.186
+                    "betting_share": 0.188
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 794.4,
-                    "labels_p90": 953.6000000000001,
-                    "group_coverage": 0.99,
+                    "labels": 792.92,
+                    "labels_p90": 918.4000000000001,
+                    "group_coverage": 0.9925,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 579.83,
-                    "labels_p90": 639.5,
-                    "group_coverage": 0.97,
+                    "labels": 602.33,
+                    "labels_p90": 667.0000000000001,
+                    "group_coverage": 0.98,
                     "reached": 1.0,
-                    "betting_share": 0.29
+                    "betting_share": 0.215
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1205.87,
-                    "labels_p90": 1297.6000000000001,
-                    "group_coverage": 0.998,
+                    "labels": 1228.32,
+                    "labels_p90": 1316.4,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1207.89,
-                    "labels_p90": 1291.6000000000001,
+                    "labels": 1220.04,
+                    "labels_p90": 1298.9,
                     "group_coverage": 0.998,
                     "reached": 1.0,
-                    "betting_share": 0.014
+                    "betting_share": 0.004
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1212.94,
-                    "labels_p90": 1319.3000000000002,
-                    "group_coverage": 0.9975,
+                    "labels": 1225.13,
+                    "labels_p90": 1306.5000000000002,
+                    "group_coverage": 0.995,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1185.36,
-                    "labels_p90": 1265.2,
+                    "labels": 1209.99,
+                    "labels_p90": 1299.5,
                     "group_coverage": 0.995,
                     "reached": 1.0,
-                    "betting_share": 0.01
+                    "betting_share": 0.005
                   }
                 }
               }
@@ -4441,68 +4425,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 811.38,
-                    "labels_p90": 1010.8000000000001,
+                    "labels": 809.6,
+                    "labels_p90": 985.4000000000001,
                     "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 615.53,
-                    "labels_p90": 690.5,
-                    "group_coverage": 0.98,
+                    "labels": 615.96,
+                    "labels_p90": 683.3000000000001,
+                    "group_coverage": 0.978,
                     "reached": 1.0,
-                    "betting_share": 0.222
+                    "betting_share": 0.2
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 802.21,
-                    "labels_p90": 942.3000000000001,
-                    "group_coverage": 0.98,
+                    "labels": 806.11,
+                    "labels_p90": 992.7000000000003,
+                    "group_coverage": 0.9925,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 608.84,
-                    "labels_p90": 670.2,
-                    "group_coverage": 0.9825,
+                    "labels": 603.73,
+                    "labels_p90": 695.2,
+                    "group_coverage": 0.97,
                     "reached": 1.0,
-                    "betting_share": 0.255
+                    "betting_share": 0.26
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1257.16,
-                    "labels_p90": 1338.1,
-                    "group_coverage": 0.996,
+                    "labels": 1270.36,
+                    "labels_p90": 1360.4,
+                    "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1249.09,
-                    "labels_p90": 1330.4,
-                    "group_coverage": 0.996,
+                    "labels": 1248.66,
+                    "labels_p90": 1345.5,
+                    "group_coverage": 0.992,
                     "reached": 1.0,
-                    "betting_share": 0.004
+                    "betting_share": 0.008
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1257.78,
-                    "labels_p90": 1345.4,
-                    "group_coverage": 0.99,
+                    "labels": 1259.29,
+                    "labels_p90": 1332.8000000000002,
+                    "group_coverage": 0.995,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1240.42,
-                    "labels_p90": 1313.0,
-                    "group_coverage": 0.9975,
+                    "labels": 1236.99,
+                    "labels_p90": 1308.5,
+                    "group_coverage": 0.995,
                     "reached": 1.0,
-                    "betting_share": 0.005
+                    "betting_share": 0.0125
                   }
                 }
               }
@@ -4522,68 +4506,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 918.32,
-                    "labels_p90": 1047.6000000000001,
+                    "labels": 1414.54,
+                    "labels_p90": 1717.500000000001,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 586.43,
-                    "labels_p90": 653.2,
-                    "group_coverage": 0.996,
+                    "labels": 637.55,
+                    "labels_p90": 722.4000000000001,
+                    "group_coverage": 0.99,
                     "reached": 1.0,
-                    "betting_share": 0.478
+                    "betting_share": 0.676
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 912.43,
-                    "labels_p90": 1050.5,
+                    "labels": 1348.7,
+                    "labels_p90": 1678.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 585.17,
-                    "labels_p90": 652.1,
-                    "group_coverage": 0.9875,
+                    "labels": 623.68,
+                    "labels_p90": 688.2,
+                    "group_coverage": 0.9925,
                     "reached": 1.0,
-                    "betting_share": 0.6175
+                    "betting_share": 0.875
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 976.32,
-                    "labels_p90": 1100.7,
+                    "labels": 1379.45,
+                    "labels_p90": 1686.0,
+                    "group_coverage": 0.998,
+                    "reached": 1.0,
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 1129.88,
+                    "labels_p90": 1241.4,
+                    "group_coverage": 0.99,
+                    "reached": 1.0,
+                    "betting_share": 0.288
+                  }
+                },
+                "groups of 100+ rows": {
+                  "floor only": {
+                    "labels": 1351.33,
+                    "labels_p90": 1587.3,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 883.23,
-                    "labels_p90": 988.7,
-                    "group_coverage": 0.994,
-                    "reached": 0.99,
-                    "betting_share": 0.128
-                  }
-                },
-                "groups of 100+ rows": {
-                  "floor only": {
-                    "labels": 938.02,
-                    "labels_p90": 1035.6000000000001,
-                    "group_coverage": 0.9925,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 883.16,
-                    "labels_p90": 1002.5,
+                    "labels": 1147.71,
+                    "labels_p90": 1268.0,
                     "group_coverage": 0.995,
                     "reached": 1.0,
-                    "betting_share": 0.1825
+                    "betting_share": 0.32
                   }
                 }
               }
@@ -4592,68 +4576,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 956.41,
-                    "labels_p90": 1073.9,
-                    "group_coverage": 0.996,
+                    "labels": 1167.95,
+                    "labels_p90": 1286.0,
+                    "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 588.17,
-                    "labels_p90": 653.6,
-                    "group_coverage": 0.988,
+                    "labels": 630.22,
+                    "labels_p90": 704.2,
+                    "group_coverage": 0.986,
                     "reached": 1.0,
-                    "betting_share": 0.458
+                    "betting_share": 0.594
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 921.98,
-                    "labels_p90": 1079.0,
+                    "labels": 1145.7,
+                    "labels_p90": 1268.0,
                     "group_coverage": 0.9975,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 580.96,
-                    "labels_p90": 644.1,
-                    "group_coverage": 0.995,
+                    "labels": 624.67,
+                    "labels_p90": 696.1,
+                    "group_coverage": 0.9875,
                     "reached": 1.0,
-                    "betting_share": 0.5925
+                    "betting_share": 0.74
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1043.79,
-                    "labels_p90": 1173.4,
-                    "group_coverage": 0.996,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 933.27,
-                    "labels_p90": 1067.3000000000002,
-                    "group_coverage": 0.986,
-                    "reached": 1.0,
-                    "betting_share": 0.186
-                  }
-                },
-                "groups of 100+ rows": {
-                  "floor only": {
-                    "labels": 1027.85,
-                    "labels_p90": 1156.2,
+                    "labels": 1206.59,
+                    "labels_p90": 1294.2,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 945.2,
-                    "labels_p90": 1061.1,
-                    "group_coverage": 0.99,
+                    "labels": 1105.51,
+                    "labels_p90": 1235.8000000000002,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
-                    "betting_share": 0.19
+                    "betting_share": 0.158
+                  }
+                },
+                "groups of 100+ rows": {
+                  "floor only": {
+                    "labels": 1186.34,
+                    "labels_p90": 1278.0,
+                    "group_coverage": 1.0,
+                    "reached": 1.0,
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 1084.26,
+                    "labels_p90": 1227.1,
+                    "group_coverage": 0.9875,
+                    "reached": 1.0,
+                    "betting_share": 0.2175
                   }
                 }
               }
@@ -4673,68 +4657,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1643.65,
-                    "labels_p90": 2000.0,
+                    "labels": 1659.26,
+                    "labels_p90": 1991.9,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 485.8,
-                    "labels_p90": 567.0,
-                    "group_coverage": 1.0,
+                    "labels": 489.09,
+                    "labels_p90": 561.2,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.8
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1609.84,
-                    "labels_p90": 1803.5,
+                    "labels": 1653.53,
+                    "labels_p90": 1911.5,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 467.12,
-                    "labels_p90": 535.0000000000001,
+                    "labels": 463.55,
+                    "labels_p90": 515.1,
                     "group_coverage": 1.0,
                     "reached": 1.0,
-                    "betting_share": 0.9975
+                    "betting_share": 1.0
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1625.75,
-                    "labels_p90": 1816.0000000000002,
+                    "labels": 1638.67,
+                    "labels_p90": 1897.7,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 918.06,
-                    "labels_p90": 1035.2,
-                    "group_coverage": 0.994,
+                    "labels": 985.59,
+                    "labels_p90": 1128.6000000000001,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
-                    "betting_share": 0.726
+                    "betting_share": 0.63
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1645.5,
-                    "labels_p90": 1934.6000000000001,
-                    "group_coverage": 0.9975,
+                    "labels": 1641.66,
+                    "labels_p90": 1960.0,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 944.56,
-                    "labels_p90": 1074.8000000000002,
-                    "group_coverage": 0.99,
+                    "labels": 955.88,
+                    "labels_p90": 1103.2,
+                    "group_coverage": 0.9975,
                     "reached": 1.0,
-                    "betting_share": 0.89
+                    "betting_share": 0.805
                   }
                 }
               }
@@ -4743,15 +4727,15 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1630.34,
-                    "labels_p90": 1855.6000000000001,
+                    "labels": 1698.56,
+                    "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 467.29,
-                    "labels_p90": 593.2,
+                    "labels": 478.79,
+                    "labels_p90": 579.3000000000001,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.8
@@ -4759,15 +4743,15 @@
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1628.85,
-                    "labels_p90": 1847.3000000000002,
+                    "labels": 1667.48,
+                    "labels_p90": 1992.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 475.59,
-                    "labels_p90": 565.4000000000001,
+                    "labels": 479.69,
+                    "labels_p90": 579.7,
                     "group_coverage": 0.9975,
                     "reached": 1.0,
                     "betting_share": 1.0
@@ -4777,34 +4761,34 @@
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1605.79,
-                    "labels_p90": 1861.1000000000004,
+                    "labels": 1667.57,
+                    "labels_p90": 1989.9,
                     "group_coverage": 1.0,
-                    "reached": 1.0,
+                    "reached": 0.99,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 926.29,
-                    "labels_p90": 1047.5,
-                    "group_coverage": 0.998,
+                    "labels": 932.99,
+                    "labels_p90": 1082.1,
+                    "group_coverage": 0.99,
                     "reached": 1.0,
-                    "betting_share": 0.704
+                    "betting_share": 0.712
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1630.74,
-                    "labels_p90": 1882.0000000000005,
+                    "labels": 1636.85,
+                    "labels_p90": 1853.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 931.38,
-                    "labels_p90": 1064.2,
-                    "group_coverage": 0.9975,
+                    "labels": 924.95,
+                    "labels_p90": 1056.0,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
-                    "betting_share": 0.8825
+                    "betting_share": 0.8525
                   }
                 }
               }
@@ -4852,68 +4836,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1030.85,
-                    "labels_p90": 1189.4,
+                    "labels": 1041.12,
+                    "labels_p90": 1229.0000000000005,
                     "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 940.54,
-                    "labels_p90": 995.1,
-                    "group_coverage": 0.996,
+                    "labels": 950.46,
+                    "labels_p90": 1019.1,
+                    "group_coverage": 0.997,
                     "reached": 1.0,
-                    "betting_share": 0.014
+                    "betting_share": 0.013
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 862.84,
-                    "labels_p90": 1016.5,
+                    "labels": 904.91,
+                    "labels_p90": 1024.2,
                     "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 799.54,
-                    "labels_p90": 874.3000000000001,
+                    "labels": 803.42,
+                    "labels_p90": 867.1,
                     "group_coverage": 0.988,
                     "reached": 1.0,
-                    "betting_share": 0.024
+                    "betting_share": 0.026
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1299.55,
-                    "labels_p90": 1444.1,
-                    "group_coverage": 0.997,
+                    "labels": 1279.04,
+                    "labels_p90": 1365.5,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1268.83,
-                    "labels_p90": 1360.4,
-                    "group_coverage": 1.0,
+                    "labels": 1294.5,
+                    "labels_p90": 1383.6000000000001,
+                    "group_coverage": 0.995,
                     "reached": 1.0,
                     "betting_share": 0.0
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1144.48,
-                    "labels_p90": 1237.1000000000001,
-                    "group_coverage": 0.996,
+                    "labels": 1139.19,
+                    "labels_p90": 1219.0,
+                    "group_coverage": 0.988,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1134.74,
-                    "labels_p90": 1219.0,
-                    "group_coverage": 0.998,
+                    "labels": 1134.97,
+                    "labels_p90": 1236.5000000000002,
+                    "group_coverage": 0.992,
                     "reached": 1.0,
-                    "betting_share": 0.002
+                    "betting_share": 0.0
                   }
                 }
               }
@@ -4922,49 +4906,49 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 997.79,
-                    "labels_p90": 1113.2,
-                    "group_coverage": 0.998,
+                    "labels": 1011.03,
+                    "labels_p90": 1131.2,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 954.21,
-                    "labels_p90": 1016.1,
-                    "group_coverage": 0.992,
+                    "labels": 954.93,
+                    "labels_p90": 1025.0,
+                    "group_coverage": 0.999,
                     "reached": 1.0,
-                    "betting_share": 0.02
+                    "betting_share": 0.009
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 870.83,
-                    "labels_p90": 1005.9000000000001,
-                    "group_coverage": 0.992,
+                    "labels": 860.99,
+                    "labels_p90": 977.9000000000001,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 807.77,
-                    "labels_p90": 869.7,
+                    "labels": 810.37,
+                    "labels_p90": 868.8000000000001,
                     "group_coverage": 0.992,
                     "reached": 1.0,
-                    "betting_share": 0.032
+                    "betting_share": 0.034
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1327.84,
-                    "labels_p90": 1410.7,
+                    "labels": 1335.26,
+                    "labels_p90": 1452.3000000000002,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1333.28,
-                    "labels_p90": 1418.0,
+                    "labels": 1333.8,
+                    "labels_p90": 1430.1000000000001,
                     "group_coverage": 0.997,
                     "reached": 1.0,
                     "betting_share": 0.0
@@ -4972,16 +4956,16 @@
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1198.17,
-                    "labels_p90": 1306.7,
-                    "group_coverage": 0.996,
+                    "labels": 1193.5,
+                    "labels_p90": 1324.7,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1197.72,
-                    "labels_p90": 1320.8000000000002,
-                    "group_coverage": 0.99,
+                    "labels": 1184.8,
+                    "labels_p90": 1272.4,
+                    "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   }
@@ -5008,101 +4992,31 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 993.55,
-                    "labels_p90": 1172.8000000000002,
-                    "group_coverage": 0.997,
+                    "labels": 1054.22,
+                    "labels_p90": 1202.6000000000001,
+                    "group_coverage": 0.999,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 787.96,
-                    "labels_p90": 844.1,
-                    "group_coverage": 0.995,
-                    "reached": 1.0,
-                    "betting_share": 0.213
-                  }
-                },
-                "groups of 100+ rows": {
-                  "floor only": {
-                    "labels": 865.31,
-                    "labels_p90": 1003.4000000000001,
-                    "group_coverage": 0.99,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 642.24,
-                    "labels_p90": 718.1000000000001,
-                    "group_coverage": 0.988,
-                    "reached": 1.0,
-                    "betting_share": 0.446
-                  }
-                }
-              },
-              "0.03": {
-                "every group": {
-                  "floor only": {
-                    "labels": 1183.27,
-                    "labels_p90": 1301.0,
-                    "group_coverage": 1.0,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 1162.63,
-                    "labels_p90": 1280.5000000000002,
-                    "group_coverage": 0.998,
-                    "reached": 1.0,
-                    "betting_share": 0.042
-                  }
-                },
-                "groups of 100+ rows": {
-                  "floor only": {
-                    "labels": 1050.2,
-                    "labels_p90": 1159.5,
-                    "group_coverage": 0.998,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 1021.19,
-                    "labels_p90": 1123.7,
-                    "group_coverage": 0.996,
-                    "reached": 1.0,
-                    "betting_share": 0.104
-                  }
-                }
-              }
-            },
-            "Laya": {
-              "0.05": {
-                "every group": {
-                  "floor only": {
-                    "labels": 1029.38,
-                    "labels_p90": 1219.6000000000001,
-                    "group_coverage": 0.997,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 797.66,
-                    "labels_p90": 871.0,
+                    "labels": 794.37,
+                    "labels_p90": 869.5,
                     "group_coverage": 0.993,
                     "reached": 1.0,
-                    "betting_share": 0.238
+                    "betting_share": 0.252
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 871.91,
-                    "labels_p90": 996.0000000000002,
-                    "group_coverage": 0.996,
+                    "labels": 877.85,
+                    "labels_p90": 1055.1,
+                    "group_coverage": 0.988,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 650.14,
-                    "labels_p90": 719.5,
+                    "labels": 650.41,
+                    "labels_p90": 731.1,
                     "group_coverage": 0.982,
                     "reached": 1.0,
                     "betting_share": 0.45
@@ -5112,34 +5026,104 @@
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1250.29,
-                    "labels_p90": 1350.0,
-                    "group_coverage": 0.999,
+                    "labels": 1202.99,
+                    "labels_p90": 1325.7,
+                    "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1227.78,
-                    "labels_p90": 1323.3,
-                    "group_coverage": 0.998,
+                    "labels": 1170.65,
+                    "labels_p90": 1293.3,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
-                    "betting_share": 0.044
+                    "betting_share": 0.051
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1109.55,
-                    "labels_p90": 1235.4,
+                    "labels": 1062.42,
+                    "labels_p90": 1178.2,
+                    "group_coverage": 0.992,
+                    "reached": 1.0,
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 1031.0,
+                    "labels_p90": 1123.2,
+                    "group_coverage": 0.994,
+                    "reached": 1.0,
+                    "betting_share": 0.086
+                  }
+                }
+              }
+            },
+            "Laya": {
+              "0.05": {
+                "every group": {
+                  "floor only": {
+                    "labels": 1038.78,
+                    "labels_p90": 1197.2,
+                    "group_coverage": 0.997,
+                    "reached": 1.0,
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 795.42,
+                    "labels_p90": 867.2,
+                    "group_coverage": 0.99,
+                    "reached": 1.0,
+                    "betting_share": 0.235
+                  }
+                },
+                "groups of 100+ rows": {
+                  "floor only": {
+                    "labels": 868.78,
+                    "labels_p90": 1042.3,
+                    "group_coverage": 0.994,
+                    "reached": 1.0,
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 664.75,
+                    "labels_p90": 717.3000000000001,
+                    "group_coverage": 0.988,
+                    "reached": 1.0,
+                    "betting_share": 0.408
+                  }
+                }
+              },
+              "0.03": {
+                "every group": {
+                  "floor only": {
+                    "labels": 1246.14,
+                    "labels_p90": 1335.4,
                     "group_coverage": 0.996,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1093.14,
-                    "labels_p90": 1189.0,
-                    "group_coverage": 0.996,
+                    "labels": 1228.99,
+                    "labels_p90": 1351.1000000000001,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
-                    "betting_share": 0.096
+                    "betting_share": 0.048
+                  }
+                },
+                "groups of 100+ rows": {
+                  "floor only": {
+                    "labels": 1111.0,
+                    "labels_p90": 1199.3,
+                    "group_coverage": 0.998,
+                    "reached": 1.0,
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 1076.38,
+                    "labels_p90": 1188.1,
+                    "group_coverage": 0.998,
+                    "reached": 1.0,
+                    "betting_share": 0.082
                   }
                 }
               }
@@ -5164,68 +5148,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1234.35,
-                    "labels_p90": 1352.0,
-                    "group_coverage": 0.999,
-                    "reached": 1.0,
-                    "betting_share": 0.0
-                  },
-                  "with betting": {
-                    "labels": 806.98,
-                    "labels_p90": 867.1,
-                    "group_coverage": 0.997,
-                    "reached": 1.0,
-                    "betting_share": 0.268
-                  }
-                },
-                "groups of 100+ rows": {
-                  "floor only": {
-                    "labels": 1094.58,
-                    "labels_p90": 1219.4,
+                    "labels": 1551.0,
+                    "labels_p90": 1816.1000000000004,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 670.13,
-                    "labels_p90": 739.1,
+                    "labels": 837.13,
+                    "labels_p90": 916.1,
+                    "group_coverage": 0.997,
+                    "reached": 1.0,
+                    "betting_share": 0.376
+                  }
+                },
+                "groups of 100+ rows": {
+                  "floor only": {
+                    "labels": 1417.3,
+                    "labels_p90": 1654.7,
                     "group_coverage": 0.998,
                     "reached": 1.0,
-                    "betting_share": 0.504
+                    "betting_share": 0.0
+                  },
+                  "with betting": {
+                    "labels": 693.95,
+                    "labels_p90": 761.0,
+                    "group_coverage": 0.998,
+                    "reached": 1.0,
+                    "betting_share": 0.732
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1313.91,
-                    "labels_p90": 1412.7,
+                    "labels": 1539.15,
+                    "labels_p90": 1783.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1172.9,
-                    "labels_p90": 1262.0,
-                    "group_coverage": 0.997,
+                    "labels": 1196.31,
+                    "labels_p90": 1302.0,
+                    "group_coverage": 0.996,
                     "reached": 1.0,
-                    "betting_share": 0.137
+                    "betting_share": 0.238
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1173.82,
-                    "labels_p90": 1285.5,
-                    "group_coverage": 0.998,
+                    "labels": 1396.03,
+                    "labels_p90": 1641.0,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1022.82,
-                    "labels_p90": 1123.5,
+                    "labels": 1051.28,
+                    "labels_p90": 1163.0,
                     "group_coverage": 0.996,
                     "reached": 1.0,
-                    "betting_share": 0.256
+                    "betting_share": 0.464
                   }
                 }
               }
@@ -5234,68 +5218,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1237.0,
-                    "labels_p90": 1362.3,
+                    "labels": 1283.34,
+                    "labels_p90": 1363.0000000000002,
                     "group_coverage": 0.999,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 822.48,
-                    "labels_p90": 891.2,
-                    "group_coverage": 0.999,
+                    "labels": 809.03,
+                    "labels_p90": 881.3000000000001,
+                    "group_coverage": 0.995,
                     "reached": 1.0,
-                    "betting_share": 0.266
+                    "betting_share": 0.308
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1109.89,
-                    "labels_p90": 1220.3,
-                    "group_coverage": 0.996,
+                    "labels": 1152.94,
+                    "labels_p90": 1230.4000000000003,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 676.0,
-                    "labels_p90": 753.4000000000001,
-                    "group_coverage": 0.998,
+                    "labels": 676.29,
+                    "labels_p90": 750.3000000000001,
+                    "group_coverage": 0.988,
                     "reached": 1.0,
-                    "betting_share": 0.474
+                    "betting_share": 0.616
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1328.45,
-                    "labels_p90": 1422.3000000000002,
+                    "labels": 1357.67,
+                    "labels_p90": 1461.6000000000001,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1136.77,
-                    "labels_p90": 1224.0,
+                    "labels": 1180.17,
+                    "labels_p90": 1286.8000000000002,
                     "group_coverage": 0.998,
                     "reached": 1.0,
-                    "betting_share": 0.138
+                    "betting_share": 0.157
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1159.04,
-                    "labels_p90": 1258.5,
-                    "group_coverage": 1.0,
+                    "labels": 1199.06,
+                    "labels_p90": 1261.6000000000001,
+                    "group_coverage": 0.998,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 997.66,
-                    "labels_p90": 1071.0,
-                    "group_coverage": 0.992,
+                    "labels": 1043.99,
+                    "labels_p90": 1141.0,
+                    "group_coverage": 0.986,
                     "reached": 1.0,
-                    "betting_share": 0.252
+                    "betting_share": 0.294
                   }
                 }
               }
@@ -5320,32 +5304,32 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1807.81,
+                    "labels": 1885.17,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 660.53,
-                    "labels_p90": 735.1000000000001,
-                    "group_coverage": 0.998,
+                    "labels": 658.48,
+                    "labels_p90": 745.3000000000001,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
-                    "betting_share": 0.507
+                    "betting_share": 0.505
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1678.01,
+                    "labels": 1729.13,
                     "labels_p90": 1858.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 538.77,
-                    "labels_p90": 609.0,
-                    "group_coverage": 0.998,
+                    "labels": 534.74,
+                    "labels_p90": 610.2,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
                     "betting_share": 0.894
                   }
@@ -5354,34 +5338,34 @@
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1814.35,
+                    "labels": 1831.1,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1054.71,
-                    "labels_p90": 1115.9000000000003,
-                    "group_coverage": 0.998,
+                    "labels": 1064.71,
+                    "labels_p90": 1135.0,
+                    "group_coverage": 0.999,
                     "reached": 1.0,
-                    "betting_share": 0.322
+                    "betting_share": 0.309
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1666.11,
+                    "labels": 1698.38,
                     "labels_p90": 1858.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 905.46,
-                    "labels_p90": 970.1,
-                    "group_coverage": 0.998,
+                    "labels": 920.13,
+                    "labels_p90": 995.8000000000002,
+                    "group_coverage": 1.0,
                     "reached": 1.0,
-                    "betting_share": 0.594
+                    "betting_share": 0.598
                   }
                 }
               }
@@ -5390,68 +5374,68 @@
               "0.05": {
                 "every group": {
                   "floor only": {
-                    "labels": 1825.18,
+                    "labels": 1862.01,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 627.32,
-                    "labels_p90": 705.6,
-                    "group_coverage": 0.998,
+                    "labels": 612.78,
+                    "labels_p90": 700.2,
+                    "group_coverage": 0.999,
                     "reached": 1.0,
-                    "betting_share": 0.509
+                    "betting_share": 0.506
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1656.39,
+                    "labels": 1748.32,
                     "labels_p90": 1858.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 490.04,
-                    "labels_p90": 579.5,
-                    "group_coverage": 0.996,
+                    "labels": 501.84,
+                    "labels_p90": 602.3000000000002,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
-                    "betting_share": 0.908
+                    "betting_share": 0.898
                   }
                 }
               },
               "0.03": {
                 "every group": {
                   "floor only": {
-                    "labels": 1813.44,
+                    "labels": 1880.57,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 1067.83,
-                    "labels_p90": 1171.8000000000002,
-                    "group_coverage": 0.998,
+                    "labels": 1070.5,
+                    "labels_p90": 1143.1,
+                    "group_coverage": 0.999,
                     "reached": 1.0,
-                    "betting_share": 0.303
+                    "betting_share": 0.309
                   }
                 },
                 "groups of 100+ rows": {
                   "floor only": {
-                    "labels": 1651.9,
+                    "labels": 1710.66,
                     "labels_p90": 1858.0,
                     "group_coverage": 1.0,
                     "reached": 1.0,
                     "betting_share": 0.0
                   },
                   "with betting": {
-                    "labels": 925.22,
-                    "labels_p90": 1005.2,
-                    "group_coverage": 1.0,
+                    "labels": 920.17,
+                    "labels_p90": 992.0,
+                    "group_coverage": 0.994,
                     "reached": 1.0,
-                    "betting_share": 0.588
+                    "betting_share": 0.628
                   }
                 }
               }

@@ -14,8 +14,8 @@
             "no_interval": 0.0,
             "width_ppi": 69.91527330418367,
             "width_labels_only": 130.6440904181123,
-            "share_reliable": 0.987,
-            "coverage_when_reliable": 0.9817629179331308
+            "share_reliable": 0.098,
+            "coverage_when_reliable": 0.9693877551020408
           },
           "100": {
             "coverage_ppi": 0.996,
@@ -23,8 +23,8 @@
             "no_interval": 0.0,
             "width_ppi": 56.25300783864448,
             "width_labels_only": 92.56819254237227,
-            "share_reliable": 1.0,
-            "coverage_when_reliable": 0.996
+            "share_reliable": 0.591,
+            "coverage_when_reliable": 0.9966159052453468
           },
           "150": {
             "coverage_ppi": 1.0,
@@ -32,7 +32,7 @@
             "no_interval": 0.0,
             "width_ppi": 50.49666778422454,
             "width_labels_only": 75.5010987639777,
-            "share_reliable": 1.0,
+            "share_reliable": 0.9125,
             "coverage_when_reliable": 1.0
           }
         }
@@ -47,8 +47,8 @@
             "no_interval": 0.0,
             "width_ppi": 65.29219793836943,
             "width_labels_only": 115.71747599795741,
-            "share_reliable": 0.736,
-            "coverage_when_reliable": 0.9966032608695652
+            "share_reliable": 0.0685,
+            "coverage_when_reliable": 0.9927007299270073
           },
           "100": {
             "coverage_ppi": 0.987,
@@ -56,8 +56,8 @@
             "no_interval": 0.0,
             "width_ppi": 51.91052316699791,
             "width_labels_only": 82.25443890488894,
-            "share_reliable": 1.0,
-            "coverage_when_reliable": 0.987
+            "share_reliable": 0.5615,
+            "coverage_when_reliable": 0.9804096170970614
           },
           "150": {
             "coverage_ppi": 0.9965,
@@ -65,8 +65,8 @@
             "no_interval": 0.0,
             "width_ppi": 46.223333028336654,
             "width_labels_only": 67.18276681421482,
-            "share_reliable": 1.0,
-            "coverage_when_reliable": 0.9965
+            "share_reliable": 0.8965,
+            "coverage_when_reliable": 0.9960959286112661
           }
         }
       },
@@ -80,8 +80,8 @@
             "no_interval": 0.0005,
             "width_ppi": 46.704512753525826,
             "width_labels_only": 91.24520672616364,
-            "share_reliable": 0.089,
-            "coverage_when_reliable": 0.9269662921348315
+            "share_reliable": 0.0015,
+            "coverage_when_reliable": 1.0
           },
           "100": {
             "coverage_ppi": 0.969,
@@ -89,8 +89,8 @@
             "no_interval": 0.0,
             "width_ppi": 38.504931399845574,
             "width_labels_only": 65.07105142518317,
-            "share_reliable": 0.853,
-            "coverage_when_reliable": 0.9935521688159438
+            "share_reliable": 0.0315,
+            "coverage_when_reliable": 1.0
           },
           "150": {
             "coverage_ppi": 0.9945,
@@ -98,8 +98,8 @@
             "no_interval": 0.0,
             "width_ppi": 34.70791643000765,
             "width_labels_only": 53.425672255968706,
-            "share_reliable": 0.999,
-            "coverage_when_reliable": 0.9954954954954955
+            "share_reliable": 0.143,
+            "coverage_when_reliable": 1.0
           }
         }
       },
@@ -113,8 +113,8 @@
             "no_interval": 0.0045,
             "width_ppi": 37.858639422151654,
             "width_labels_only": 74.93804712029929,
-            "share_reliable": 0.006,
-            "coverage_when_reliable": 1.0
+            "share_reliable": 0.0,
+            "coverage_when_reliable": null
           },
           "100": {
             "coverage_ppi": 0.9655,
@@ -122,8 +122,8 @@
             "no_interval": 0.0,
             "width_ppi": 32.06578289238546,
             "width_labels_only": 54.165778654145676,
-            "share_reliable": 0.336,
-            "coverage_when_reliable": 0.9925595238095238
+            "share_reliable": 0.002,
+            "coverage_when_reliable": 1.0
           },
           "150": {
             "coverage_ppi": 0.9865,
@@ -131,8 +131,8 @@
             "no_interval": 0.0,
             "width_ppi": 28.95922950081723,
             "width_labels_only": 44.68085187847983,
-            "share_reliable": 0.883,
-            "coverage_when_reliable": 0.9949037372593431
+            "share_reliable": 0.023,
+            "coverage_when_reliable": 1.0
           }
         }
       },
@@ -146,8 +146,8 @@
             "no_interval": 0.0235,
             "width_ppi": 32.694874529595985,
             "width_labels_only": 65.75928697685355,
-            "share_reliable": 0.0005,
-            "coverage_when_reliable": 1.0
+            "share_reliable": 0.0,
+            "coverage_when_reliable": null
           },
           "100": {
             "coverage_ppi": 0.971,
@@ -155,8 +155,8 @@
             "no_interval": 0.0,
             "width_ppi": 28.190996890486442,
             "width_labels_only": 48.99413633506436,
-            "share_reliable": 0.122,
-            "coverage_when_reliable": 0.9836065573770492
+            "share_reliable": 0.0,
+            "coverage_when_reliable": null
           },
           "150": {
             "coverage_ppi": 0.984,
@@ -164,8 +164,8 @@
             "no_interval": 0.0,
             "width_ppi": 25.60504172098878,
             "width_labels_only": 40.14823773699821,
-            "share_reliable": 0.608,
-            "coverage_when_reliable": 0.9893092105263158
+            "share_reliable": 0.001,
+            "coverage_when_reliable": 1.0
           }
         }
       },
@@ -188,7 +188,7 @@
             "no_interval": 0.0045,
             "width_ppi": 29.176113046766694,
             "width_labels_only": 39.71357864352674,
-            "share_reliable": 0.0075,
+            "share_reliable": 0.002,
             "coverage_when_reliable": 1.0
           },
           "150": {
@@ -197,8 +197,8 @@
             "no_interval": 0.0,
             "width_ppi": 25.4580241524082,
             "width_labels_only": 33.067221684075776,
-            "share_reliable": 0.1225,
-            "coverage_when_reliable": 0.9795918367346939
+            "share_reliable": 0.047,
+            "coverage_when_reliable": 1.0
           }
         }
       },
@@ -230,7 +230,7 @@
             "no_interval": 0.001,
             "width_ppi": 23.5839388397196,
             "width_labels_only": 28.298842955163426,
-            "share_reliable": 0.011,
+            "share_reliable": 0.0085,
             "coverage_when_reliable": 1.0
           }
         }
@@ -263,8 +263,8 @@
             "no_interval": 0.0035,
             "width_ppi": 16.634096807156713,
             "width_labels_only": 26.359656515210865,
-            "share_reliable": 0.003,
-            "coverage_when_reliable": 0.6666666666666666
+            "share_reliable": 0.0,
+            "coverage_when_reliable": null
           }
         }
       },
@@ -329,8 +329,8 @@
             "no_interval": 0.004,
             "width_ppi": 18.051522926133316,
             "width_labels_only": 25.413316368638085,
-            "share_reliable": 0.001,
-            "coverage_when_reliable": 0.5
+            "share_reliable": 0.0,
+            "coverage_when_reliable": null
           }
         }
       }
@@ -351,8 +351,8 @@
             "no_interval": 0.0,
             "width_ppi": 72.24137375861775,
             "width_labels_only": 113.3928686919299,
-            "share_reliable": 0.649,
-            "coverage_when_reliable": 0.9915254237288136
+            "share_reliable": 0.1645,
+            "coverage_when_reliable": 0.9756838905775076
           },
           "100": {
             "coverage_ppi": 0.982,
@@ -360,8 +360,8 @@
             "no_interval": 0.0,
             "width_ppi": 55.44968354763629,
             "width_labels_only": 80.58163890560292,
-            "share_reliable": 1.0,
-            "coverage_when_reliable": 0.982
+            "share_reliable": 0.8265,
+            "coverage_when_reliable": 0.9800362976406534
           },
           "150": {
             "coverage_ppi": 0.9915,
@@ -369,8 +369,8 @@
             "no_interval": 0.0,
             "width_ppi": 48.578912922831115,
             "width_labels_only": 65.98741396963158,
-            "share_reliable": 1.0,
-            "coverage_when_reliable": 0.9915
+            "share_reliable": 0.988,
+            "coverage_when_reliable": 0.9913967611336032
           }
         }
       }

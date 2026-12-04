@@ -2,6 +2,36 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-04
+
+### Changed (a floor on disagreements for `estimate`'s usual interval, #52)
+- **The problem (#51).** In one cell of DecideSQL's decisions, the usual interval (PPI++) held in only 91.0 % of draws.
+  - That cell's model had rare errors (4.5 % of rows), nearly all false yeses, so 200 labels held a median of 9 of them.
+  - The floor of 10 labels each way counts labels, not the model's errors, and the correction is made of those errors.
+- **The change.** The usual interval also needs 5 labelled rows where the model's answer and the label disagree (`estimate.MIN_DISAGREE`). Below either floor, the betting interval is used.
+  - `docket.estimate()` counts the disagreements, as its Python twin does (migration 017, a new column `disagreements`). The CLI's notes name both floors.
+  - `estimate --by` with unweighted labels drawn at random applies it to each group's interval. The group's plan counts the labels it needs to reach 5, at the rate it has shown, or takes betting's route when that is shorter.
+  - Weighted shares and `--with` keep their floors.
+- **Chosen** by `jevbench disagreefloor` (new, no API calls) among 5, 10, 15, 20 and 30, by the rule fixed in #52. The rule built the smallest floor with no cell significantly below 95 % (one-sided exact binomial at 0.05 over the cells) on three sets:
+  - #51's draws, 269 cells;
+  - fresh draws of the same cells;
+  - #30's Kubernetes and CFPB answers, 152 cells.
+
+  It also needed DecideSQL coverage to average at least 94 %. All five candidates passed. With D = 0, the harness gave #51's coverage in all 269 cells.
+- **What it fixed.**
+  - #51's cell held in 95.0 %, against 91.0 %. On fresh draws it held in 97.2 %, against 93.4 %.
+  - Cells under 93 % fell from 12 and 7 of 269 to 5 and 1, about the 4 that chance gives.
+- **What it costs: width, where the labels show few of the model's errors.**
+  - **DecideSQL's cells:** half of the draws now use betting (40 % before), and intervals are 15 % wider on average. They are about 4 times wider where the median draw held no disagreement at all: GPT-4.1 deciding "towed", whose usual interval had held in 96–98 %.
+  - **Kubernetes and CFPB answers:** 4 % wider on average. Jev on Kubernetes is 14–15 % wider at 50–100 labels (1.2–1.9 times for its two commonest SIGs), and unchanged from 300 labels.
+  - **`estimate --by` rounds:** 2.8 % more labels in all. Mortgage by region at ± 3 took 31 % more with Jev.
+- **Re-measured: the README's numbers.** `ppivalidate`, `bettingvalidate` and `groupvalidate` were each run with D = 0 and then D = 5.
+  - **`ppivalidate`** reproduced its stored results exactly at D = 0.
+  - **`bettingvalidate`** at D = 0 reproduced its coverage exactly. Its rounds and some half-widths had drifted with #31's and #32's changes, made after #30 stored them.
+  - **`groupvalidate`** no longer ran, because its stats were still in #25's format; that is fixed. Its plan had also improved since #25.
+  - **New figures:** betting saves 40–72 % of the labels for an answer on 1.8 % of complaints (41–71 % before), and labels drawn within groups save 36–66 % (24–64 % before).
+- **Docs.** The rare-answers write-up has a new section. Also updated: the counts, groups and other-deciders write-ups, both READMEs, and the docstrings of `estimate`, `betting` and `groups`. REFERENCES adds Brown, Cai & DasGupta (2001).
+
 ## 2026-12-03
 
 ### Measured (guarantees on 18 other deciders, #51)

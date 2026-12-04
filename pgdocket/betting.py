@@ -1,7 +1,8 @@
 """Intervals valid at any number of labels, by betting (#30, #31).
 
 PPI++'s interval, estimate ± z·se, rests on the central limit theorem: it holds once the labels contain enough rows
-with and without the answer, which is why pgdocket waits for 10 of each (MIN_EACH_SIDE) before it trusts one. For a
+with and without the answer, which is why pgdocket waits for 10 of each (MIN_EACH_SIDE) before it trusts one, and,
+since #52, for 5 labelled rows where the model's answer and the label disagree (MIN_DISAGREE). For a
 rare answer that floor, not the target, sets the number of labels: an answer on 1.6 % of rows needs about 625.
 
 Betting (Waudby-Smith & Ramdas, 2024) gives an interval with no floor. For each candidate share m, a gambler bets on

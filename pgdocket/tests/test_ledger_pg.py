@@ -64,7 +64,7 @@ def test_install_is_idempotent_and_needs_no_superuser(env):
     with psycopg.connect(env["owner"]) as c:
         assert c.execute("SELECT rolsuper FROM pg_roles WHERE rolname = current_user").fetchone()[0] is False
     assert ledger.install(env["owner"]) == ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011",
-                                            "012", "013", "014", "015", "016"]
+                                            "012", "013", "014", "015", "016", "017"]
     assert ledger.install(env["owner"]) == []
 
 
@@ -226,12 +226,16 @@ def test_estimate_matches_python_and_respects_sampling(env):
                        [yi for yi, l in zip(y, lab) if l])
         r = rows[answer]
         assert r["labels"] == 120 and r["judged"] == 400
-        assert r["estimate"] == pytest.approx(py["estimate"] * 400, rel=1e-9)
-        assert r["ci_low"] == pytest.approx(py["ci_low"] * 400, rel=1e-9)
-        assert r["ci_high"] == pytest.approx(py["ci_high"] * 400, rel=1e-9)
+        assert r["disagreements"] == py["disagreements"]                  # the second floor counts the same (#52)
         assert r["labels_only_low"] == pytest.approx(py["labels_low"] * 400, rel=1e-9)
         assert r["lambda"] == pytest.approx(py["lam"], rel=1e-9, abs=1e-12)
-        assert r["reliable"] == py["reliable"]
+        if py["reliable"]:
+            assert r["method"] == "normal" and r["reliable"]
+            assert r["estimate"] == pytest.approx(py["estimate"] * 400, rel=1e-9)
+            assert r["ci_low"] == pytest.approx(py["ci_low"] * 400, rel=1e-9)
+            assert r["ci_high"] == pytest.approx(py["ci_high"] * 400, rel=1e-9)
+        else:                                                              # below a floor: betting, in SQL as in Python
+            assert r["method"] == "betting" and r["reliable"]
         truth = sum(y)
         assert r["ci_low"] <= truth <= r["ci_high"]                      # this draw covers the truth
 
@@ -1603,3 +1607,55 @@ def test_sql_betting_interval_is_the_pythons(env):
             assert (got is None) == (want is None), (N, len(y))
             if want is not None:
                 assert got == pytest.approx(list(want), abs=1e-12), (N, len(y), want, got)
+
+
+def test_an_answer_the_labels_show_few_errors_of_gets_a_betting_interval(env, capsys):
+    """#52: the model is wrong on 4 of 2,000 rows, so 200 labels hold at most 4 disagreements, under the 5 the usual
+    interval needs, though both answers have far more than 10 labels each way. docket.estimate() counts them as Python
+    does and gives the betting interval; `estimate --by` does the same for each group."""
+    import numpy as np
+
+    from pgdocket import betting, cli, groups
+    from pgdocket.estimate import MIN_DISAGREE, ppi_share
+    rng = np.random.default_rng(52)
+    N = 2000
+    team = rng.choice(["billing", "technical"], N, p=[0.55, 0.45])
+    said = team.copy()
+    wrong = rng.choice(N, 4, replace=False)
+    said[wrong] = np.where(team[wrong] == "billing", "technical", "billing")
+    region = rng.choice(["north", "south"], N)
+    with psycopg.connect(env["owner"], autocommit=True) as c:
+        c.execute("CREATE TABLE shop.clean (id int PRIMARY KEY, body text, team text, region text)")
+        with c.cursor() as cur:
+            cur.executemany("INSERT INTO shop.clean VALUES (%s, %s, %s, %s)",
+                            [(i + 1, str(said[i]), str(team[i]), str(region[i])) for i in range(N)])
+    ledger.create(env["owner"], "clean", "shop.clean", "id", ["body"], _spec(env["url"]))
+    Worker(env["owner"], poll=0.1, log=lambda *a: None).run(once=True)
+    ledger.import_labels(env["owner"], "clean", column="team", sample=200, seed="52")
+    with psycopg.connect(env["owner"]) as c:
+        d = groups.decision(c, "clean")
+        keys = {int(k) for (k,) in c.execute("SELECT row_key FROM docket.label WHERE decision_id = %s", (d["id"],))}
+    lab = np.array([i + 1 in keys for i in range(N)])
+    for answer in ("billing", "technical"):
+        f, y = (said == answer).astype(float), (team == answer).astype(float)
+        py = ppi_share(f[~lab], f[lab], y[lab])
+        s = ledger.estimate(env["owner"], "clean", answer)[0]
+        assert s["disagreements"] == py["disagreements"] < MIN_DISAGREE <= min(s["labels_with"], 200 - s["labels_with"])
+        assert not py["reliable"] and s["method"] == "betting" and s["reliable"] and s["note"] is None
+        assert s["ci_low"] <= y.sum() <= s["ci_high"]
+        rows = None
+        with psycopg.connect(env["owner"]) as c:
+            rows = groups.labelled_rows(c, d, None, answer)[groups.ALL]
+        lo, hi = betting.interval(*rows, s["model_count"], s["judged"])
+        assert s["ci_low"] == pytest.approx(lo * s["judged"], abs=1e-9)
+
+    capsys.readouterr()
+    cli.main(["estimate", "--dsn", env["owner"], "clean"])
+    out = capsys.readouterr().out
+    assert "(betting)" in out and f"fewer than {MIN_DISAGREE} where the model's answer and the label disagree" in out
+    with psycopg.connect(env["owner"]) as c:
+        r = groups.estimate_by(c, "clean", "region", "billing")
+    for g in r["groups"]:
+        assert g["disagree"] < MIN_DISAGREE and g["interval"] == "betting" and g["reliable"]
+        share = float(np.mean(team[region == g["g"]] == "billing"))
+        assert g["ci"][0] <= share <= g["ci"][1]

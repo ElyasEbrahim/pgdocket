@@ -56,13 +56,12 @@ def load():
 
 
 def stats(groupcol, f, y, lab):
-    """`group_stats` rows for in-memory data: per group, the counts `ppi_binary` needs."""
+    """`group_stats` rows for in-memory data, as `estimate --by` computes them (`groups.sums`, every weight 1). Until
+    #52 this built the counts `ppi_binary` took in #25, which `groups.summarise` stopped reading in #26."""
     out = []
     for g in sorted(set(groupcol)):
         m = groupcol == g
-        L, U = m & lab, m & ~lab
-        out.append({"g": g, "judged": int(m.sum()), "n": int(L.sum()), "k": int(y[L].sum()), "sf_l": int(f[L].sum()),
-                    "syf": int((f * y)[L].sum()), "sf_u": int(f[U].sum())})
+        out.append(G.sums(g, np.ones(int(m.sum())), f[m], y[m], lab[m], lab[m]))
     return out
 
 

@@ -38,19 +38,19 @@ to reach ±5.0 points in every group: 140 more labels, drawn at random within ea
 
 The 2,000 CFPB complaints carry the product each consumer chose (the labels), their state (from the [CC0 source](https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints), mapped to US Census regions) and the year. Three stored sets of answers judge them: Jev 1.13 at 20 rows per request (Phase 0), Jev 1.13 one row per request, and [Laya](backends.md). Every label is known, so each method can be checked. `jevbench groupvalidate` runs it with no API calls ([report](../../results/group-validation/report.md)).
 
-**Labels to bring every group to ± 5 points**, by `--target --draw` rounds (within groups) and by random labels added across the table until every group got there. Means over 100 runs; the groups' final intervals held the truth 98–100 % of the time either way.
+**Labels to bring every group to ± 5 points**, by `--target --draw` rounds (within groups) and by random labels added across the table until every group got there. Means over 100 runs; the groups' final intervals held the truth 98–100 % of the time either way. Re-measured in #52 with today's plan: betting below the floors (#30), the plan's fixes (#31) and the floor of 5 disagreements (#52). #25 first measured 24–64 % fewer labels, chiefly because the plan has improved since; the second floor alone took 0–3 points off.
 
 | query | groups | across the table | within groups | fewer labels |
 | --- | --- | ---: | ---: | ---: |
-| debt collection, by region | the 4 regions | 1,068 | 626 | 41 % |
-| debt collection, by region | and the 8 complaints from elsewhere | 1,786 | 651 | 64 % |
-| credit card, by region | the 4 regions | 1,064 | 808 | 24 % |
-| debt collection, by year | the 5 years with 100+ rows | 2,000 | 890 | 55 % |
-| debt collection, by year | all 10 years (3 to 989 rows) | 2,000 | 1,005 | 50 % |
+| debt collection, by region | the 4 regions | 1,058 | 608 | 43 % |
+| debt collection, by region | and the 8 complaints from elsewhere | 1,808 | 617 | 66 % |
+| credit card, by region | the 4 regions | 1,046 | 643 | 39 % |
+| debt collection, by year | the 5 years with 100+ rows | 2,000 | 811 | 59 % |
+| debt collection, by year | all 10 years (3 to 989 rows) | 2,000 | 951 | 52 % |
 
 With Jev 1.13 one row per request; the other predictors are in the report.
 
-- **Where the labels go matters more than which model judges.** Drawing within groups cut the labels needed by 24–64 %. The model's answers cut them by up to 22 % against labels alone (debt collection by region: 626 with Jev, 700 with Laya, 803 with labels alone). For the rarer credit-card answer, and by year, models barely helped (by year, 845–890 labels against 880–888 with labels alone): the floor of 10 labelled rows with and without the answer set the cost there.
+- **Where the labels go matters more than which model judges.** Drawing within groups cut the labels needed by 36–66 %. The model's answers cut them by up to 21 % against labels alone (debt collection by region: 608 with Jev, 675 with Laya, 771 with labels alone). For the rarer credit-card answer, and by year, models barely helped (by year, 735–811 labels against 735–828 with labels alone): the floors set the cost there.
 - **Bias is not the problem; disagreement is.** Laya over-counts debt collection by 13–17 points in every region, and Jev under-counts it by 0–4. PPI++ removes both. What a model buys is agreement with people *within each group*, which shrinks the variance left after its answer.
 - **One correction for all groups fails in small groups.** On these complaints the model's error was much the same across the four regions (no region was flagged with 400 labels), and one correction covered them. In the small groups it failed: with 800 labels drawn across the table, it held the truth 0–51 % of the time for 2015 (3 complaints) and 0–94 % for the 8 complaints from outside the regions, depending on the model and the answer. Each group's own labels cover them, at the price of labelling them, and a group of 3 or 8 is cheapest labelled whole.
 - **Labels needed don't grow with the table.** Beyond the smallest groups, a group needs about z² × variance / target² labels, whatever its size. For 100 million complaints by region, that is still a few hundred labels per region; drawn across the table, the smallest region sets the total.
@@ -69,7 +69,7 @@ With Jev 1.13 one row per request; the other predictors are in the report.
 - **Normal intervals**, as in `estimate`. Tiny groups are labelled whole and reported exactly.
 - **Built since:** weighted queries, and rows counted several times by a join (`--weight`, #26): rows drawn by weight. See [weighted shares](weights.md).
 - **Built since:** several models and labels in one estimate, judging a sample of rows instead of all, and the cheapest mix of them (`--with`, `backfill --sample`, #27). See [several models](models.md).
-- **Built since:** betting intervals below the floor, and plans that take them where they need fewer labels (#30). For every region and year to reach ± 5 points, an answer on 1.8 % of complaints needed 64–71 % fewer labels. See [rare answers](rare-answers.md).
+- **Built since:** betting intervals below the floor, and plans that take them where they need fewer labels (#30). For every region and year to reach ± 5 points, an answer on 1.8 % of complaints needed 65–72 % fewer labels (re-measured in #52). See [rare answers](rare-answers.md).
 - **Built since:** the same by group (`--with --by`, #28). Each group's cheapest mix of labels and rows judged is queued and drawn within the group. On the CFPB regions, adding Jev on a sample to Laya on every row cut the cost of ± 3 points in every region by 11–24 % for three of four answers. See [several models, by group](models.md#by-group).
 
 ## Reproduce

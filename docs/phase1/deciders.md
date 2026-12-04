@@ -104,7 +104,7 @@ Five of the ten lowest cells share the failing cell's pattern:
 
 The other five have errors that are more frequent or run both ways. Their shortfall is smaller, and none is significant on its own.
 
-**What changes.** The limit is now stated where the floor is documented: [counts](counts.md), [rare answers](rare-answers.md), and `estimate`'s docstring. Nothing in pgdocket's behaviour changes in this round. A floor on disagreements, with the betting interval below it, would be a round of its own, with its rule fixed first.
+**What changes.** The limit is now stated where the floor is documented: [counts](counts.md), [rare answers](rare-answers.md), and `estimate`'s docstring. Nothing in pgdocket's behaviour changed in this round. A floor on disagreements, with the betting interval below it, came in a round of its own, #52, with its rule fixed first. The usual interval now also needs 5 labelled disagreements. On these draws the cell then held in 95.0 %, and in 97.2 % on fresh ones ([rare answers](rare-answers.md#a-second-floor-disagreements-52)).
 
 ## What the guarantee costs
 

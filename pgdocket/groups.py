@@ -32,7 +32,9 @@ row, and when they don't, neither the estimate nor its variance sees it. Two est
 With every weight 1 the estimate from random labels is the unweighted one.
 
 **Below the floor (#30, #31).** A group whose labels hold fewer than MIN_EACH_SIDE rows with or without the answer gets a
-betting interval instead (`betting.interval`): valid at any number of labels, and wider. The plan takes whichever way
+betting interval instead (`betting.interval`): valid at any number of labels, and wider. So does an unweighted group whose
+labels hold fewer than estimate.MIN_DISAGREE rows where the model's answer and the label disagree (#52), and its plan
+counts the labels it needs to reach them at the rate it has shown. The plan takes whichever way
 reaches the target with fewer labels: the normal interval, which needs the floor, or betting, which doesn't. Rare
 answers and small groups are where betting wins. Weighted shares do the same below their floors (#31): labels drawn by
 weight, fewer than DRAWN_EACH_SIDE each way, get `betting.sps`, and labels drawn at random, fewer than MIN_EACH_SIDE
@@ -49,6 +51,7 @@ import numpy as np
 from psycopg import sql
 
 from . import betting
+from . import estimate as _est                     # its MIN_DISAGREE is read when used, so tests can set it
 from .estimate import MIN_EACH_SIDE, norm_ppf
 
 PILOT = 30            # labels a group gets before its own disagreement rate is trusted for planning
@@ -101,6 +104,19 @@ def effective(s):
     sample size). Plain counts when every weight is 1."""
     no_w, no_w2 = s["sw"] - s["swy"], s["sw2"] - s["sw2y"]
     return (s["swy"] ** 2 / s["sw2y"] if s["sw2y"] > 0 else 0.0), (no_w ** 2 / no_w2 if no_w2 > 0 else 0.0)
+
+
+def disagreements(s):
+    """Labelled rows where the model's answer and the label disagree (Σf + Σy − 2·Σy·f over the labels), for a group
+    whose rows all weigh 1; None for a weighted one, which keeps its own floor (#52)."""
+    if not s.get("n") or s["sw"] != s["n"] or s["sw2"] != s["n"]:
+        return None
+    return int(round(s["swf"] + s["swy"] - 2 * s["sw2yf"]))
+
+
+def short_of_disagreements(g):
+    """Whether a group's labels hold fewer disagreements than the usual interval needs (estimate.MIN_DISAGREE)."""
+    return g.get("disagree") is not None and g["disagree"] < _est.MIN_DISAGREE
 
 
 def estimate_group(s):
@@ -214,15 +230,17 @@ def summarise(stats, z):
         g["model_share"] = g["model"] / g["weight"] if g["judged"] else None
         if by_weight:
             g["labels"], g["exact_share"] = g["p_cn"] + g["p_n"], g["p_cw"] / g["weight"]
-            g["effective"], g["heaviest"] = (g["p_k"], g["p_n"] - g["p_k"]), 0.0
+            g["effective"], g["heaviest"], g["disagree"] = (g["p_k"], g["p_n"] - g["p_k"]), 0.0, None
         else:
             g["labels"] = g["c_n"] + g["n"]                # rows whose labels the estimate uses
             g["exact_share"] = g["c_w"] / g["weight"] if g["judged"] else 0.0
             g["effective"] = effective(g) if g["n"] else (0.0, 0.0)
             # the most of the weight one unlabelled row holds: it can move the share that far on its own
             g["heaviest"] = g["w_cut"] / g["weight"] if g["judged"] and g["w_cut"] is not None else 0.0
+            g["disagree"] = disagreements(g)
         floor = DRAWN_EACH_SIDE if by_weight else MIN_EACH_SIDE
-        g["reliable"] = bool(est) and (est["exact"] or (min(g["effective"]) >= floor and g["heaviest"] <= z * est["se"]))
+        g["reliable"] = bool(est) and (est["exact"] or (min(g["effective"]) >= floor and not short_of_disagreements(g)
+                                                        and g["heaviest"] <= z * est["se"]))
         if est:
             g["ci"] = (max(0.0, est["theta"] - z * est["se"]), min(1.0, est["theta"] + z * est["se"]))
         out.append(g)
@@ -321,8 +339,13 @@ def _plan_group(g, target, z, bet=True):
         # share alone, a group with 8 of the 10 it needs could be told it had enough)
         short = MIN_EACH_SIDE - min(g["k"], n - g["k"])
         enough = n + math.ceil(short / min(p, 1 - p)) if short > 0 else 0
+        # the second floor (#52): disagreements between the model and the labels, at the rate seen so far
+        d = g.get("disagree")
+        short_d = _est.MIN_DISAGREE - d if d is not None else 0
+        if short_d > 0:
+            enough = max(enough, n + math.ceil(short_d / ((d + 0.5) / (n + 1))))
         need = min(J, max(n, width, enough))
-        if bet and short > 0 and need > n:                 # below the floor: would betting get there sooner?
+        if bet and (short > 0 or short_d > 0) and need > n:     # below a floor: would betting get there sooner?
             sf, syf = g["swf"], g["sw2yf"]                 # the model's yes among the labels, and both yes
             q1, q0 = (syf + 0.5) / (sf + 1), (g["k"] - syf + 0.5) / (n - sf + 1)
             route = betting.labels_for(target, J, g["model"], q1, q0, 2 * (1 - _cdf(z)), start=n + 1)
@@ -834,7 +857,10 @@ def render(r):
     bets = [g for g in r["groups"] if g.get("interval")]
     if bets:
         why = []
-        if any(g["method"] == "random" for g in bets):
+        if any(short_of_disagreements(g) for g in bets):
+            why.append(f"fewer than {_est.MIN_DISAGREE} labelled rows where the model's answer and the label disagree")
+        if any(g["method"] == "random" and not (short_of_disagreements(g) and min(g["effective"]) >= MIN_EACH_SIDE)
+               for g in bets):
             why.append(f"fewer than {MIN_EACH_SIDE} labelled rows with or without the answer"
                        + (" (counted by weight), or an unlabelled row heavy enough to move the share further than the "
                           "usual interval's half-width" if weighted else ""))
@@ -849,13 +875,17 @@ def render(r):
                      + (f" in {top['g']}" if r["by"] else "") + ": labels drawn at random can't rule out that it has "
                      "the answer, and the interval allows for it. Draw by weight (--target --draw) to narrow it.")
     unsure = [g for g in r["groups"] if g["est"] and not g["reliable"]]
+    if any(short_of_disagreements(g) for g in unsure):
+        L.append(f"⚠ fewer than {_est.MIN_DISAGREE} labelled rows where the model's answer and the label disagree: "
+                 "the interval may be too narrow")
     if any(g["method"] == "random" and min(g["effective"]) < MIN_EACH_SIDE for g in unsure):
         L.append(f"⚠ fewer than {MIN_EACH_SIDE} labelled rows with or without the answer"
                  + (" (counted by weight)" if weighted else "") + ": the interval may be too narrow")
     if any(g["method"] == "weight" and min(g["effective"]) < DRAWN_EACH_SIDE for g in unsure):
         L.append(f"⚠ fewer than {DRAWN_EACH_SIDE} rows drawn by weight with or without the answer (rows certain to be "
                  "drawn aside): the interval may be too narrow")
-    heavy = [g for g in unsure if g["method"] == "random" and min(g["effective"]) >= MIN_EACH_SIDE]
+    heavy = [g for g in unsure if g["method"] == "random" and min(g["effective"]) >= MIN_EACH_SIDE
+             and not short_of_disagreements(g)]
     if heavy:
         top = max(heavy, key=lambda g: g["heaviest"])
         L.append(f"⚠ an unlabelled row holds {100 * top['heaviest']:.1f} % of the weight"

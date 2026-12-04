@@ -52,7 +52,7 @@
                     "own": 0.9761904761904762,
                     "own_draws": 84,
                     "pooled": 1.0,
-                    "half_width": 0.07537725277942982,
+                    "half_width": 0.0753772527794298,
                     "labels_only_half_width": 0.08548750420044608
                   },
                   "South": {
@@ -67,11 +67,11 @@
                   "West": {
                     "truth": 0.1357142857142857,
                     "rows": 420,
-                    "own": 0.9919354838709677,
-                    "own_draws": 372,
+                    "own": 0.990990990990991,
+                    "own_draws": 333,
                     "pooled": 1.0,
-                    "half_width": 0.0617582816836376,
-                    "labels_only_half_width": 0.07606284105478321
+                    "half_width": 0.06282858235656902,
+                    "labels_only_half_width": 0.07596378505194319
                   },
                   "other or unknown": {
                     "truth": 0.125,
@@ -96,11 +96,11 @@
                   "Northeast": {
                     "truth": 0.10714285714285714,
                     "rows": 336,
-                    "own": 0.9937238493723849,
-                    "own_draws": 478,
+                    "own": 0.9936974789915967,
+                    "own_draws": 476,
                     "pooled": 1.0,
-                    "half_width": 0.04756792616803412,
-                    "labels_only_half_width": 0.052359389906932494
+                    "half_width": 0.047597178006528774,
+                    "labels_only_half_width": 0.052362096921172954
                   },
                   "South": {
                     "truth": 0.11890243902439024,
@@ -108,7 +108,7 @@
                     "own": 0.994,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.028894064907380154,
+                    "half_width": 0.02889406490738015,
                     "labels_only_half_width": 0.03199452497258378
                   },
                   "West": {
@@ -140,24 +140,24 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 701.16,
-                    "labels_p90": 847.1,
-                    "group_coverage": 0.992,
-                    "reached": 0.33
+                    "labels": 625.29,
+                    "labels_p90": 707.0,
+                    "group_coverage": 0.986,
+                    "reached": 1.0
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1125.75,
-                    "labels_p90": 1300.0,
-                    "group_coverage": 0.9925,
+                    "labels": 1096.25,
+                    "labels_p90": 1325.0,
+                    "group_coverage": 0.995,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 670.59,
-                    "labels_p90": 814.1000000000001,
-                    "group_coverage": 0.9825,
-                    "reached": 0.3
+                    "labels": 626.89,
+                    "labels_p90": 700.2,
+                    "group_coverage": 0.99,
+                    "reached": 1.0
                   }
                 }
               }
@@ -183,45 +183,45 @@
                   "Midwest": {
                     "truth": 0.1111111111111111,
                     "rows": 252,
-                    "own": 0.9629629629629629,
-                    "own_draws": 27,
+                    "own": 0.9090909090909091,
+                    "own_draws": 22,
                     "pooled": 1.0,
-                    "half_width": 0.0894046534668379,
-                    "labels_only_half_width": 0.10482796084858267
+                    "half_width": 0.09197330182093534,
+                    "labels_only_half_width": 0.10393252071661045
                   },
                   "Northeast": {
                     "truth": 0.10714285714285714,
                     "rows": 336,
-                    "own": 0.9764705882352941,
-                    "own_draws": 85,
+                    "own": 0.9743589743589743,
+                    "own_draws": 78,
                     "pooled": 1.0,
-                    "half_width": 0.07233141910529756,
-                    "labels_only_half_width": 0.0864590916796977
+                    "half_width": 0.0726807224721251,
+                    "labels_only_half_width": 0.0850361370198906
                   },
                   "South": {
                     "truth": 0.11890243902439024,
                     "rows": 984,
-                    "own": 0.974,
+                    "own": 0.968,
                     "own_draws": 500,
-                    "pooled": 0.998,
-                    "half_width": 0.03806116845494525,
-                    "labels_only_half_width": 0.04504567452741312
+                    "pooled": 0.988,
+                    "half_width": 0.038062062301974946,
+                    "labels_only_half_width": 0.045089228804370524
                   },
                   "West": {
                     "truth": 0.1357142857142857,
                     "rows": 420,
-                    "own": 0.9916897506925207,
-                    "own_draws": 361,
-                    "pooled": 1.0,
-                    "half_width": 0.06105547493913051,
-                    "labels_only_half_width": 0.07615738170843842
+                    "own": 0.9909365558912386,
+                    "own_draws": 331,
+                    "pooled": 0.998,
+                    "half_width": 0.0627515048054927,
+                    "labels_only_half_width": 0.07667956802864379
                   },
                   "other or unknown": {
                     "truth": 0.125,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.98,
+                    "pooled": 0.966,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -230,45 +230,45 @@
                   "Midwest": {
                     "truth": 0.1111111111111111,
                     "rows": 252,
-                    "own": 1.0,
-                    "own_draws": 360,
+                    "own": 0.9973045822102425,
+                    "own_draws": 371,
                     "pooled": 1.0,
-                    "half_width": 0.057048413803182416,
-                    "labels_only_half_width": 0.06401278161721963
+                    "half_width": 0.05731521143505646,
+                    "labels_only_half_width": 0.06374782538558545
                   },
                   "Northeast": {
                     "truth": 0.10714285714285714,
                     "rows": 336,
-                    "own": 1.0,
-                    "own_draws": 474,
+                    "own": 0.99375,
+                    "own_draws": 480,
                     "pooled": 1.0,
-                    "half_width": 0.04664188044954196,
-                    "labels_only_half_width": 0.05240725908949798
+                    "half_width": 0.04695530777093633,
+                    "labels_only_half_width": 0.05285255642430993
                   },
                   "South": {
                     "truth": 0.11890243902439024,
                     "rows": 984,
-                    "own": 0.994,
+                    "own": 0.99,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.028349807433155447,
-                    "labels_only_half_width": 0.032030929846829294
+                    "half_width": 0.028367924999525385,
+                    "labels_only_half_width": 0.03205003401930513
                   },
                   "West": {
                     "truth": 0.1357142857142857,
                     "rows": 420,
-                    "own": 0.996,
+                    "own": 0.986,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.04501966361822466,
-                    "labels_only_half_width": 0.052089947514314915
+                    "half_width": 0.04472875064198345,
+                    "labels_only_half_width": 0.05160799713045573
                   },
                   "other or unknown": {
                     "truth": 0.125,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.942,
+                    "pooled": 0.914,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -277,30 +277,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1786.25,
-                    "labels_p90": 1975.0,
+                    "labels": 1808.5,
+                    "labels_p90": 1977.5000000000002,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 650.7,
-                    "labels_p90": 825.6,
-                    "group_coverage": 0.99,
-                    "reached": 0.25
+                    "labels": 617.44,
+                    "labels_p90": 699.1,
+                    "group_coverage": 0.992,
+                    "reached": 1.0
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1067.75,
-                    "labels_p90": 1252.5000000000002,
-                    "group_coverage": 0.9975,
+                    "labels": 1057.75,
+                    "labels_p90": 1275.0,
+                    "group_coverage": 0.995,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 625.79,
-                    "labels_p90": 743.7000000000003,
-                    "group_coverage": 0.99,
-                    "reached": 0.19
+                    "labels": 607.83,
+                    "labels_p90": 693.3000000000001,
+                    "group_coverage": 0.9875,
+                    "reached": 1.0
                   }
                 }
               }
@@ -326,45 +326,45 @@
                   "Midwest": {
                     "truth": 0.1111111111111111,
                     "rows": 252,
-                    "own": 0.8666666666666667,
-                    "own_draws": 15,
-                    "pooled": 0.994,
-                    "half_width": 0.08821178954004744,
-                    "labels_only_half_width": 0.10008072572198377
+                    "own": 0.9047619047619048,
+                    "own_draws": 21,
+                    "pooled": 0.996,
+                    "half_width": 0.08814907686224675,
+                    "labels_only_half_width": 0.10523141615560716
                   },
                   "Northeast": {
                     "truth": 0.10714285714285714,
                     "rows": 336,
-                    "own": 0.9411764705882353,
-                    "own_draws": 85,
-                    "pooled": 1.0,
-                    "half_width": 0.07923951179199205,
-                    "labels_only_half_width": 0.08620606882074286
+                    "own": 0.9875,
+                    "own_draws": 80,
+                    "pooled": 0.998,
+                    "half_width": 0.07814423741963165,
+                    "labels_only_half_width": 0.08545831492582312
                   },
                   "South": {
                     "truth": 0.11890243902439024,
                     "rows": 984,
-                    "own": 0.972,
+                    "own": 0.97,
                     "own_draws": 500,
-                    "pooled": 0.996,
-                    "half_width": 0.04228701125585641,
-                    "labels_only_half_width": 0.04489309296843962
+                    "pooled": 0.988,
+                    "half_width": 0.04257033859660206,
+                    "labels_only_half_width": 0.04522411087532679
                   },
                   "West": {
                     "truth": 0.1357142857142857,
                     "rows": 420,
-                    "own": 0.9921875,
-                    "own_draws": 384,
+                    "own": 0.9857954545454546,
+                    "own_draws": 352,
                     "pooled": 1.0,
-                    "half_width": 0.06999878503231166,
-                    "labels_only_half_width": 0.07675118130397039
+                    "half_width": 0.06948155286158475,
+                    "labels_only_half_width": 0.07635530467316681
                   },
                   "other or unknown": {
                     "truth": 0.125,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.81,
+                    "pooled": 0.838,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -373,45 +373,45 @@
                   "Midwest": {
                     "truth": 0.1111111111111111,
                     "rows": 252,
-                    "own": 0.986737400530504,
-                    "own_draws": 377,
+                    "own": 0.9947780678851175,
+                    "own_draws": 383,
                     "pooled": 1.0,
-                    "half_width": 0.0591440505254295,
-                    "labels_only_half_width": 0.06371867521729374
+                    "half_width": 0.05869739736975946,
+                    "labels_only_half_width": 0.06315109888721884
                   },
                   "Northeast": {
                     "truth": 0.10714285714285714,
                     "rows": 336,
-                    "own": 0.9978902953586498,
-                    "own_draws": 474,
+                    "own": 0.9978991596638656,
+                    "own_draws": 476,
                     "pooled": 1.0,
-                    "half_width": 0.0505930443931771,
-                    "labels_only_half_width": 0.05287215352313743
+                    "half_width": 0.050246397751841074,
+                    "labels_only_half_width": 0.05261988000320598
                   },
                   "South": {
                     "truth": 0.11890243902439024,
                     "rows": 984,
-                    "own": 0.994,
+                    "own": 0.99,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.030508853180732976,
-                    "labels_only_half_width": 0.0318584514008626
+                    "half_width": 0.030735399263259716,
+                    "labels_only_half_width": 0.03209506699811881
                   },
                   "West": {
                     "truth": 0.1357142857142857,
                     "rows": 420,
-                    "own": 0.986,
+                    "own": 0.982,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.04907275436887605,
-                    "labels_only_half_width": 0.05233208324516798
+                    "half_width": 0.048711209344229366,
+                    "labels_only_half_width": 0.05187046985086651
                   },
                   "other or unknown": {
                     "truth": 0.125,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.578,
+                    "pooled": 0.622,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -420,30 +420,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1798.75,
-                    "labels_p90": 2000.0,
-                    "group_coverage": 1.0,
+                    "labels": 1777.25,
+                    "labels_p90": 1975.0,
+                    "group_coverage": 0.998,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 717.15,
-                    "labels_p90": 848.5,
-                    "group_coverage": 0.988,
-                    "reached": 0.28
+                    "labels": 676.45,
+                    "labels_p90": 747.4000000000001,
+                    "group_coverage": 0.992,
+                    "reached": 1.0
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1124.25,
-                    "labels_p90": 1277.5000000000002,
-                    "group_coverage": 0.9875,
+                    "labels": 1102.75,
+                    "labels_p90": 1250.0,
+                    "group_coverage": 0.9975,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 700.28,
-                    "labels_p90": 802.1,
-                    "group_coverage": 0.9925,
-                    "reached": 0.21
+                    "labels": 674.62,
+                    "labels_p90": 748.4000000000001,
+                    "group_coverage": 0.9875,
+                    "reached": 1.0
                   }
                 }
               }
@@ -452,29 +452,29 @@
           "labels_only_allocation": {
             "every group": {
               "across the table": {
-                "labels": 1785.25,
+                "labels": 1768.75,
                 "labels_p90": 1975.0,
                 "group_coverage": 1.0,
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 824.91,
-                "labels_p90": 971.5,
-                "group_coverage": 0.992,
+                "labels": 781.64,
+                "labels_p90": 872.1,
+                "group_coverage": 0.986,
                 "reached": 1.0
               }
             },
             "groups of 100+ rows": {
               "across the table": {
-                "labels": 1180.5,
-                "labels_p90": 1377.5000000000002,
+                "labels": 1174.25,
+                "labels_p90": 1375.0,
                 "group_coverage": 0.9975,
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 802.56,
-                "labels_p90": 908.3000000000001,
-                "group_coverage": 0.985,
+                "labels": 771.15,
+                "labels_p90": 891.1,
+                "group_coverage": 0.98,
                 "reached": 1.0
               }
             }
@@ -510,45 +510,45 @@
                   "Midwest": {
                     "truth": 0.07539682539682539,
                     "rows": 252,
-                    "own": 0.5,
-                    "own_draws": 2,
-                    "pooled": 0.99,
-                    "half_width": 0.0927633668005437,
-                    "labels_only_half_width": 0.10948805489327487
+                    "own": null,
+                    "own_draws": 0,
+                    "pooled": 0.986,
+                    "half_width": null,
+                    "labels_only_half_width": null
                   },
                   "Northeast": {
                     "truth": 0.09226190476190477,
                     "rows": 336,
-                    "own": 0.9,
-                    "own_draws": 30,
-                    "pooled": 0.998,
-                    "half_width": 0.06965032340749867,
-                    "labels_only_half_width": 0.0849646098408366
+                    "own": 0.972972972972973,
+                    "own_draws": 37,
+                    "pooled": 1.0,
+                    "half_width": 0.07115581829207579,
+                    "labels_only_half_width": 0.08536464395840132
                   },
                   "South": {
                     "truth": 0.054878048780487805,
                     "rows": 984,
-                    "own": 0.996875,
-                    "own_draws": 320,
-                    "pooled": 0.994,
-                    "half_width": 0.029549067797638596,
-                    "labels_only_half_width": 0.03367315189146162
+                    "own": 0.9939024390243902,
+                    "own_draws": 328,
+                    "pooled": 0.99,
+                    "half_width": 0.029924713573557464,
+                    "labels_only_half_width": 0.03406445271931113
                   },
                   "West": {
                     "truth": 0.09047619047619047,
                     "rows": 420,
-                    "own": 0.968421052631579,
-                    "own_draws": 95,
-                    "pooled": 0.992,
-                    "half_width": 0.057951077300060314,
-                    "labels_only_half_width": 0.07054371145090729
+                    "own": 0.9821428571428571,
+                    "own_draws": 112,
+                    "pooled": 0.994,
+                    "half_width": 0.058867317619657834,
+                    "labels_only_half_width": 0.07072650291886544
                   },
                   "other or unknown": {
                     "truth": 0.0,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.006,
+                    "pooled": 0.002,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -557,38 +557,38 @@
                   "Midwest": {
                     "truth": 0.07539682539682539,
                     "rows": 252,
-                    "own": 0.9805825242718447,
-                    "own_draws": 103,
+                    "own": 0.9878048780487805,
+                    "own_draws": 82,
                     "pooled": 1.0,
-                    "half_width": 0.053727249353121606,
-                    "labels_only_half_width": 0.05930052526950554
+                    "half_width": 0.052765493156011825,
+                    "labels_only_half_width": 0.05862110810271584
                   },
                   "Northeast": {
                     "truth": 0.09226190476190477,
                     "rows": 336,
                     "own": 1.0,
-                    "own_draws": 431,
+                    "own_draws": 430,
                     "pooled": 1.0,
-                    "half_width": 0.045065952484214675,
-                    "labels_only_half_width": 0.05012419827263573
+                    "half_width": 0.04484014816729667,
+                    "labels_only_half_width": 0.04994636582480023
                   },
                   "South": {
                     "truth": 0.054878048780487805,
                     "rows": 984,
-                    "own": 0.978,
+                    "own": 0.986,
                     "own_draws": 500,
-                    "pooled": 0.998,
-                    "half_width": 0.020444521962076242,
-                    "labels_only_half_width": 0.022300182001209885
+                    "pooled": 1.0,
+                    "half_width": 0.020644657059125486,
+                    "labels_only_half_width": 0.022520591340636015
                   },
                   "West": {
                     "truth": 0.09047619047619047,
                     "rows": 420,
-                    "own": 0.9958677685950413,
-                    "own_draws": 484,
+                    "own": 1.0,
+                    "own_draws": 490,
                     "pooled": 1.0,
-                    "half_width": 0.039002214412516875,
-                    "labels_only_half_width": 0.04369197381925209
+                    "half_width": 0.03885766897493009,
+                    "labels_only_half_width": 0.04369691007226593
                   },
                   "other or unknown": {
                     "truth": 0.0,
@@ -604,30 +604,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1796.75,
-                    "labels_p90": 1975.0,
+                    "labels": 1784.5,
+                    "labels_p90": 1977.5000000000002,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 802.71,
-                    "labels_p90": 979.2,
+                    "labels": 653.38,
+                    "labels_p90": 721.2,
                     "group_coverage": 0.99,
-                    "reached": 0.57
+                    "reached": 0.96
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1094.25,
-                    "labels_p90": 1375.0,
-                    "group_coverage": 0.995,
+                    "labels": 1069.5,
+                    "labels_p90": 1325.0,
+                    "group_coverage": 0.99,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 796.36,
-                    "labels_p90": 966.0000000000001,
+                    "labels": 633.53,
+                    "labels_p90": 696.7,
                     "group_coverage": 0.9875,
-                    "reached": 0.56
+                    "reached": 0.94
                   }
                 }
               }
@@ -653,38 +653,38 @@
                   "Midwest": {
                     "truth": 0.07539682539682539,
                     "rows": 252,
-                    "own": null,
-                    "own_draws": 0,
+                    "own": 1.0,
+                    "own_draws": 3,
                     "pooled": 1.0,
-                    "half_width": null,
-                    "labels_only_half_width": null
+                    "half_width": 0.0806337046562266,
+                    "labels_only_half_width": 0.09364301267063953
                   },
                   "Northeast": {
                     "truth": 0.09226190476190477,
                     "rows": 336,
-                    "own": 0.9411764705882353,
-                    "own_draws": 34,
-                    "pooled": 0.998,
-                    "half_width": 0.06811311224551185,
-                    "labels_only_half_width": 0.08314050325331156
+                    "own": 0.967741935483871,
+                    "own_draws": 31,
+                    "pooled": 1.0,
+                    "half_width": 0.0692533275624858,
+                    "labels_only_half_width": 0.08475599882876803
                   },
                   "South": {
                     "truth": 0.054878048780487805,
                     "rows": 984,
-                    "own": 0.9941348973607038,
-                    "own_draws": 341,
-                    "pooled": 0.992,
-                    "half_width": 0.02818441528998916,
-                    "labels_only_half_width": 0.03376641584637498
+                    "own": 0.9882005899705014,
+                    "own_draws": 339,
+                    "pooled": 0.994,
+                    "half_width": 0.02851561683251258,
+                    "labels_only_half_width": 0.03411191143149917
                   },
                   "West": {
                     "truth": 0.09047619047619047,
                     "rows": 420,
-                    "own": 0.9891304347826086,
-                    "own_draws": 92,
+                    "own": 0.9661016949152542,
+                    "own_draws": 118,
                     "pooled": 1.0,
-                    "half_width": 0.0569498856762281,
-                    "labels_only_half_width": 0.07082538098165547
+                    "half_width": 0.056671701292881495,
+                    "labels_only_half_width": 0.07060274568441109
                   },
                   "other or unknown": {
                     "truth": 0.0,
@@ -700,45 +700,45 @@
                   "Midwest": {
                     "truth": 0.07539682539682539,
                     "rows": 252,
-                    "own": 1.0,
-                    "own_draws": 104,
+                    "own": 0.9894736842105263,
+                    "own_draws": 95,
                     "pooled": 1.0,
-                    "half_width": 0.052639357360886936,
-                    "labels_only_half_width": 0.0588867091892484
+                    "half_width": 0.05352548987278035,
+                    "labels_only_half_width": 0.05999541889477747
                   },
                   "Northeast": {
                     "truth": 0.09226190476190477,
                     "rows": 336,
-                    "own": 0.9952267303102625,
-                    "own_draws": 419,
+                    "own": 0.9976019184652278,
+                    "own_draws": 417,
                     "pooled": 1.0,
-                    "half_width": 0.044717061628101476,
-                    "labels_only_half_width": 0.0500453949252275
+                    "half_width": 0.04452930651245603,
+                    "labels_only_half_width": 0.049833343801123
                   },
                   "South": {
                     "truth": 0.054878048780487805,
                     "rows": 984,
-                    "own": 0.986,
+                    "own": 0.988,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.02004983651208732,
-                    "labels_only_half_width": 0.022480891958632464
+                    "half_width": 0.020100147068032845,
+                    "labels_only_half_width": 0.022547768832454167
                   },
                   "West": {
                     "truth": 0.09047619047619047,
                     "rows": 420,
-                    "own": 0.9979296066252588,
-                    "own_draws": 483,
+                    "own": 0.9918533604887984,
+                    "own_draws": 491,
                     "pooled": 1.0,
-                    "half_width": 0.03829236316609051,
-                    "labels_only_half_width": 0.04366981777190889
+                    "half_width": 0.038344622804799694,
+                    "labels_only_half_width": 0.0437156926030185
                   },
                   "other or unknown": {
                     "truth": 0.0,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.602,
+                    "pooled": 0.594,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -747,30 +747,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1782.25,
-                    "labels_p90": 1975.0,
+                    "labels": 1797.5,
+                    "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 789.27,
-                    "labels_p90": 956.3000000000004,
-                    "group_coverage": 0.984,
-                    "reached": 0.67
+                    "labels": 637.69,
+                    "labels_p90": 712.1,
+                    "group_coverage": 1.0,
+                    "reached": 0.98
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1064.0,
+                    "labels": 1046.0,
                     "labels_p90": 1277.5000000000002,
                     "group_coverage": 0.9975,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 808.39,
-                    "labels_p90": 949.6000000000001,
-                    "group_coverage": 0.9925,
-                    "reached": 0.53
+                    "labels": 642.92,
+                    "labels_p90": 715.0,
+                    "group_coverage": 0.9975,
+                    "reached": 0.97
                   }
                 }
               }
@@ -798,43 +798,43 @@
                     "rows": 252,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.86,
+                    "pooled": 0.84,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
                   "Northeast": {
                     "truth": 0.09226190476190477,
                     "rows": 336,
-                    "own": 0.90625,
-                    "own_draws": 32,
+                    "own": 0.8809523809523809,
+                    "own_draws": 42,
                     "pooled": 1.0,
-                    "half_width": 0.07493011238891925,
-                    "labels_only_half_width": 0.08447810039733666
+                    "half_width": 0.07283959327761148,
+                    "labels_only_half_width": 0.08241672988468894
                   },
                   "South": {
                     "truth": 0.054878048780487805,
                     "rows": 984,
-                    "own": 0.9913294797687862,
-                    "own_draws": 346,
-                    "pooled": 0.994,
-                    "half_width": 0.031300041818577706,
-                    "labels_only_half_width": 0.03375503634992375
+                    "own": 0.9939393939393939,
+                    "own_draws": 330,
+                    "pooled": 0.998,
+                    "half_width": 0.0311532965716361,
+                    "labels_only_half_width": 0.03359965451338796
                   },
                   "West": {
                     "truth": 0.09047619047619047,
                     "rows": 420,
-                    "own": 0.98989898989899,
-                    "own_draws": 99,
-                    "pooled": 0.99,
-                    "half_width": 0.06310637291932766,
-                    "labels_only_half_width": 0.07125490392994367
+                    "own": 0.96875,
+                    "own_draws": 96,
+                    "pooled": 0.996,
+                    "half_width": 0.06261428412817498,
+                    "labels_only_half_width": 0.07065322038476311
                   },
                   "other or unknown": {
                     "truth": 0.0,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.506,
+                    "pooled": 0.452,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -844,44 +844,44 @@
                     "truth": 0.07539682539682539,
                     "rows": 252,
                     "own": 1.0,
-                    "own_draws": 81,
-                    "pooled": 0.97,
-                    "half_width": 0.05280381694916844,
-                    "labels_only_half_width": 0.05977685436912691
+                    "own_draws": 73,
+                    "pooled": 0.962,
+                    "half_width": 0.051972375153679105,
+                    "labels_only_half_width": 0.05858020348250997
                   },
                   "Northeast": {
                     "truth": 0.09226190476190477,
                     "rows": 336,
-                    "own": 0.9976689976689976,
-                    "own_draws": 429,
+                    "own": 0.9977116704805492,
+                    "own_draws": 437,
                     "pooled": 1.0,
-                    "half_width": 0.04691752874520924,
-                    "labels_only_half_width": 0.05011988162765697
+                    "half_width": 0.0467791536956339,
+                    "labels_only_half_width": 0.049951615461549935
                   },
                   "South": {
                     "truth": 0.054878048780487805,
                     "rows": 984,
-                    "own": 0.986,
+                    "own": 0.984,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.02135833703260203,
-                    "labels_only_half_width": 0.022407419083896925
+                    "half_width": 0.021376561337811538,
+                    "labels_only_half_width": 0.022443000030372334
                   },
                   "West": {
                     "truth": 0.09047619047619047,
                     "rows": 420,
-                    "own": 0.9979716024340771,
-                    "own_draws": 493,
+                    "own": 0.997946611909651,
+                    "own_draws": 487,
                     "pooled": 1.0,
-                    "half_width": 0.04069178475472381,
-                    "labels_only_half_width": 0.04352454421026712
+                    "half_width": 0.040490992880381695,
+                    "labels_only_half_width": 0.04324612673262215
                   },
                   "other or unknown": {
                     "truth": 0.0,
                     "rows": 8,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.762,
+                    "pooled": 0.798,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -890,30 +890,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1797.0,
-                    "labels_p90": 1975.0,
+                    "labels": 1782.25,
+                    "labels_p90": 1977.5000000000002,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 807.64,
-                    "labels_p90": 1007.7,
-                    "group_coverage": 0.994,
-                    "reached": 0.65
+                    "labels": 658.95,
+                    "labels_p90": 729.2,
+                    "group_coverage": 0.988,
+                    "reached": 0.99
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1073.25,
-                    "labels_p90": 1302.5000000000002,
+                    "labels": 1011.25,
+                    "labels_p90": 1250.0,
                     "group_coverage": 0.995,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 791.5,
-                    "labels_p90": 951.4000000000001,
-                    "group_coverage": 0.9975,
-                    "reached": 0.59
+                    "labels": 647.98,
+                    "labels_p90": 712.1,
+                    "group_coverage": 0.9875,
+                    "reached": 0.92
                   }
                 }
               }
@@ -922,30 +922,30 @@
           "labels_only_allocation": {
             "every group": {
               "across the table": {
-                "labels": 1794.25,
-                "labels_p90": 1975.0,
-                "group_coverage": 0.998,
+                "labels": 1788.0,
+                "labels_p90": 2000.0,
+                "group_coverage": 1.0,
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 848.23,
-                "labels_p90": 992.9000000000002,
-                "group_coverage": 0.998,
-                "reached": 1.0
+                "labels": 695.33,
+                "labels_p90": 773.2,
+                "group_coverage": 0.988,
+                "reached": 0.92
               }
             },
             "groups of 100+ rows": {
               "across the table": {
-                "labels": 1107.5,
-                "labels_p90": 1302.5000000000002,
-                "group_coverage": 0.9975,
+                "labels": 1085.75,
+                "labels_p90": 1225.0,
+                "group_coverage": 0.995,
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 837.67,
-                "labels_p90": 986.2,
-                "group_coverage": 0.99,
-                "reached": 1.0
+                "labels": 688.13,
+                "labels_p90": 769.4000000000001,
+                "group_coverage": 0.98,
+                "reached": 0.87
               }
             }
           }
@@ -1028,7 +1028,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.962,
+                    "pooled": 0.956,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1037,18 +1037,18 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.82,
+                    "pooled": 0.804,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
                   "2018": {
                     "truth": 0.2,
                     "rows": 80,
-                    "own": null,
-                    "own_draws": 0,
+                    "own": 1.0,
+                    "own_draws": 1,
                     "pooled": 1.0,
-                    "half_width": null,
-                    "labels_only_half_width": null
+                    "half_width": 0.16341254238491948,
+                    "labels_only_half_width": 0.19070616393976803
                   },
                   "2019": {
                     "truth": 0.20168067226890757,
@@ -1056,51 +1056,51 @@
                     "own": 1.0,
                     "own_draws": 3,
                     "pooled": 1.0,
-                    "half_width": 0.14313737585212738,
-                    "labels_only_half_width": 0.16797786587947106
+                    "half_width": 0.13801737982083814,
+                    "labels_only_half_width": 0.1640231626013973
                   },
                   "2020": {
                     "truth": 0.20689655172413793,
                     "rows": 145,
-                    "own": 0.9393939393939394,
-                    "own_draws": 33,
+                    "own": 0.9444444444444444,
+                    "own_draws": 18,
                     "pooled": 1.0,
-                    "half_width": 0.12544826939852596,
-                    "labels_only_half_width": 0.1620137095977663
+                    "half_width": 0.1381501372561057,
+                    "labels_only_half_width": 0.16215448022936885
                   },
                   "2021": {
                     "truth": 0.1917808219178082,
                     "rows": 219,
-                    "own": 0.9814814814814815,
-                    "own_draws": 162,
+                    "own": 0.986013986013986,
+                    "own_draws": 143,
                     "pooled": 1.0,
-                    "half_width": 0.10768333485626051,
-                    "labels_only_half_width": 0.12395782692355446
+                    "half_width": 0.10951712013798666,
+                    "labels_only_half_width": 0.1252260550578735
                   },
                   "2022": {
                     "truth": 0.09067357512953368,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 81,
-                    "pooled": 0.994,
-                    "half_width": 0.06611621606428116,
-                    "labels_only_half_width": 0.07537893071699592
+                    "own": 0.9743589743589743,
+                    "own_draws": 78,
+                    "pooled": 0.998,
+                    "half_width": 0.06609257483938713,
+                    "labels_only_half_width": 0.07496762356069493
                   },
                   "2023": {
                     "truth": 0.07987866531850354,
                     "rows": 989,
-                    "own": 0.983640081799591,
-                    "own_draws": 489,
-                    "pooled": 0.978,
-                    "half_width": 0.03384675363424055,
-                    "labels_only_half_width": 0.038164146810583846
+                    "own": 0.9817444219066938,
+                    "own_draws": 493,
+                    "pooled": 0.968,
+                    "half_width": 0.033762551498119284,
+                    "labels_only_half_width": 0.03788363221338146
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.002,
+                    "pooled": 0.0,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -1120,7 +1120,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.852,
+                    "pooled": 0.84,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1129,7 +1129,7 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.852,
+                    "pooled": 0.85,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1137,55 +1137,55 @@
                     "truth": 0.2,
                     "rows": 80,
                     "own": 1.0,
-                    "own_draws": 30,
+                    "own_draws": 26,
                     "pooled": 1.0,
-                    "half_width": 0.13079752964675284,
-                    "labels_only_half_width": 0.15006111129687183
+                    "half_width": 0.13338602844792558,
+                    "labels_only_half_width": 0.15044150053492675
                   },
                   "2019": {
                     "truth": 0.20168067226890757,
                     "rows": 119,
                     "own": 1.0,
-                    "own_draws": 255,
+                    "own_draws": 161,
                     "pooled": 1.0,
-                    "half_width": 0.10050772463707845,
-                    "labels_only_half_width": 0.11916302674186362
+                    "half_width": 0.10282439875963371,
+                    "labels_only_half_width": 0.11906412900997504
                   },
                   "2020": {
                     "truth": 0.20689655172413793,
                     "rows": 145,
-                    "own": 0.9928057553956835,
-                    "own_draws": 417,
+                    "own": 0.9970414201183432,
+                    "own_draws": 338,
                     "pooled": 1.0,
-                    "half_width": 0.09080334617933464,
-                    "labels_only_half_width": 0.10702007950144875
+                    "half_width": 0.09166039551563444,
+                    "labels_only_half_width": 0.10622272923713048
                   },
                   "2021": {
                     "truth": 0.1917808219178082,
                     "rows": 219,
-                    "own": 0.9919678714859438,
-                    "own_draws": 498,
+                    "own": 0.9959758551307847,
+                    "own_draws": 497,
                     "pooled": 1.0,
-                    "half_width": 0.07471183510488778,
-                    "labels_only_half_width": 0.08234669865762444
+                    "half_width": 0.07495056300400953,
+                    "labels_only_half_width": 0.08263767301809592
                   },
                   "2022": {
                     "truth": 0.09067357512953368,
                     "rows": 386,
-                    "own": 0.9936575052854123,
-                    "own_draws": 473,
+                    "own": 1.0,
+                    "own_draws": 468,
                     "pooled": 1.0,
-                    "half_width": 0.04183274510113025,
-                    "labels_only_half_width": 0.04559737910833733
+                    "half_width": 0.042068566495706804,
+                    "labels_only_half_width": 0.045777006349082064
                   },
                   "2023": {
                     "truth": 0.07987866531850354,
                     "rows": 989,
-                    "own": 0.982,
+                    "own": 0.978,
                     "own_draws": 500,
-                    "pooled": 0.984,
-                    "half_width": 0.0245200611237578,
-                    "labels_only_half_width": 0.026649744584295736
+                    "pooled": 0.994,
+                    "half_width": 0.02455044180676832,
+                    "labels_only_half_width": 0.02666105547735434
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
@@ -1207,10 +1207,10 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 1013.91,
-                    "labels_p90": 1127.2,
-                    "group_coverage": 0.996,
-                    "reached": 0.79
+                    "labels": 947.23,
+                    "labels_p90": 997.0,
+                    "group_coverage": 0.991,
+                    "reached": 1.0
                   }
                 },
                 "groups of 100+ rows": {
@@ -1221,10 +1221,10 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 881.21,
-                    "labels_p90": 979.4000000000001,
-                    "group_coverage": 0.992,
-                    "reached": 0.92
+                    "labels": 809.54,
+                    "labels_p90": 878.1,
+                    "group_coverage": 0.99,
+                    "reached": 1.0
                   }
                 }
               }
@@ -1271,7 +1271,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 1.0,
+                    "pooled": 0.998,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1280,7 +1280,7 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.618,
+                    "pooled": 0.588,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1296,54 +1296,54 @@
                   "2019": {
                     "truth": 0.20168067226890757,
                     "rows": 119,
-                    "own": 0.8333333333333334,
-                    "own_draws": 6,
+                    "own": 1.0,
+                    "own_draws": 4,
                     "pooled": 1.0,
-                    "half_width": 0.15443104204629884,
-                    "labels_only_half_width": 0.1879111149971344
+                    "half_width": 0.15051430204532187,
+                    "labels_only_half_width": 0.1728347903282662
                   },
                   "2020": {
                     "truth": 0.20689655172413793,
                     "rows": 145,
-                    "own": 1.0,
-                    "own_draws": 19,
+                    "own": 0.9285714285714286,
+                    "own_draws": 14,
                     "pooled": 1.0,
-                    "half_width": 0.13288819662789755,
-                    "labels_only_half_width": 0.16624818741780442
+                    "half_width": 0.13456942946543465,
+                    "labels_only_half_width": 0.15811218487305534
                   },
                   "2021": {
                     "truth": 0.1917808219178082,
                     "rows": 219,
-                    "own": 0.9807692307692307,
-                    "own_draws": 156,
+                    "own": 0.9855072463768116,
+                    "own_draws": 138,
                     "pooled": 1.0,
-                    "half_width": 0.1078462459699804,
-                    "labels_only_half_width": 0.1257179302738378
+                    "half_width": 0.1119164234637597,
+                    "labels_only_half_width": 0.1282942278763788
                   },
                   "2022": {
                     "truth": 0.09067357512953368,
                     "rows": 386,
-                    "own": 0.9852941176470589,
-                    "own_draws": 68,
-                    "pooled": 0.988,
-                    "half_width": 0.06627512164409205,
-                    "labels_only_half_width": 0.0753158766677055
+                    "own": 0.9733333333333334,
+                    "own_draws": 75,
+                    "pooled": 0.99,
+                    "half_width": 0.06506078677227854,
+                    "labels_only_half_width": 0.07474798205272294
                   },
                   "2023": {
                     "truth": 0.07987866531850354,
                     "rows": 989,
-                    "own": 0.9794238683127572,
-                    "own_draws": 486,
-                    "pooled": 0.924,
-                    "half_width": 0.03211452429815933,
-                    "labels_only_half_width": 0.03819900486214242
+                    "own": 0.9836065573770492,
+                    "own_draws": 488,
+                    "pooled": 0.94,
+                    "half_width": 0.0319749427393378,
+                    "labels_only_half_width": 0.03778448308949041
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.836,
+                    "pooled": 0.852,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -1363,7 +1363,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.988,
+                    "pooled": 0.99,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1372,70 +1372,70 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.726,
+                    "pooled": 0.7,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
                   "2018": {
                     "truth": 0.2,
                     "rows": 80,
-                    "own": 0.9655172413793104,
-                    "own_draws": 29,
+                    "own": 1.0,
+                    "own_draws": 11,
                     "pooled": 1.0,
-                    "half_width": 0.11859856853031424,
-                    "labels_only_half_width": 0.15114017929797358
+                    "half_width": 0.12967386897656452,
+                    "labels_only_half_width": 0.1505242775507285
                   },
                   "2019": {
                     "truth": 0.20168067226890757,
                     "rows": 119,
-                    "own": 0.996031746031746,
-                    "own_draws": 252,
+                    "own": 0.995475113122172,
+                    "own_draws": 221,
                     "pooled": 1.0,
-                    "half_width": 0.10212561842331744,
-                    "labels_only_half_width": 0.11997191622405354
+                    "half_width": 0.10291375498109279,
+                    "labels_only_half_width": 0.11874794033252282
                   },
                   "2020": {
                     "truth": 0.20689655172413793,
                     "rows": 145,
-                    "own": 0.9952941176470588,
-                    "own_draws": 425,
+                    "own": 0.9946808510638298,
+                    "own_draws": 376,
                     "pooled": 1.0,
-                    "half_width": 0.092341845833923,
-                    "labels_only_half_width": 0.1066468274140587
+                    "half_width": 0.09315700666544562,
+                    "labels_only_half_width": 0.1063680506944
                   },
                   "2021": {
                     "truth": 0.1917808219178082,
                     "rows": 219,
-                    "own": 0.98989898989899,
-                    "own_draws": 495,
+                    "own": 0.982,
+                    "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.07523954197680949,
-                    "labels_only_half_width": 0.08296200228296735
+                    "half_width": 0.07485571225415774,
+                    "labels_only_half_width": 0.0826180110759646
                   },
                   "2022": {
                     "truth": 0.09067357512953368,
                     "rows": 386,
-                    "own": 0.9978586723768736,
-                    "own_draws": 467,
+                    "own": 0.9957983193277311,
+                    "own_draws": 476,
                     "pooled": 1.0,
-                    "half_width": 0.04142060601540363,
-                    "labels_only_half_width": 0.045488612807125677
+                    "half_width": 0.04139584478349385,
+                    "labels_only_half_width": 0.04578593542720377
                   },
                   "2023": {
                     "truth": 0.07987866531850354,
                     "rows": 989,
-                    "own": 0.998,
+                    "own": 0.992,
                     "own_draws": 500,
-                    "pooled": 0.986,
-                    "half_width": 0.02360492254060255,
-                    "labels_only_half_width": 0.026654560923360972
+                    "pooled": 0.976,
+                    "half_width": 0.023543714786027608,
+                    "labels_only_half_width": 0.026658582798848553
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.594,
+                    "pooled": 0.618,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -1450,24 +1450,24 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 1005.03,
-                    "labels_p90": 1143.0,
+                    "labels": 950.71,
+                    "labels_p90": 1005.3000000000001,
                     "group_coverage": 0.998,
-                    "reached": 0.84
+                    "reached": 1.0
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1999.75,
+                    "labels": 2000.0,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 890.11,
-                    "labels_p90": 1006.2000000000002,
-                    "group_coverage": 0.998,
-                    "reached": 0.83
+                    "labels": 811.28,
+                    "labels_p90": 865.1,
+                    "group_coverage": 0.992,
+                    "reached": 1.0
                   }
                 }
               }
@@ -1505,7 +1505,7 @@
                     "rows": 3,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.788,
+                    "pooled": 0.8,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1514,7 +1514,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.994,
+                    "pooled": 0.99,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1539,47 +1539,47 @@
                   "2019": {
                     "truth": 0.20168067226890757,
                     "rows": 119,
-                    "own": 0.8333333333333334,
-                    "own_draws": 6,
+                    "own": 0.75,
+                    "own_draws": 4,
                     "pooled": 1.0,
-                    "half_width": 0.1579047857021998,
-                    "labels_only_half_width": 0.17594240472482833
+                    "half_width": 0.1786766208207362,
+                    "labels_only_half_width": 0.19008344431591812
                   },
                   "2020": {
                     "truth": 0.20689655172413793,
                     "rows": 145,
                     "own": 1.0,
-                    "own_draws": 24,
-                    "pooled": 0.962,
-                    "half_width": 0.141226519310637,
-                    "labels_only_half_width": 0.16096220663381075
+                    "own_draws": 26,
+                    "pooled": 0.974,
+                    "half_width": 0.1423643676905666,
+                    "labels_only_half_width": 0.16012743604282967
                   },
                   "2021": {
                     "truth": 0.1917808219178082,
                     "rows": 219,
-                    "own": 0.9608938547486033,
-                    "own_draws": 179,
+                    "own": 0.9836956521739131,
+                    "own_draws": 184,
                     "pooled": 1.0,
-                    "half_width": 0.1160362669383584,
-                    "labels_only_half_width": 0.12635966248216224
+                    "half_width": 0.11742223913059997,
+                    "labels_only_half_width": 0.12657361678863802
                   },
                   "2022": {
                     "truth": 0.09067357512953368,
                     "rows": 386,
-                    "own": 0.9625,
-                    "own_draws": 80,
+                    "own": 0.9701492537313433,
+                    "own_draws": 67,
                     "pooled": 0.998,
-                    "half_width": 0.06838095690506782,
-                    "labels_only_half_width": 0.07499907711248659
+                    "half_width": 0.06984377605103244,
+                    "labels_only_half_width": 0.076323753727859
                   },
                   "2023": {
                     "truth": 0.07987866531850354,
                     "rows": 989,
-                    "own": 0.991869918699187,
-                    "own_draws": 492,
-                    "pooled": 0.968,
-                    "half_width": 0.03579220764844912,
-                    "labels_only_half_width": 0.03799424577418784
+                    "own": 0.979253112033195,
+                    "own_draws": 482,
+                    "pooled": 0.956,
+                    "half_width": 0.035571070083074786,
+                    "labels_only_half_width": 0.03768459952054066
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
@@ -1597,7 +1597,7 @@
                     "rows": 3,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.51,
+                    "pooled": 0.528,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1606,7 +1606,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.92,
+                    "pooled": 0.93,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1622,63 +1622,63 @@
                   "2018": {
                     "truth": 0.2,
                     "rows": 80,
-                    "own": 0.9393939393939394,
-                    "own_draws": 33,
+                    "own": 0.9310344827586207,
+                    "own_draws": 29,
                     "pooled": 1.0,
-                    "half_width": 0.13888083670404652,
-                    "labels_only_half_width": 0.15165120465928536
+                    "half_width": 0.14172050818179083,
+                    "labels_only_half_width": 0.15133565241745253
                   },
                   "2019": {
                     "truth": 0.20168067226890757,
                     "rows": 119,
-                    "own": 0.9923371647509579,
-                    "own_draws": 261,
+                    "own": 0.9921568627450981,
+                    "own_draws": 255,
                     "pooled": 1.0,
-                    "half_width": 0.11318636546695478,
-                    "labels_only_half_width": 0.11894687178036549
+                    "half_width": 0.11285557329981652,
+                    "labels_only_half_width": 0.1188664442435244
                   },
                   "2020": {
                     "truth": 0.20689655172413793,
                     "rows": 145,
-                    "own": 0.9951807228915662,
-                    "own_draws": 415,
+                    "own": 1.0,
+                    "own_draws": 409,
                     "pooled": 1.0,
-                    "half_width": 0.09746078277352489,
-                    "labels_only_half_width": 0.10693933355977156
+                    "half_width": 0.09721950068554606,
+                    "labels_only_half_width": 0.1063256937129484
                   },
                   "2021": {
                     "truth": 0.1917808219178082,
                     "rows": 219,
-                    "own": 0.9979757085020243,
-                    "own_draws": 494,
+                    "own": 0.9918200408997955,
+                    "own_draws": 489,
                     "pooled": 1.0,
-                    "half_width": 0.07902220283105242,
-                    "labels_only_half_width": 0.0828756500739248
+                    "half_width": 0.07920766953376655,
+                    "labels_only_half_width": 0.08311830394317005
                   },
                   "2022": {
                     "truth": 0.09067357512953368,
                     "rows": 386,
-                    "own": 0.9978354978354979,
-                    "own_draws": 462,
+                    "own": 1.0,
+                    "own_draws": 472,
                     "pooled": 1.0,
-                    "half_width": 0.043979673969926025,
-                    "labels_only_half_width": 0.04613772508880908
+                    "half_width": 0.043766088674917915,
+                    "labels_only_half_width": 0.045954916442537116
                   },
                   "2023": {
                     "truth": 0.07987866531850354,
                     "rows": 989,
-                    "own": 0.994,
+                    "own": 0.986,
                     "own_draws": 500,
-                    "pooled": 0.992,
-                    "half_width": 0.025469847591252787,
-                    "labels_only_half_width": 0.02657389207301981
+                    "pooled": 0.994,
+                    "half_width": 0.025538110293668613,
+                    "labels_only_half_width": 0.026636586910570654
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 1.0,
+                    "pooled": 0.998,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -1693,10 +1693,10 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 1012.16,
-                    "labels_p90": 1132.7,
-                    "group_coverage": 0.997,
-                    "reached": 0.81
+                    "labels": 945.82,
+                    "labels_p90": 1009.1,
+                    "group_coverage": 0.996,
+                    "reached": 0.99
                   }
                 },
                 "groups of 100+ rows": {
@@ -1707,10 +1707,10 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 877.31,
-                    "labels_p90": 991.1,
-                    "group_coverage": 0.994,
-                    "reached": 0.85
+                    "labels": 804.93,
+                    "labels_p90": 874.1,
+                    "group_coverage": 0.998,
+                    "reached": 1.0
                   }
                 }
               }
@@ -1725,10 +1725,10 @@
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 1049.17,
-                "labels_p90": 1147.4,
-                "group_coverage": 0.999,
-                "reached": 1.0
+                "labels": 962.82,
+                "labels_p90": 1022.2,
+                "group_coverage": 0.997,
+                "reached": 0.99
               }
             },
             "groups of 100+ rows": {
@@ -1739,10 +1739,10 @@
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 880.19,
-                "labels_p90": 983.4000000000001,
-                "group_coverage": 0.994,
-                "reached": 1.0
+                "labels": 827.98,
+                "labels_p90": 888.4000000000001,
+                "group_coverage": 0.992,
+                "reached": 0.99
               }
             }
           }
@@ -1794,7 +1794,7 @@
                     "rows": 3,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.002,
+                    "pooled": 0.006,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1803,7 +1803,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.784,
+                    "pooled": 0.826,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1812,7 +1812,7 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 1.0,
+                    "pooled": 0.998,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1847,28 +1847,28 @@
                     "truth": 0.0821917808219178,
                     "rows": 219,
                     "own": 1.0,
-                    "own_draws": 2,
-                    "pooled": 0.902,
-                    "half_width": 0.08554090192379618,
-                    "labels_only_half_width": 0.09543857232331557
+                    "own_draws": 1,
+                    "pooled": 0.928,
+                    "half_width": 0.09857579829762417,
+                    "labels_only_half_width": 0.10816438987384375
                   },
                   "2022": {
                     "truth": 0.06217616580310881,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 2,
-                    "pooled": 0.998,
-                    "half_width": 0.06409436568703969,
-                    "labels_only_half_width": 0.07155975750181064
+                    "own": 0.8,
+                    "own_draws": 5,
+                    "pooled": 0.992,
+                    "half_width": 0.06048079417491585,
+                    "labels_only_half_width": 0.07124258740929043
                   },
                   "2023": {
                     "truth": 0.07381193124368049,
                     "rows": 989,
-                    "own": 0.9850107066381156,
-                    "own_draws": 467,
+                    "own": 0.9871794871794872,
+                    "own_draws": 468,
                     "pooled": 0.996,
-                    "half_width": 0.0321137755928691,
-                    "labels_only_half_width": 0.036611163039149214
+                    "half_width": 0.03202565940499998,
+                    "labels_only_half_width": 0.03666721243534143
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
@@ -1895,7 +1895,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.602,
+                    "pooled": 0.598,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1904,7 +1904,7 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.992,
+                    "pooled": 0.996,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -1938,36 +1938,36 @@
                   "2021": {
                     "truth": 0.0821917808219178,
                     "rows": 219,
-                    "own": 0.9868421052631579,
-                    "own_draws": 76,
-                    "pooled": 0.986,
-                    "half_width": 0.060133978266195647,
-                    "labels_only_half_width": 0.06701030848477173
+                    "own": 0.9836065573770492,
+                    "own_draws": 61,
+                    "pooled": 0.994,
+                    "half_width": 0.05992374259878425,
+                    "labels_only_half_width": 0.06673128357349668
                   },
                   "2022": {
                     "truth": 0.06217616580310881,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 258,
+                    "own": 0.996031746031746,
+                    "own_draws": 252,
                     "pooled": 1.0,
-                    "half_width": 0.037623755703593845,
-                    "labels_only_half_width": 0.041400384074254955
+                    "half_width": 0.037697527129529194,
+                    "labels_only_half_width": 0.04140240809228932
                   },
                   "2023": {
                     "truth": 0.07381193124368049,
                     "rows": 989,
-                    "own": 0.988,
+                    "own": 0.986,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.023428148403203997,
-                    "labels_only_half_width": 0.025763332553969613
+                    "half_width": 0.023500142537395456,
+                    "labels_only_half_width": 0.025861501445200615
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 1.0,
+                    "pooled": 0.996,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -1976,30 +1976,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1999.75,
+                    "labels": 2000.0,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 1011.72,
-                    "labels_p90": 1127.2,
-                    "group_coverage": 0.996,
-                    "reached": 0.78
+                    "labels": 891.24,
+                    "labels_p90": 961.6,
+                    "group_coverage": 0.997,
+                    "reached": 0.58
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1998.5,
+                    "labels": 1999.5,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 889.63,
-                    "labels_p90": 1045.6000000000001,
-                    "group_coverage": 0.99,
-                    "reached": 0.85
+                    "labels": 742.17,
+                    "labels_p90": 799.0,
+                    "group_coverage": 0.996,
+                    "reached": 0.54
                   }
                 }
               }
@@ -2046,7 +2046,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.79,
+                    "pooled": 0.802,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2098,27 +2098,27 @@
                   "2022": {
                     "truth": 0.06217616580310881,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 4,
+                    "own": 0.9090909090909091,
+                    "own_draws": 11,
                     "pooled": 1.0,
-                    "half_width": 0.05805707851932216,
-                    "labels_only_half_width": 0.07368793627952674
+                    "half_width": 0.05658740199608358,
+                    "labels_only_half_width": 0.07024248588338747
                   },
                   "2023": {
                     "truth": 0.07381193124368049,
                     "rows": 989,
-                    "own": 0.9957356076759062,
+                    "own": 0.9936034115138592,
                     "own_draws": 469,
-                    "pooled": 0.99,
-                    "half_width": 0.03127255857543493,
-                    "labels_only_half_width": 0.03692314439405712
+                    "pooled": 0.992,
+                    "half_width": 0.031163452495301502,
+                    "labels_only_half_width": 0.036556322379404274
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.996,
+                    "pooled": 1.0,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -2138,7 +2138,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.64,
+                    "pooled": 0.616,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2147,7 +2147,7 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.996,
+                    "pooled": 0.992,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2182,35 +2182,35 @@
                     "truth": 0.0821917808219178,
                     "rows": 219,
                     "own": 1.0,
-                    "own_draws": 70,
-                    "pooled": 1.0,
-                    "half_width": 0.05879675321017937,
-                    "labels_only_half_width": 0.06714224495913092
+                    "own_draws": 71,
+                    "pooled": 0.998,
+                    "half_width": 0.057837436515732546,
+                    "labels_only_half_width": 0.06617619459481955
                   },
                   "2022": {
                     "truth": 0.06217616580310881,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 263,
+                    "own": 0.9921259842519685,
+                    "own_draws": 254,
                     "pooled": 1.0,
-                    "half_width": 0.0359484501271923,
-                    "labels_only_half_width": 0.0408291120036333
+                    "half_width": 0.03619276223751406,
+                    "labels_only_half_width": 0.041267271864543834
                   },
                   "2023": {
                     "truth": 0.07381193124368049,
                     "rows": 989,
-                    "own": 0.982,
+                    "own": 0.998,
                     "own_draws": 500,
                     "pooled": 1.0,
-                    "half_width": 0.022911341652581272,
-                    "labels_only_half_width": 0.025675028791892342
+                    "half_width": 0.022933775900292778,
+                    "labels_only_half_width": 0.025730474690394505
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.994,
+                    "pooled": 0.992,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -2225,10 +2225,10 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 990.18,
-                    "labels_p90": 1139.9,
-                    "group_coverage": 0.999,
-                    "reached": 0.69
+                    "labels": 874.6,
+                    "labels_p90": 931.2,
+                    "group_coverage": 0.993,
+                    "reached": 0.46
                   }
                 },
                 "groups of 100+ rows": {
@@ -2239,10 +2239,10 @@
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 844.63,
-                    "labels_p90": 996.6,
-                    "group_coverage": 0.998,
-                    "reached": 0.74
+                    "labels": 734.59,
+                    "labels_p90": 803.0,
+                    "group_coverage": 0.988,
+                    "reached": 0.56
                   }
                 }
               }
@@ -2289,7 +2289,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 1.0,
+                    "pooled": 0.998,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2316,7 +2316,7 @@
                     "rows": 119,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.978,
+                    "pooled": 0.97,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2332,29 +2332,29 @@
                   "2021": {
                     "truth": 0.0821917808219178,
                     "rows": 219,
-                    "own": null,
-                    "own_draws": 0,
+                    "own": 1.0,
+                    "own_draws": 2,
                     "pooled": 1.0,
-                    "half_width": null,
-                    "labels_only_half_width": null
+                    "half_width": 0.09201646764169036,
+                    "labels_only_half_width": 0.10828494487369242
                   },
                   "2022": {
                     "truth": 0.06217616580310881,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 5,
-                    "pooled": 0.998,
-                    "half_width": 0.06638030438946876,
-                    "labels_only_half_width": 0.07288125985710696
+                    "own": 0.8333333333333334,
+                    "own_draws": 6,
+                    "pooled": 0.996,
+                    "half_width": 0.06910836566547365,
+                    "labels_only_half_width": 0.07529367796197699
                   },
                   "2023": {
                     "truth": 0.07381193124368049,
                     "rows": 989,
-                    "own": 0.9873949579831933,
-                    "own_draws": 476,
-                    "pooled": 0.902,
-                    "half_width": 0.03361598226696596,
-                    "labels_only_half_width": 0.036890606516913234
+                    "own": 0.9913606911447084,
+                    "own_draws": 463,
+                    "pooled": 0.926,
+                    "half_width": 0.033517812192609645,
+                    "labels_only_half_width": 0.03666608948680457
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
@@ -2381,7 +2381,7 @@
                     "rows": 10,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.972,
+                    "pooled": 0.974,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2390,7 +2390,7 @@
                     "rows": 30,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.998,
+                    "pooled": 0.996,
                     "half_width": null,
                     "labels_only_half_width": null
                   },
@@ -2425,35 +2425,35 @@
                     "truth": 0.0821917808219178,
                     "rows": 219,
                     "own": 1.0,
-                    "own_draws": 63,
+                    "own_draws": 68,
                     "pooled": 1.0,
-                    "half_width": 0.061328087049041274,
-                    "labels_only_half_width": 0.06736561910727261
+                    "half_width": 0.06043998544019141,
+                    "labels_only_half_width": 0.066104679258291
                   },
                   "2022": {
                     "truth": 0.06217616580310881,
                     "rows": 386,
-                    "own": 1.0,
-                    "own_draws": 242,
+                    "own": 0.9930555555555556,
+                    "own_draws": 288,
                     "pooled": 1.0,
-                    "half_width": 0.03928160563202936,
-                    "labels_only_half_width": 0.040830963857416955
+                    "half_width": 0.03951329004569675,
+                    "labels_only_half_width": 0.04120571066054424
                   },
                   "2023": {
                     "truth": 0.07381193124368049,
                     "rows": 989,
-                    "own": 0.986,
+                    "own": 0.982,
                     "own_draws": 500,
-                    "pooled": 0.956,
-                    "half_width": 0.024118684194773435,
-                    "labels_only_half_width": 0.025734872279001078
+                    "pooled": 0.948,
+                    "half_width": 0.024169442879447174,
+                    "labels_only_half_width": 0.02572020019423128
                   },
                   "2024": {
                     "truth": 0.10526315789473684,
                     "rows": 19,
                     "own": null,
                     "own_draws": 0,
-                    "pooled": 0.994,
+                    "pooled": 0.982,
                     "half_width": null,
                     "labels_only_half_width": null
                   }
@@ -2462,30 +2462,30 @@
               "allocation": {
                 "every group": {
                   "across the table": {
-                    "labels": 1999.75,
+                    "labels": 2000.0,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 1011.2,
-                    "labels_p90": 1149.4,
-                    "group_coverage": 0.993,
-                    "reached": 0.84
+                    "labels": 884.5,
+                    "labels_p90": 957.3000000000001,
+                    "group_coverage": 0.998,
+                    "reached": 0.59
                   }
                 },
                 "groups of 100+ rows": {
                   "across the table": {
-                    "labels": 1999.25,
+                    "labels": 2000.0,
                     "labels_p90": 2000.0,
                     "group_coverage": 1.0,
                     "reached": 1.0
                   },
                   "within groups": {
-                    "labels": 872.05,
-                    "labels_p90": 1030.4,
-                    "group_coverage": 0.998,
-                    "reached": 0.83
+                    "labels": 755.84,
+                    "labels_p90": 825.1,
+                    "group_coverage": 0.992,
+                    "reached": 0.69
                   }
                 }
               }
@@ -2500,24 +2500,24 @@
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 1021.15,
-                "labels_p90": 1147.0,
-                "group_coverage": 0.999,
-                "reached": 1.0
+                "labels": 883.38,
+                "labels_p90": 955.3000000000001,
+                "group_coverage": 0.994,
+                "reached": 0.14
               }
             },
             "groups of 100+ rows": {
               "across the table": {
-                "labels": 1999.25,
+                "labels": 1999.75,
                 "labels_p90": 2000.0,
                 "group_coverage": 1.0,
                 "reached": 1.0
               },
               "within groups": {
-                "labels": 887.8,
-                "labels_p90": 1035.4,
-                "group_coverage": 0.994,
-                "reached": 1.0
+                "labels": 734.61,
+                "labels_p90": 809.4000000000001,
+                "group_coverage": 0.9879759519038076,
+                "reached": 0.22
               }
             }
           }

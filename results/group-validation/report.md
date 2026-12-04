@@ -22,12 +22,12 @@ Rows: Midwest 252, Northeast 336, South 984, West 420, other or unknown 8.
 
 | model | Midwest | Northeast | South | West | other or unknown |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | 100.0 % ±10.1 (in 19 draws) | 97.6 % ±7.5 (in 84 draws) | 96.4 % ±3.9 | 99.2 % ±6.2 (in 372 draws) | – |
+| Jev, 20 rows per request, own labels | 100.0 % ±10.1 (in 19 draws) | 97.6 % ±7.5 (in 84 draws) | 96.4 % ±3.9 | 99.1 % ±6.3 (in 333 draws) | – |
 | Jev, 20 rows per request, one correction | 100.0 % | 100.0 % | 99.6 % | 100.0 % | 89.4 % |
-| Jev, 1 row per request, own labels | 96.3 % ±8.9 (in 27 draws) | 97.6 % ±7.2 (in 85 draws) | 97.4 % ±3.8 | 99.2 % ±6.1 (in 361 draws) | – |
-| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 99.8 % | 100.0 % | 98.0 % |
-| Laya, 1 row per request, own labels | 86.7 % ±8.8 (in 15 draws) | 94.1 % ±7.9 (in 85 draws) | 97.2 % ±4.2 | 99.2 % ±7.0 (in 384 draws) | – |
-| Laya, 1 row per request, one correction | 99.4 % | 100.0 % | 99.6 % | 100.0 % | 81.0 % |
+| Jev, 1 row per request, own labels | 90.9 % ±9.2 (in 22 draws) | 97.4 % ±7.3 (in 78 draws) | 96.8 % ±3.8 | 99.1 % ±6.3 (in 331 draws) | – |
+| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 98.8 % | 99.8 % | 96.6 % |
+| Laya, 1 row per request, own labels | 90.5 % ±8.8 (in 21 draws) | 98.8 % ±7.8 (in 80 draws) | 97.0 % ±4.3 | 98.6 % ±6.9 (in 352 draws) | – |
+| Laya, 1 row per request, one correction | 99.6 % | 99.8 % | 98.8 % | 100.0 % | 83.8 % |
 
 **2. Coverage, 800 labels drawn at random across the table.** Each group corrected with its own labels (when it has enough) against one correction fitted on all labels.
 
@@ -35,28 +35,28 @@ Rows: Midwest 252, Northeast 336, South 984, West 420, other or unknown 8.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Jev, 20 rows per request, own labels | 100.0 % ±6.0 (in 359 draws) | 99.4 % ±4.8 | 99.4 % ±2.9 | 98.4 % ±4.5 | – |
 | Jev, 20 rows per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 65.0 % |
-| Jev, 1 row per request, own labels | 100.0 % ±5.7 (in 360 draws) | 100.0 % ±4.7 | 99.4 % ±2.8 | 99.6 % ±4.5 | – |
-| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 94.2 % |
-| Laya, 1 row per request, own labels | 98.7 % ±5.9 (in 377 draws) | 99.8 % ±5.1 | 99.4 % ±3.1 | 98.6 % ±4.9 | – |
-| Laya, 1 row per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 57.8 % |
+| Jev, 1 row per request, own labels | 99.7 % ±5.7 (in 371 draws) | 99.4 % ±4.7 | 99.0 % ±2.8 | 98.6 % ±4.5 | – |
+| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 91.4 % |
+| Laya, 1 row per request, own labels | 99.5 % ±5.9 (in 383 draws) | 99.8 % ±5.0 | 99.0 % ±3.1 | 98.2 % ±4.9 | – |
+| Laya, 1 row per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 62.2 % |
 
 **3–4. Labels to bring every region to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 1,798 (p90 1,975; 100.0 %) | 701 (p90 847; 99.2 %) |
-| Jev, 1 row per request | 1,786 (p90 1,975; 100.0 %) | 651 (p90 826; 99.0 %) |
-| Laya, 1 row per request | 1,799 (p90 2,000; 100.0 %) | 717 (p90 848; 98.8 %) |
-| labels alone | 1,785 (p90 1,975; 100.0 %) | 825 (p90 972; 99.2 %) |
+| Jev, 20 rows per request | 1,798 (p90 1,975; 100.0 %) | 625 (p90 707; 98.6 %) |
+| Jev, 1 row per request | 1,808 (p90 1,978; 100.0 %) | 617 (p90 699; 99.2 %) |
+| Laya, 1 row per request | 1,777 (p90 1,975; 99.8 %) | 676 (p90 747; 99.2 %) |
+| labels alone | 1,769 (p90 1,975; 100.0 %) | 782 (p90 872; 98.6 %) |
 
 **3–4. Labels to bring every region with 100 or more rows (Midwest, Northeast, South, West) to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 1,126 (p90 1,300; 99.2 %) | 671 (p90 814; 98.2 %) |
-| Jev, 1 row per request | 1,068 (p90 1,253; 99.8 %) | 626 (p90 744; 99.0 %) |
-| Laya, 1 row per request | 1,124 (p90 1,278; 98.8 %) | 700 (p90 802; 99.2 %) |
-| labels alone | 1,180 (p90 1,378; 99.8 %) | 803 (p90 908; 98.5 %) |
+| Jev, 20 rows per request | 1,096 (p90 1,325; 99.5 %) | 627 (p90 700; 99.0 %) |
+| Jev, 1 row per request | 1,058 (p90 1,275; 99.5 %) | 608 (p90 693; 98.8 %) |
+| Laya, 1 row per request | 1,103 (p90 1,250; 99.8 %) | 675 (p90 748; 98.8 %) |
+| labels alone | 1,174 (p90 1,375; 99.8 %) | 771 (p90 891; 98.0 %) |
 
 ### Share of complaints about credit card
 
@@ -74,41 +74,41 @@ Rows: Midwest 252, Northeast 336, South 984, West 420, other or unknown 8.
 
 | model | Midwest | Northeast | South | West | other or unknown |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | 50.0 % ±9.3 (in 2 draws) | 90.0 % ±7.0 (in 30 draws) | 99.7 % ±3.0 (in 320 draws) | 96.8 % ±5.8 (in 95 draws) | – |
-| Jev, 20 rows per request, one correction | 99.0 % | 99.8 % | 99.4 % | 99.2 % | 0.6 % |
-| Jev, 1 row per request, own labels | – | 94.1 % ±6.8 (in 34 draws) | 99.4 % ±2.8 (in 341 draws) | 98.9 % ±5.7 (in 92 draws) | – |
-| Jev, 1 row per request, one correction | 100.0 % | 99.8 % | 99.2 % | 100.0 % | 83.4 % |
-| Laya, 1 row per request, own labels | – | 90.6 % ±7.5 (in 32 draws) | 99.1 % ±3.1 (in 346 draws) | 99.0 % ±6.3 (in 99 draws) | – |
-| Laya, 1 row per request, one correction | 86.0 % | 100.0 % | 99.4 % | 99.0 % | 50.6 % |
+| Jev, 20 rows per request, own labels | – | 97.3 % ±7.1 (in 37 draws) | 99.4 % ±3.0 (in 328 draws) | 98.2 % ±5.9 (in 112 draws) | – |
+| Jev, 20 rows per request, one correction | 98.6 % | 100.0 % | 99.0 % | 99.4 % | 0.2 % |
+| Jev, 1 row per request, own labels | 100.0 % ±8.1 (in 3 draws) | 96.8 % ±6.9 (in 31 draws) | 98.8 % ±2.9 (in 339 draws) | 96.6 % ±5.7 (in 118 draws) | – |
+| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 99.4 % | 100.0 % | 83.4 % |
+| Laya, 1 row per request, own labels | – | 88.1 % ±7.3 (in 42 draws) | 99.4 % ±3.1 (in 330 draws) | 96.9 % ±6.3 (in 96 draws) | – |
+| Laya, 1 row per request, one correction | 84.0 % | 100.0 % | 99.8 % | 99.6 % | 45.2 % |
 
 **2. Coverage, 800 labels drawn at random across the table.** Each group corrected with its own labels (when it has enough) against one correction fitted on all labels.
 
 | model | Midwest | Northeast | South | West | other or unknown |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | 98.1 % ±5.4 (in 103 draws) | 100.0 % ±4.5 (in 431 draws) | 97.8 % ±2.0 | 99.6 % ±3.9 | – |
-| Jev, 20 rows per request, one correction | 100.0 % | 100.0 % | 99.8 % | 100.0 % | 0.0 % |
-| Jev, 1 row per request, own labels | 100.0 % ±5.3 (in 104 draws) | 99.5 % ±4.5 (in 419 draws) | 98.6 % ±2.0 | 99.8 % ±3.8 | – |
-| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 60.2 % |
-| Laya, 1 row per request, own labels | 100.0 % ±5.3 (in 81 draws) | 99.8 % ±4.7 (in 429 draws) | 98.6 % ±2.1 | 99.8 % ±4.1 | – |
-| Laya, 1 row per request, one correction | 97.0 % | 100.0 % | 100.0 % | 100.0 % | 76.2 % |
+| Jev, 20 rows per request, own labels | 98.8 % ±5.3 (in 82 draws) | 100.0 % ±4.5 (in 430 draws) | 98.6 % ±2.1 | 100.0 % ±3.9 | – |
+| Jev, 20 rows per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
+| Jev, 1 row per request, own labels | 98.9 % ±5.4 (in 95 draws) | 99.8 % ±4.5 (in 417 draws) | 98.8 % ±2.0 | 99.2 % ±3.8 | – |
+| Jev, 1 row per request, one correction | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 59.4 % |
+| Laya, 1 row per request, own labels | 100.0 % ±5.2 (in 73 draws) | 99.8 % ±4.7 (in 437 draws) | 98.4 % ±2.1 | 99.8 % ±4.0 | – |
+| Laya, 1 row per request, one correction | 96.2 % | 100.0 % | 100.0 % | 100.0 % | 79.8 % |
 
 **3–4. Labels to bring every region to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 1,797 (p90 1,975; 100.0 %) | 803 (p90 979; 99.0 %) |
-| Jev, 1 row per request | 1,782 (p90 1,975; 100.0 %) | 789 (p90 956; 98.4 %) |
-| Laya, 1 row per request | 1,797 (p90 1,975; 100.0 %) | 808 (p90 1,008; 99.4 %) |
-| labels alone | 1,794 (p90 1,975; 99.8 %) | 848 (p90 993; 99.8 %) |
+| Jev, 20 rows per request | 1,784 (p90 1,978; 100.0 %) | 653 (p90 721; 99.0 %) |
+| Jev, 1 row per request | 1,798 (p90 2,000; 100.0 %) | 638 (p90 712; 100.0 %) |
+| Laya, 1 row per request | 1,782 (p90 1,978; 100.0 %) | 659 (p90 729; 98.8 %) |
+| labels alone | 1,788 (p90 2,000; 100.0 %) | 695 (p90 773; 98.8 %) |
 
 **3–4. Labels to bring every region with 100 or more rows (Midwest, Northeast, South, West) to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 1,094 (p90 1,375; 99.5 %) | 796 (p90 966; 98.8 %) |
-| Jev, 1 row per request | 1,064 (p90 1,278; 99.8 %) | 808 (p90 950; 99.2 %) |
-| Laya, 1 row per request | 1,073 (p90 1,303; 99.5 %) | 792 (p90 951; 99.8 %) |
-| labels alone | 1,108 (p90 1,303; 99.8 %) | 838 (p90 986; 99.0 %) |
+| Jev, 20 rows per request | 1,070 (p90 1,325; 99.0 %) | 634 (p90 697; 98.8 %) |
+| Jev, 1 row per request | 1,046 (p90 1,278; 99.8 %) | 643 (p90 715; 99.8 %) |
+| Laya, 1 row per request | 1,011 (p90 1,250; 99.5 %) | 648 (p90 712; 98.8 %) |
+| labels alone | 1,086 (p90 1,225; 99.5 %) | 688 (p90 769; 98.0 %) |
 
 ## By year
 
@@ -135,41 +135,41 @@ Rows: 2015 3, 2016 10, 2017 30, 2018 80, 2019 119, 2020 145, 2021 219, 2022 386,
 
 | model | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | – | – | – | – | 100.0 % ±14.3 (in 3 draws) | 93.9 % ±12.5 (in 33 draws) | 98.1 % ±10.8 (in 162 draws) | 100.0 % ±6.6 (in 81 draws) | 98.4 % ±3.4 | – |
-| Jev, 20 rows per request, one correction | 0.0 % | 96.2 % | 82.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.4 % | 97.8 % | 0.2 % |
-| Jev, 1 row per request, own labels | – | – | – | – | 83.3 % ±15.4 (in 6 draws) | 100.0 % ±13.3 (in 19 draws) | 98.1 % ±10.8 (in 156 draws) | 98.5 % ±6.6 (in 68 draws) | 97.9 % ±3.2 | – |
-| Jev, 1 row per request, one correction | 0.0 % | 100.0 % | 61.8 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 98.8 % | 92.4 % | 83.6 % |
-| Laya, 1 row per request, own labels | – | – | – | – | 83.3 % ±15.8 (in 6 draws) | 100.0 % ±14.1 (in 24 draws) | 96.1 % ±11.6 (in 179 draws) | 96.2 % ±6.8 (in 80 draws) | 99.2 % ±3.6 | – |
-| Laya, 1 row per request, one correction | 78.8 % | 99.4 % | 100.0 % | 100.0 % | 100.0 % | 96.2 % | 100.0 % | 99.8 % | 96.8 % | 100.0 % |
+| Jev, 20 rows per request, own labels | – | – | – | 100.0 % ±16.3 (in 1 draws) | 100.0 % ±13.8 (in 3 draws) | 94.4 % ±13.8 (in 18 draws) | 98.6 % ±11.0 (in 143 draws) | 97.4 % ±6.6 (in 78 draws) | 98.2 % ±3.4 | – |
+| Jev, 20 rows per request, one correction | 0.0 % | 95.6 % | 80.4 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.8 % | 96.8 % | 0.0 % |
+| Jev, 1 row per request, own labels | – | – | – | – | 100.0 % ±15.1 (in 4 draws) | 92.9 % ±13.5 (in 14 draws) | 98.6 % ±11.2 (in 138 draws) | 97.3 % ±6.5 (in 75 draws) | 98.4 % ±3.2 | – |
+| Jev, 1 row per request, one correction | 0.0 % | 99.8 % | 58.8 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.0 % | 94.0 % | 85.2 % |
+| Laya, 1 row per request, own labels | – | – | – | – | 75.0 % ±17.9 (in 4 draws) | 100.0 % ±14.2 (in 26 draws) | 98.4 % ±11.7 (in 184 draws) | 97.0 % ±7.0 (in 67 draws) | 97.9 % ±3.6 | – |
+| Laya, 1 row per request, one correction | 80.0 % | 99.0 % | 100.0 % | 100.0 % | 100.0 % | 97.4 % | 100.0 % | 99.8 % | 95.6 % | 100.0 % |
 
 **2. Coverage, 800 labels drawn at random across the table.** Each group corrected with its own labels (when it has enough) against one correction fitted on all labels.
 
 | model | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | – | – | – | 100.0 % ±13.1 (in 30 draws) | 100.0 % ±10.1 (in 255 draws) | 99.3 % ±9.1 (in 417 draws) | 99.2 % ±7.5 | 99.4 % ±4.2 | 98.2 % ±2.5 | – |
-| Jev, 20 rows per request, one correction | 0.0 % | 85.2 % | 85.2 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 98.4 % | 0.0 % |
-| Jev, 1 row per request, own labels | – | – | – | 96.6 % ±11.9 (in 29 draws) | 99.6 % ±10.2 (in 252 draws) | 99.5 % ±9.2 (in 425 draws) | 99.0 % ±7.5 | 99.8 % ±4.1 | 99.8 % ±2.4 | – |
-| Jev, 1 row per request, one correction | 0.0 % | 98.8 % | 72.6 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 98.6 % | 59.4 % |
-| Laya, 1 row per request, own labels | – | – | – | 93.9 % ±13.9 (in 33 draws) | 99.2 % ±11.3 (in 261 draws) | 99.5 % ±9.7 (in 415 draws) | 99.8 % ±7.9 | 99.8 % ±4.4 | 99.4 % ±2.5 | – |
-| Laya, 1 row per request, one correction | 51.0 % | 92.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.2 % | 100.0 % |
+| Jev, 20 rows per request, own labels | – | – | – | 100.0 % ±13.3 (in 26 draws) | 100.0 % ±10.3 (in 161 draws) | 99.7 % ±9.2 (in 338 draws) | 99.6 % ±7.5 | 100.0 % ±4.2 | 97.8 % ±2.5 | – |
+| Jev, 20 rows per request, one correction | 0.0 % | 84.0 % | 85.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.4 % | 0.0 % |
+| Jev, 1 row per request, own labels | – | – | – | 100.0 % ±13.0 (in 11 draws) | 99.5 % ±10.3 (in 221 draws) | 99.5 % ±9.3 (in 376 draws) | 98.2 % ±7.5 | 99.6 % ±4.1 | 99.2 % ±2.4 | – |
+| Jev, 1 row per request, one correction | 0.0 % | 99.0 % | 70.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 97.6 % | 61.8 % |
+| Laya, 1 row per request, own labels | – | – | – | 93.1 % ±14.2 (in 29 draws) | 99.2 % ±11.3 (in 255 draws) | 100.0 % ±9.7 (in 409 draws) | 99.2 % ±7.9 | 100.0 % ±4.4 | 98.6 % ±2.6 | – |
+| Laya, 1 row per request, one correction | 52.8 % | 93.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.4 % | 99.8 % |
 
 **3–4. Labels to bring every year to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 1,014 (p90 1,127; 99.6 %) |
-| Jev, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 1,005 (p90 1,143; 99.8 %) |
-| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 1,012 (p90 1,133; 99.7 %) |
-| labels alone | 2,000 (p90 2,000; 100.0 %) | 1,049 (p90 1,147; 99.9 %) |
+| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 947 (p90 997; 99.1 %) |
+| Jev, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 951 (p90 1,005; 99.8 %) |
+| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 946 (p90 1,009; 99.6 %) |
+| labels alone | 2,000 (p90 2,000; 100.0 %) | 963 (p90 1,022; 99.7 %) |
 
 **3–4. Labels to bring every year with 100 or more rows (2019, 2020, 2021, 2022, 2023) to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 881 (p90 979; 99.2 %) |
-| Jev, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 890 (p90 1,006; 99.8 %) |
-| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 877 (p90 991; 99.4 %) |
-| labels alone | 2,000 (p90 2,000; 100.0 %) | 880 (p90 983; 99.4 %) |
+| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 810 (p90 878; 99.0 %) |
+| Jev, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 811 (p90 865; 99.2 %) |
+| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 805 (p90 874; 99.8 %) |
+| labels alone | 2,000 (p90 2,000; 100.0 %) | 828 (p90 888; 99.2 %) |
 
 ### Share of complaints about credit card
 
@@ -192,39 +192,39 @@ Rows: 2015 3, 2016 10, 2017 30, 2018 80, 2019 119, 2020 145, 2021 219, 2022 386,
 
 | model | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | – | – | – | – | – | – | 100.0 % ±8.6 (in 2 draws) | 100.0 % ±6.4 (in 2 draws) | 98.5 % ±3.2 | – |
-| Jev, 20 rows per request, one correction | 0.2 % | 78.4 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 90.2 % | 99.8 % | 99.6 % | 100.0 % |
-| Jev, 1 row per request, own labels | – | – | – | – | – | – | – | 100.0 % ±5.8 (in 4 draws) | 99.6 % ±3.1 | – |
-| Jev, 1 row per request, one correction | 0.0 % | 79.0 % | 100.0 % | 100.0 % | 99.8 % | 100.0 % | 98.8 % | 100.0 % | 99.0 % | 99.6 % |
-| Laya, 1 row per request, own labels | – | – | – | – | – | – | – | 100.0 % ±6.6 (in 5 draws) | 98.7 % ±3.4 | – |
-| Laya, 1 row per request, one correction | 0.0 % | 100.0 % | 100.0 % | 100.0 % | 97.8 % | 100.0 % | 100.0 % | 99.8 % | 90.2 % | 100.0 % |
+| Jev, 20 rows per request, own labels | – | – | – | – | – | – | 100.0 % ±9.9 (in 1 draws) | 80.0 % ±6.0 (in 5 draws) | 98.7 % ±3.2 | – |
+| Jev, 20 rows per request, one correction | 0.6 % | 82.6 % | 99.8 % | 100.0 % | 100.0 % | 100.0 % | 92.8 % | 99.2 % | 99.6 % | 100.0 % |
+| Jev, 1 row per request, own labels | – | – | – | – | – | – | – | 90.9 % ±5.7 (in 11 draws) | 99.4 % ±3.1 | – |
+| Jev, 1 row per request, one correction | 0.0 % | 80.2 % | 100.0 % | 100.0 % | 99.8 % | 100.0 % | 98.8 % | 100.0 % | 99.2 % | 100.0 % |
+| Laya, 1 row per request, own labels | – | – | – | – | – | – | 100.0 % ±9.2 (in 2 draws) | 83.3 % ±6.9 (in 6 draws) | 99.1 % ±3.4 | – |
+| Laya, 1 row per request, one correction | 0.0 % | 99.8 % | 100.0 % | 100.0 % | 97.0 % | 100.0 % | 100.0 % | 99.6 % | 92.6 % | 100.0 % |
 
 **2. Coverage, 800 labels drawn at random across the table.** Each group corrected with its own labels (when it has enough) against one correction fitted on all labels.
 
 | model | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Jev, 20 rows per request, own labels | – | – | – | – | – | – | 98.7 % ±6.0 (in 76 draws) | 100.0 % ±3.8 (in 258 draws) | 98.8 % ±2.3 | – |
-| Jev, 20 rows per request, one correction | 0.0 % | 60.2 % | 99.2 % | 100.0 % | 100.0 % | 100.0 % | 98.6 % | 100.0 % | 100.0 % | 100.0 % |
-| Jev, 1 row per request, own labels | – | – | – | – | – | – | 100.0 % ±5.9 (in 70 draws) | 100.0 % ±3.6 (in 263 draws) | 98.2 % ±2.3 | – |
-| Jev, 1 row per request, one correction | 0.0 % | 64.0 % | 99.6 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 99.4 % |
-| Laya, 1 row per request, own labels | – | – | – | – | – | – | 100.0 % ±6.1 (in 63 draws) | 100.0 % ±3.9 (in 242 draws) | 98.6 % ±2.4 | – |
-| Laya, 1 row per request, one correction | 0.0 % | 97.2 % | 99.8 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 95.6 % | 99.4 % |
+| Jev, 20 rows per request, own labels | – | – | – | – | – | – | 98.4 % ±6.0 (in 61 draws) | 99.6 % ±3.8 (in 252 draws) | 98.6 % ±2.4 | – |
+| Jev, 20 rows per request, one correction | 0.0 % | 59.8 % | 99.6 % | 100.0 % | 100.0 % | 100.0 % | 99.4 % | 100.0 % | 100.0 % | 99.6 % |
+| Jev, 1 row per request, own labels | – | – | – | – | – | – | 100.0 % ±5.8 (in 71 draws) | 99.2 % ±3.6 (in 254 draws) | 99.8 % ±2.3 | – |
+| Jev, 1 row per request, one correction | 0.0 % | 61.6 % | 99.2 % | 100.0 % | 100.0 % | 100.0 % | 99.8 % | 100.0 % | 100.0 % | 99.2 % |
+| Laya, 1 row per request, own labels | – | – | – | – | – | – | 100.0 % ±6.0 (in 68 draws) | 99.3 % ±4.0 (in 288 draws) | 98.2 % ±2.4 | – |
+| Laya, 1 row per request, one correction | 0.0 % | 97.4 % | 99.6 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 94.8 % | 98.2 % |
 
 **3–4. Labels to bring every year to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 1,012 (p90 1,127; 99.6 %) |
-| Jev, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 990 (p90 1,140; 99.9 %) |
-| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 1,011 (p90 1,149; 99.3 %) |
-| labels alone | 2,000 (p90 2,000; 100.0 %) | 1,021 (p90 1,147; 99.9 %) |
+| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 891 (p90 962; 99.7 %) |
+| Jev, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 875 (p90 931; 99.3 %) |
+| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 884 (p90 957; 99.8 %) |
+| labels alone | 2,000 (p90 2,000; 100.0 %) | 883 (p90 955; 99.4 %) |
 
 **3–4. Labels to bring every year with 100 or more rows (2019, 2020, 2021, 2022, 2023) to ± 5 points** (mean, and 90th percentile; share of the targeted groups' final intervals that held the truth).
 
 | predictor | across the table | within groups (`--target --draw`) |
 | --- | ---: | ---: |
-| Jev, 20 rows per request | 1,998 (p90 2,000; 100.0 %) | 890 (p90 1,046; 99.0 %) |
-| Jev, 1 row per request | 1,999 (p90 2,000; 100.0 %) | 845 (p90 997; 99.8 %) |
-| Laya, 1 row per request | 1,999 (p90 2,000; 100.0 %) | 872 (p90 1,030; 99.8 %) |
-| labels alone | 1,999 (p90 2,000; 100.0 %) | 888 (p90 1,035; 99.4 %) |
+| Jev, 20 rows per request | 2,000 (p90 2,000; 100.0 %) | 742 (p90 799; 99.6 %) |
+| Jev, 1 row per request | 1,999 (p90 2,000; 100.0 %) | 735 (p90 803; 98.8 %) |
+| Laya, 1 row per request | 2,000 (p90 2,000; 100.0 %) | 756 (p90 825; 99.2 %) |
+| labels alone | 2,000 (p90 2,000; 100.0 %) | 735 (p90 809; 98.8 %) |
 

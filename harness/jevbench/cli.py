@@ -37,6 +37,7 @@
   steerclaims a sentence that tells the model to doubt the author's own conclusions (real Jev calls, capped at $0.50)
   backends    Jev and Laya on the same labelled rows, from the stored check reports (no API calls)
   decidesql   pgdocket's guarantees on DecideSQL's 18 deciders, against its own numbers (recorded decisions, no API calls)
+  disagreefloor a floor on disagreements for estimate's usual interval (#52, no API calls)
 """
 import argparse
 import json
@@ -135,6 +136,9 @@ def main(argv=None):
     dq.add_argument("--draws", type=int, default=500, help="draws per cell (500 in issue #51)")
     dq.add_argument("--workers", type=int, help="processes (default: one per CPU)")
     dq.add_argument("--check", action="store_true", help="load and check the data and count the cells; compare nothing")
+    df = sub.add_parser("disagreefloor")
+    df.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
+    df.add_argument("--workers", type=int, help="processes (default: one per CPU)")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -290,6 +294,9 @@ def main(argv=None):
         from . import decidesql
         out = decidesql.run(args.data, args.draws, args.workers, args.check)
         print(json.dumps(out, indent=2) if args.check else "report: " + out + "/report.md")
+    elif args.cmd == "disagreefloor":
+        from . import disagreefloor
+        print("report:", disagreefloor.run(args.data, args.workers) + "/report.md")
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")

@@ -1,12 +1,12 @@
 # Rare answers: intervals that need no floor
 
-*2026-11-05 · issues #30, #31, #32 · lineage: estimating means by betting (Waudby-Smith & Ramdas, 2024), prediction-powered inference's nonasymptotic variant (Angelopoulos et al., 2023), betting for weighted sampling without replacement (Shekhar et al., 2023) · evidence: [results/betting-validation](../../results/betting-validation/report.md), [results/rare-validation](../../results/rare-validation/report.md), [results/sql-betting](../../results/sql-betting/report.md)*
+*2026-11-05, second floor 2026-12-04 · issues #30, #31, #32, #52 · lineage: estimating means by betting (Waudby-Smith & Ramdas, 2024), prediction-powered inference's nonasymptotic variant (Angelopoulos et al., 2023), betting for weighted sampling without replacement (Shekhar et al., 2023) · evidence: [results/betting-validation](../../results/betting-validation/report.md), [results/rare-validation](../../results/rare-validation/report.md), [results/sql-betting](../../results/sql-betting/report.md), [results/disagree-floor](../../results/disagree-floor/report.md)*
 
 PPI++'s interval, estimate ± z·se, rests on the central limit theorem. It holds once the labels contain enough rows with and without the answer, so pgdocket waits for 10 of each before trusting one. For a rare answer that floor, not the target, sets how many labels are needed:
 - an answer on 1.8 % of rows needs about 550 labels before the interval can be trusted, whatever precision was asked for;
-- below the floor the normal interval is often wrong. On real answers at 50–200 labels it held the truth in 28–98 % of draws (median 87 %), not 95 %.
+- below the floor the normal interval is often wrong. On real answers at 50–200 labels it held the truth in 28–99 % of draws (median 87 %), not 95 %.
 
-The floor counts labels with and without the answer, not the labelled rows where the model is wrong. When the model's errors are rare and run one way, it can pass the floor with only a few of them. On DecideSQL's recorded decisions, a cell with errors on 4.5 % of rows held a median of 9 disagreements in 200 labels, and its normal interval held in 91 % of draws (#51, [other deciders](deciders.md)).
+That floor counts labels with and without the answer, not the labelled rows where the model is wrong. When the model's errors are rare and run one way, it can pass the floor with only a few of them. On DecideSQL's recorded decisions, a cell with errors on 4.5 % of rows held a median of 9 disagreements in 200 labels, and its normal interval held in 91 % of draws (#51, [other deciders](deciders.md)). So since #52 there is a second floor: [5 disagreements](#a-second-floor-disagreements-52).
 
 ## What pgdocket does
 
@@ -49,20 +49,20 @@ judged rows in scope: 300 of 300
 
 **Does it hold?** For every answer, with 50, 100, 200 and 300 labels drawn at random, 500 times each:
 - **The betting interval held 95.4–100 %** in every one of the 152 cells.
-- **The normal interval below the floor did not.** For answers on under 8 % of rows at up to 200 labels, it held 28–98 % of the draws below the floor (median 87 %). For payday loans (1.2 % of complaints) it held 28 % at 50 labels and 64 % at 100.
+- **The normal interval below the floor did not.** For answers on under 8 % of rows at up to 200 labels, it held 28–99 % of the draws below the floors (median 87 %). For payday loans (1.2 % of complaints) it held 28 % at 50 labels and 64 % at 100.
 - **What pgdocket now reports held 92.4 % or more.** That is the normal interval above the floor, betting below it. The six cells under 95 % are above the floor in at least 98.6 % of their draws, at 50–300 labels for answers on 6–62 % of rows: the normal interval's own small-sample misses, as before.
 
-**Does it save labels?** Shares by group, round after round until every group is within ± target, as #25 measured them. These are CFPB complaints by US region (4 regions and 8 complaints from elsewhere) and by year (10 years). Each answer ran 100 times per cell with each model:
+**Does it save labels?** Shares by group, round after round until every group is within ± target, as #25 measured them. These are CFPB complaints by US region (4 regions and 8 complaints from elsewhere) and by year (10 years). Each answer ran 100 times per cell with each model. The figures were re-measured in #52, with the second floor and with the interval and the plan as #31 and #32 left them; #30 first measured 64–71 % and 41–46 % for student loans:
 
 | answer | share of complaints | ± 5 points | ± 3 points |
 | --- | ---: | ---: | ---: |
-| student loan | 1.8 % | 64–71 % fewer labels | 41–46 % fewer |
-| mortgage | 5.5 % | 34–39 % fewer | 6–14 % fewer |
-| credit card | 7.1 % | 21–27 % fewer | 0–3 % fewer |
-| debt collection | 12 % | 4–9 % fewer | the same |
+| student loan | 1.8 % | 65–72 % fewer labels | 40–46 % fewer |
+| mortgage | 5.5 % | 37–55 % fewer | 8–25 % fewer |
+| credit card | 7.1 % | 23–26 % fewer | 1–3 % fewer |
+| debt collection | 12 % | 4–14 % fewer | the same |
 
 - **The rarer the answer and the looser the target, the more betting saves.** Betting pays where a ± target interval needs fewer labels than 10 rows with the answer do. Roughly, that means an answer on fewer rows than the target is wide, or a little more where the model helps.
-- **Final intervals held 97.0 % or more** with betting, and 98.0 % with the floor alone.
+- **Final intervals held 97.0 % or more** with betting, and 98.8 % with the floors alone.
 - **Never worse.** The plan takes betting's route only where it is cheaper. Where it isn't (debt collection at ± 3), it takes the same labels as before.
 
 **Found on the way: the plan stopped short of its target.** In the first runs, many groups ended at ± 5.0–5.5 points for a ± 5 target, with or without betting. In some cells only 8 % of runs reached every group.
@@ -173,12 +173,46 @@ On the live replay's 300 issues it returns the table above, interval for interva
 - **Fast.** It takes 15–90 ms for a rare answer with 1,500 to 10,000 labels.
 - **Only labels drawn at random.** With `p_sampling` naming any other kind of label (`--include-manual`), the function keeps the normal interval, as the CLI does.
 
+## A second floor: disagreements (#52)
+
+The correction PPI++ makes is built from the labelled rows where the model's answer and the label disagree. When there are few of them, it is the mean of a rare, skewed variable. Its error bar then comes from the few rows the labels happened to hold, and it is too short. A normal interval for a binomial proportion behaves the same way when the event is rare (Brown, Cai & DasGupta, 2001).
+
+Since #52, the usual interval also needs **5 labelled rows where the model's answer and the label disagree**. Below either floor, `estimate` gives the betting interval.
+
+**Where it applies.**
+- `estimate`: `docket.estimate()` counts the disagreements (migration 017, new column `disagreements`).
+- `estimate --by`, with labels drawn at random and no weights: each group's interval. The plan counts the labels a group needs to reach 5, at the rate it has shown, or takes betting's route when that is shorter.
+- Weighted shares and `--with` keep their floors.
+
+**How 5 was chosen.** The candidates were 5, 10, 15, 20 and 30. The rule was fixed in #52 before any interval was computed: build the smallest floor under which no cell's intervals hold the true count significantly less than 95 % of the time (one-sided exact binomial test at 0.05 over the cells), on each of three sets. On the DecideSQL sets, coverage must also average at least 94 %. `jevbench disagreefloor` ([report](../../results/disagree-floor/report.md)):
+
+| set | cells | today: cells significantly below 95 % | lowest | with 5: significantly below | lowest |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DecideSQL, #51's draws (500 each) | 269 | 1 | 91.0 % | 0 | 91.8 % |
+| DecideSQL, fresh draws (500 each) | 269 | 0 | 92.0 % | 0 | 92.2 % |
+| Kubernetes and CFPB, Jev and Laya, 50–300 labels (2,000 each) | 152 | 0 | 93.5 % | 0 | 93.9 % |
+
+All five candidates passed. The cell #51 found held in 95.0 % with the floor, against 91.0 %; on fresh draws, in 97.2 % against 93.4 %. With D = 0, the harness reproduces #51's coverage in all 269 cells.
+
+**Why the lowest cells still read 92 %.** If every cell held exactly 95 %, the lowest of 269 cells of 500 draws would read about 92.0 %, and about 4 cells would fall under 93 % by chance alone.
+- Today: 12 cells fall under 93 % on #51's draws and 7 on fresh draws.
+- With the floor of 5: 5 and 1, what chance gives.
+
+**What it costs.**
+- **On DecideSQL's cells:** the share of draws on betting rose from 40 % to 50 %, and intervals were 15 % wider on average.
+  - The widest change, about 4 times, came where the median draw held no disagreement at all: GPT-4.1 and Gemini deciding "towed" against the text reference, with which they agree on nearly every complaint.
+  - There the usual interval had held in 96–98 % of draws, at ± 60–70 complaints of about 620; betting gives ± 250.
+  - Few disagreements can't tell such a model from one with a few percent of errors running one way, as in #51's cell, and betting holds for both.
+- **On the Kubernetes and CFPB answers:** betting rose from 60 % to 67 % of draws, and intervals were 4 % wider (at most 1.9 times).
+- **`estimate --by`:** #30's rounds by region and by year, which draw labels until every group is within ± 5 or ± 3 points, took 2.8 % more labels in all, −2 % to +8 % per query. The exception was mortgage by region at ± 3: +31 % with Jev and +15 % with Laya. Every group reached its target in every run, and 97.2–100 % of groups' intervals held, against 97.0–100 % before.
+
 ## How this relates to other work
 
 - **Betting confidence intervals** (Waudby-Smith & Ramdas, 2024) estimate the mean of a bounded variable at any sample size. pgdocket uses their hedged capital process for sampling without replacement, with their predictable plug-in bets for confidence sequences, at most ¾ of the largest safe bet. Their aGRAPA bets, which the audits use (#23), gave intervals up to 63 % wider here.
 - **Prediction-powered inference** (Angelopoulos et al., 2023) has a nonasymptotic variant built on those intervals. It bounds the rectifier from the labels and the model's mean from unlabelled data, splitting the error between them. In pgdocket the model judges every row, so only the labels carry error.
 - **Anytime-valid PPI.** Kilian, Cortinovis & Caron (2025) build prediction-powered confidence sequences that are valid over time asymptotically, and Csillag, Struchiner & Goedert (2025) give prediction-powered e-values. pgdocket's interval is valid at any sample size, not only asymptotically, for the shares it estimates.
 - **Weighted sampling without replacement.** Shekhar, Xu, Lipton, Liang & Ramdas (2023) build betting confidence sequences for a weighted mean by importance weighting, for any design that draws one item at a time, with side information as a control variate. pgdocket applies that to its own designs: drawn at random, and drawn by weight in rank order, whose draw probabilities it derives above.
+- **Few events.** For a binomial proportion, the normal (Wald) interval covers poorly when the expected count is small, and erratically even when it is not (Brown, Cai & DasGupta, 2001). PPI++'s correction behaves like it when the model's disagreements are rare, which is why the second floor counts them (#52).
 - **Clopper–Pearson** on the labels alone is exact for a proportion and narrower than betting at very small samples. It can't use the model, though, and splitting the error between the two would have gained in some cells what it lost in others.
 
 ## Limits
@@ -190,11 +224,12 @@ On the live replay's 300 issues it returns the table above, interval for interva
 - **In SQL (#32), only `docket.estimate()`.** It gives the betting interval itself, `method = 'betting'` and `reliable = true`, from labels drawn at random only; the CLI prints what it returns. `--by`, `--weight` and `--with` remain in the CLI and Python.
 - **Wider than the normal interval would be.** With very few labels the betting interval is wide: ± 5–10 points at 50 labels for the answers above.
 - **An empty set is possible.** With probability at most 5 %, every share is rejected; then nothing is reported, and the normal interval is shown with ⚠.
-- **The floor itself is unchanged.** Above it, the normal interval stays, as validated in #14 and #25.
+- **The first floor is unchanged.** Above both floors, the normal interval stays, as validated in #14 and #25. #52 added the second floor, 5 disagreements, for `estimate` and unweighted `estimate --by`. Its cells under 93 % are what chance gives, but no floor was chosen to lift every one.
 
 ## Reproduce
 
 ```bash
 docker compose run --rm bench bettingvalidate        # needs the stored check runs, the Phase 0 and Laya runs, and the source shard
 docker compose run --rm bench rarevalidate           # #31: weighted shares and --with; the Phase 0 and Laya runs and the source shard
+docker compose run --rm bench disagreefloor          # #52: also needs DecideSQL's data in data/raw/decidesql (see other deciders)
 ```

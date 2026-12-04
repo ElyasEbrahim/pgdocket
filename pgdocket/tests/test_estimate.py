@@ -28,7 +28,8 @@ def test_ppi_interval_covers_the_true_share_95_percent_of_the_time(prevalence, f
         mask = np.zeros(N, bool)
         mask[lab] = True
         r = ppi_share(f[~mask], f[mask], y[mask])
-        assert r["reliable"] or min(r["labels_with"], r["labels_without"]) < 10
+        # unreliable only below one of the floors: 10 labels each way, or 5 disagreements (#52)
+        assert r["reliable"] or min(r["labels_with"], r["labels_without"]) < 10 or r["disagreements"] < 5
         hits += r["ci_low"] <= y.mean() <= r["ci_high"]
         widths_ppi.append(r["ci_high"] - r["ci_low"])
         widths_lab.append(r["labels_high"] - r["labels_low"])
@@ -92,3 +93,25 @@ def test_too_few_labels_on_one_side_is_flagged_unreliable():
 def test_no_interval_without_a_labelled_example():
     r = ppi_share([1, 0, 0, 1] * 50, [0] * 40, [0] * 40)            # no labelled row has the answer
     assert r["estimate"] is None and r["ci_low"] is None and r["reliable"] is False
+
+
+def test_disagreements_count_the_rows_where_the_model_and_the_label_differ():
+    from pgdocket.estimate import disagreements
+    assert disagreements([1, 0, 1, 0], [1, 1, 0, 0]) == 2
+    assert disagreements([0.9, 0.2, 0.6], [1, 1, 0]) == 2              # a probability counts as the answer it rounds to
+
+
+def test_the_disagreement_floor_sends_the_usual_interval_below_it(monkeypatch):
+    """#52: 200 labels with plenty of rows each way but only 6 disagreements pass the floor of 5, and not one of 10;
+    below it the usual interval is still computed, marked unreliable."""
+    from pgdocket import estimate
+    y = np.array([1] * 100 + [0] * 100, float)
+    f = y.copy()
+    f[:6] = 0                                                           # six false noes, nothing else wrong
+    fu = np.r_[np.ones(500), np.zeros(500)]
+    assert estimate.MIN_DISAGREE == 5                                   # chosen in #52
+    r = ppi_share(fu, f, y)
+    assert r["disagreements"] == 6 and r["reliable"] is True
+    monkeypatch.setattr(estimate, "MIN_DISAGREE", 10)
+    r = ppi_share(fu, f, y)
+    assert r["disagreements"] == 6 and r["reliable"] is False and r["ci_low"] is not None

@@ -30,6 +30,7 @@ import os
 import sys
 
 from .check import CheckConfig, export_sample, reanalyze, run_check
+from .estimate import MIN_DISAGREE, MIN_EACH_SIDE
 
 
 def _options(args):
@@ -375,11 +376,13 @@ def _ledger_command(a):
         for r in rows:
             if r["note"]:
                 print(f"  {r['answer']}: {r['note']}")
+        floors = (f"fewer than {MIN_EACH_SIDE} labelled rows with or without that answer, or fewer than "
+                  f"{MIN_DISAGREE} where the model's answer and the label disagree")
         if betting:
-            print("(betting): fewer than 10 labelled rows with or without that answer, so the interval is by betting: "
-                  "valid at any number of labels, and wider than the usual one would be once there are enough")
+            print(f"(betting): {floors}, so the interval is by betting: valid at any number of labels, and wider than "
+                  "the usual one would be once there are enough")
         if any(not r["reliable"] for r in rows):
-            print("⚠ fewer than 10 labelled rows with or without that answer: label more rows before relying on it")
+            print(f"⚠ {floors}: label more rows before relying on it")
     elif a.cmd == "plan":
         _plan(a, ledger)
     elif a.cmd == "drift":

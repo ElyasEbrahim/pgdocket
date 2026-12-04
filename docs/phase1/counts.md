@@ -41,17 +41,18 @@ Each row reports:
 
 **2. Real model errors (no API calls).** The 500 Kubernetes issues Jev judged in Phase 1 have known true labels. For each answer, 2,000 random draws of n labels were taken from those 500 ([full table](../../results/ppi-validation/report.md), `jevbench ppivalidate`):
 
-| Answer (true count of 500) | Labels | PPI covers truth | PPI ± | Labels-only ± | Flagged ⚠ |
+| Answer (true count of 500) | Labels | PPI covers truth | PPI ± | Labels-only ± | Below a floor (#52) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| node (167) | 50 | 97.2 % | 35 | 65 | 1 % |
-| node (167) | 150 | 100 % | 25 | 38 | 0 % |
-| api-machinery (114) | 100 | 98.7 % | 26 | 41 | 0 % |
-| scheduling (64) | 150 | 99.5 % | 17 | 27 | 0 % |
-| feature request (108) | 100 | 98.2 % | 28 | 40 | 0 % |
+| node (167) | 50 | 97.2 % | 35 | 65 | 90 % |
+| node (167) | 150 | 100 % | 25 | 38 | 9 % |
+| api-machinery (114) | 100 | 98.7 % | 26 | 41 | 44 % |
+| scheduling (64) | 150 | 99.5 % | 17 | 27 | 86 % |
+| feature request (108) | 100 | 98.2 % | 28 | 40 | 17 % |
 | storage (34) | 50 | 89.6 % | 16 | 33 | 100 % |
 | auth (17) | 100 | 87.0 % | 13 | 16.5 | 100 % |
 
-- **When not flagged, the 95 % interval held 98–100 % of the time** wherever most draws qualified. That's slightly conservative here, because 50–150 labels is a large share of a 500-row population. The one weaker figure, 92.7 % for *scheduling* with 50 labels, comes from the 9 % of draws that happened to qualify.
+- **When not flagged, the 95 % interval held 98–100 % of the time** wherever most draws qualified. That's slightly conservative here, because 50–150 labels is a large share of a 500-row population.
+- **Below a floor (re-measured in #52).** The last column is the share of draws below either floor: 10 labels each way, or 5 labelled rows where the model and the label disagree. With the first floor alone it was 0–1 % for the five common answers. Jev is right so often here that 50–150 labels often hold fewer than 5 of its errors on an answer. pgdocket then gives the betting interval. Over all ten SIGs, intervals were 14–15 % wider on average at 50–100 labels; for *node* and *api-machinery* they were 1.2–1.9 times as wide. At 200 labels they were 10 % wider, and from 300 labels nothing changes.
 - **It's 30–50 % narrower than labels alone.** Matching that precision with labels alone would take roughly **2–3× as many labels**.
 - **Rare answers are where it struggles, and the flag says so.** For answers under ~5 % of rows, 50–100 labels rarely contain 10 examples, so coverage can fall (auth 87 %, storage 90 %). Those estimates carry ⚠ every time. When the labels contain *no* example of an answer, no interval is given at all.
 
@@ -74,5 +75,9 @@ Each row reports:
   - Example: on DecideSQL's recorded decisions, one LLM disagreed with the reference on 4.5 % of rows, 94 % of them false yeses.
   - 200 labels held a median of 9 disagreements, and the interval held in 91 % of draws (82 % with fewer than 9), not 95 %.
   - Over 269 cells the normal interval held in 95.2 % of 80,277 draws. Only this cell fell significantly short. See [other deciders](deciders.md#where-estimate-fell-short-the-models-errors-were-rare-and-ran-one-way).
+- **Built since (#52): a second floor.** The usual interval also needs 5 labelled rows where the model's answer and the label disagree; below either floor, betting.
+  - #51's cell then held in 95.0 % of its draws (97.2 % on fresh ones).
+  - The cost is width: 15 % on average on DecideSQL's cells and 4 % on these Kubernetes and CFPB answers, more for a model the labels show almost no error of.
+  - See [rare answers](rare-answers.md#a-second-floor-disagreements-52).
 - **It counts judged rows only.** Rows still `pending` in the scope are reported, not estimated.
 - **A `--where` scope uses only the labels inside it,** so a narrow scope needs its own labels.
