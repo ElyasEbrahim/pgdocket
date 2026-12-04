@@ -123,7 +123,7 @@ The work behind each feature; details and links in the sections below.
 
 *`calibrate --recall-target` ([recall](docs/phase1/recall.md)).*
 
-- Kang, D., Gan, E., Bailis, P., Hashimoto, T. & Zaharia, M. (2020). *Approximate Selection with Guarantees using Proxies* (SUPG). PVLDB 13(11), 1990–2003. [arXiv:2004.00827](https://arxiv.org/abs/2004.00827).
+- Kang, D., Gan, E., Bailis, P., Hashimoto, T. & Zaharia, M. (2020). *Approximate Selection with Guarantees using Proxies* (SUPG). PVLDB 13(11), 1990–2003. [arXiv:2004.00827](https://arxiv.org/abs/2004.00827). Its importance sampling by the proxy's score is the weighted counterpart of #53's labels drawn within the top band, which need no weights ([rare thresholds](docs/phase1/rare-thresholds.md)).
 - Zeighami, S., Shankar, S. & Parameswaran, A. (2026). *Cut Costs, Not Accuracy: LLM-Powered Data Processing with Guarantees* (BARGAIN). SIGMOD 2026. [arXiv:2509.02896](https://arxiv.org/abs/2509.02896) · [code](https://github.com/ucbepic/BARGAIN).
 
 ## Comparing versions

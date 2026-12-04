@@ -48,7 +48,8 @@ class FakeSystemOne(BaseHTTPRequestHandler):
                                 "probabilities": {o: (top if o == pick else round((1 - top) / (len(opts) - 1), 6))
                                                   for o in opts}}
             else:
-                answers[qid] = {"type": "noul", "noul": 0.8 if want == "yes" else 0.2}
+                # a row with a column `p` gets it as P(yes) (#53: scores spread over a band)
+                answers[qid] = {"type": "noul", "noul": float(row["p"]) if "p" in row else (0.8 if want == "yes" else 0.2)}
         self._send(200, {"answers": answers, "usage": {"input_tokens": 100 * len(rows)}})
 
     def _send(self, code, obj, headers=None):

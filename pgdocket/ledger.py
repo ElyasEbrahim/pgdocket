@@ -7,6 +7,7 @@ from importlib import resources
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
+from . import band as band_mod
 from . import calibration
 from .spec import validate
 
@@ -117,18 +118,55 @@ def import_labels(dsn, name, column=None, csv_path=None, sample=None, seed="1", 
                 elif label not in names:
                     continue
                 drawn = (r.get("drawn") or "").strip()
+                in_band = band_mod.parse(drawn)                  # drawn within a band (#53): its version and cut
                 kind = ("weighted" if drawn == "by weight" else "stratified" if stratified else
-                        "audit" if r["key"] in audited else "random" if random else "manual")
+                        "audit" if r["key"] in audited else "band" if in_band else "random" if random else "manual")
                 rows.append((d["id"], r["key"], label, "csv:" + os.path.basename(csv_path), kind,
-                             [stratified] if kind == "stratified" else None))
+                             [stratified] if kind == "stratified" else None,
+                             in_band[0] if in_band else None, in_band[1] if in_band else None))
         with conn.cursor() as cur:
-            cur.executemany("INSERT INTO docket.label (decision_id, row_key, label, source, sampling, strata) "
-                            "VALUES (%s, %s, %s, %s, %s, %s) "
+            cur.executemany("INSERT INTO docket.label (decision_id, row_key, label, source, sampling, strata, band_version, "
+                            "band_cut) VALUES (%s, %s, %s, %s, %s, %s, %s, %s) "
                             "ON CONFLICT (decision_id, row_key) DO UPDATE SET label = EXCLUDED.label, source = EXCLUDED.source, "
                             "(sampling, strata) = (SELECT x.sampling, x.strata FROM docket.label_sampling("
                             "docket.label.sampling, docket.label.strata, EXCLUDED.sampling, EXCLUDED.strata) x), "
-                            "labeled_at = now()", rows)
+                            "band_version = coalesce(EXCLUDED.band_version, docket.label.band_version), "
+                            "band_cut = coalesce(EXCLUDED.band_cut, docket.label.band_cut), labeled_at = now()", rows)
         return len(rows)
+
+
+def draw_band(dsn, name, n, seed="1", column=None, positive=None, out=None):
+    """n rows drawn at random within the top band of a yes/no decision's scores (#53).
+
+    With `column`, their labels are copied from that column of the source table, as `label --from-column --sample`
+    does at random. With `out`, they are written to a CSV to label, blind (no AI answer), whose `drawn` column records
+    the band; `label --csv` then imports them as band labels. Returns the band's cut, how many rows it holds, whether
+    it continues an earlier draw, and how many rows were labelled or written."""
+    from . import groups
+    with connect(dsn) as conn:
+        d = _decision(conn, name)
+        c, rows_in_band, continued, keys = band_mod.draw(conn, d, n, seed)
+        info = {"cut": c, "rows": rows_in_band, "continued": continued, "version": d["version"]}
+        if out:
+            take = [(k, None, band_mod.drawn(d["version"], c)) for k in keys[:n]]
+            return {**info, "n": groups.export(conn, groups.decision(conn, name), None, take, out)}
+        if positive is None:
+            raise SystemExit("a yes/no decision needs --positive: the label value that means yes")
+        col = sql.Identifier(column)
+        q = sql.SQL("""
+            INSERT INTO docket.label (decision_id, row_key, label, source, sampling, band_version, band_cut)
+            SELECT %(did)s, s.{key}::text, CASE WHEN s.{col}::text = %(pos)s THEN 'yes' ELSE 'no' END, %(src)s, 'band',
+                   %(v)s, %(cut)s
+            FROM {table} s JOIN unnest(%(keys)s::text[]) WITH ORDINALITY AS k(key, ord) ON k.key = s.{key}::text
+            WHERE s.{col} IS NOT NULL ORDER BY k.ord LIMIT %(n)s
+            ON CONFLICT (decision_id, row_key) DO UPDATE SET label = EXCLUDED.label, source = EXCLUDED.source,
+                (sampling, strata) = (SELECT x.sampling, x.strata FROM docket.label_sampling(
+                    docket.label.sampling, docket.label.strata, EXCLUDED.sampling, EXCLUDED.strata) x),
+                band_version = EXCLUDED.band_version, band_cut = EXCLUDED.band_cut, labeled_at = now()""").format(
+            key=sql.Identifier(d["key"]), col=col, table=sql.SQL(d["source"]))
+        cur = conn.execute(q, {"did": d["id"], "pos": str(positive), "src": f"column:{column}", "v": d["version"],
+                               "cut": c, "keys": keys, "n": int(n)})
+        return {**info, "n": cur.rowcount}
 
 
 def calibrate(dsn, name, precision_target=0.9, alpha=0.05, include_manual=False, per_answer=False, recall_target=None,
@@ -148,6 +186,22 @@ def calibrate(dsn, name, precision_target=0.9, alpha=0.05, include_manual=False,
     with connect(dsn) as conn:
         return _calibrate(conn, _decision(conn, name), precision_target, alpha, include_manual, per_answer, recall_target,
                           harden, review)
+
+
+def _band_labels(conn, d):
+    """The labels a yes/no decision's threshold takes when the active version has a band (#53): those drawn in its
+    latest band, and those drawn at random (or a whole column) that lie in it. Both are random samples of the band, so
+    together they are too. None without a band."""
+    c = band_mod.current(conn, d)
+    if c is None:
+        return None
+    rows = conn.execute(
+        "SELECT l.label, j.answer FROM docket.label l JOIN docket.current c ON c.decision_id = l.decision_id "
+        "AND c.version = %(v)s AND c.row_key = l.row_key JOIN docket.judgment j ON j.id = c.judgment_id "
+        "WHERE l.decision_id = %(d)s AND j.score >= %(cut)s "
+        "AND ((l.band_version = %(v)s AND l.band_cut = %(cut)s) OR l.sampling IN ('random', 'all')) ORDER BY l.row_key",
+        {"d": d["id"], "v": d["version"], "cut": c}).fetchall()
+    return {"cut": c, "answers": [r[1] for r in rows], "labels": [r[0] == "yes" for r in rows]}
 
 
 def harden_enqueue(conn, d, cal):
@@ -181,8 +235,13 @@ def _calibrate(conn, d, precision_target=0.9, alpha=0.05, include_manual=False, 
     review = calibration.review_list(spec, review)          # before any work: an unknown answer is refused
     # choice labels naming another version's option stay in: they count as wrong for this one
     labels = [r[0] for r in rows] if spec["kind"] == "choice" else [r[0] == "yes" for r in rows]  # yes/no normalised
+    band = _band_labels(conn, d) if spec["kind"] == "noul" else None
     cal = calibration.fit(spec, [r[1] for r in rows], labels, precision_target, alpha, per_answer,
-                          recall_target) | {"sampling": sampling}
+                          recall_target, band=band) | {"sampling": sampling}
+    if band is not None:                                    # the share of every judged row that `auto` accepts
+        cal["coverage"] = 0.0 if cal["threshold"] is None else float(conn.execute(
+            "SELECT avg((j.score >= %s)::int) FROM docket.current c JOIN docket.judgment j ON j.id = c.judgment_id "
+            "WHERE c.decision_id = %s AND c.version = %s", (cal["threshold"], d["id"], d["version"])).fetchone()[0])
     if harden:
         cal["harden"] = True
     if review:
@@ -310,7 +369,9 @@ def promote(dsn, name, version, force=False):
             except ValueError as e:
                 why = str(e)
     return {"previous": d["version"], "missing": missing, "comparison": comparison, "calibration": cal,
-            "calibration_missing": None if cal else why}
+            "calibration_missing": None if cal else why,
+            # the old threshold came from labels within v{old}'s band (#53): the new version's scores need a band of their own
+            "band_dropped": bool(prev and prev.get("threshold_from") == "band")}
 
 
 def retire(dsn, name, version):

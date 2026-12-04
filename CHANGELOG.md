@@ -4,6 +4,24 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-04
 
+### Added (labels drawn within the top band of scores, #53)
+- **The problem (#51).** With 200 labels drawn at random, `calibrate` certified no threshold for any question answered yes on 13 % of rows or fewer.
+  - `precision_threshold` tests only where at least 58 labelled rows are accepted: with 200 labels, the top 30 % of rows.
+  - Some threshold could have accepted 3.2 % of rows at 90 % precision there.
+- **`pgdocket label NAME --band --sample N --out FILE`** draws N rows at random within the top band of a yes/no decision's scores. The band is the top K rows of the active version by P(yes), K = max(N, the rows it answers yes), ties included.
+  - `label --csv FILE` imports them as band labels. `--from-column COL` instead of `--out` copies them from a column.
+  - `calibrate` takes the yes threshold from the band's labels, and from labels drawn at random that lie in the band. Both are random samples of every part of the band above a threshold, so the guarantee holds unchanged.
+  - Band labels count for that version's threshold and nothing else. The first draw for a version sets the band, and later ones continue it.
+  - `promote` says when the old threshold came from a band.
+  - Migration 018 adds the kind `band` and two columns, `band_version` and `band_cut`. A row drawn in a band keeps its own kind of label.
+- **Chosen** by `jevbench scoreband` (new, no API calls) among K = max(N, c × the yes rows) for c = 1, 2 and 4, by the rule fixed in #53. The rule built the valid band that accepted the most rows on the 200 cells, if it reached at least half of what any threshold could. With labels at random, #51's draws gave #51's thresholds in all 269 cells.
+- **Measured, for c = 1.**
+  - On the 200 cells, a threshold was certified in 41.6 % of draws, accepting 1.95 % of rows: 60 % of the achievable 3.2 %. Vehicles: 1.68 % of 2.45 %. Products' "negative": 3.35 % of 7.09 %.
+  - Misses averaged 0.10 % on #51's draws and on fresh ones, with no cell significantly above 5 %.
+  - On the other 69 cells it accepted 57.2 % of rows, against 57.0 % with labels at random.
+  - Wider bands did worse: c = 2 accepted 1.07 %, c = 4 almost nothing.
+- **Docs.** [Rare thresholds](docs/phase1/rare-thresholds.md) (new), other deciders, and the READMEs.
+
 ### Changed (a floor on disagreements for `estimate`'s usual interval, #52)
 - **The problem (#51).** In one cell of DecideSQL's decisions, the usual interval (PPI++) held in only 91.0 % of draws.
   - That cell's model had rare errors (4.5 % of rows), nearly all false yeses, so 200 labels held a median of 9 of them.

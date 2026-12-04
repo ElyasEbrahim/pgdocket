@@ -64,7 +64,7 @@ def test_install_is_idempotent_and_needs_no_superuser(env):
     with psycopg.connect(env["owner"]) as c:
         assert c.execute("SELECT rolsuper FROM pg_roles WHERE rolname = current_user").fetchone()[0] is False
     assert ledger.install(env["owner"]) == ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011",
-                                            "012", "013", "014", "015", "016", "017"]
+                                            "012", "013", "014", "015", "016", "017", "018"]
     assert ledger.install(env["owner"]) == []
 
 
@@ -1659,3 +1659,71 @@ def test_an_answer_the_labels_show_few_errors_of_gets_a_betting_interval(env, ca
         assert g["disagree"] < MIN_DISAGREE and g["interval"] == "betting" and g["reliable"]
         share = float(np.mean(team[region == g["g"]] == "billing"))
         assert g["ci"][0] <= share <= g["ci"][1]
+
+
+def test_labels_drawn_within_the_top_band_certify_a_rare_answer(env, capsys, tmp_path):
+    """#53: an answer on 5 % of 3,000 rows. 200 labels drawn at random hold about 10 of it, and calibrate certifies no
+    threshold. Labels drawn within the top band of the model's scores, first through a CSV and then from a column,
+    certify one that holds on the rows it accepts. Band labels count for that version's threshold and nothing else."""
+    import csv
+
+    import numpy as np
+
+    from pgdocket import cli
+    rng = np.random.default_rng(53)
+    N = 3000
+    yes = np.zeros(N, bool)
+    yes[rng.choice(N, 150, replace=False)] = True
+    p = np.where(yes, rng.uniform(0.9, 0.99, N), rng.uniform(0.0, 0.5, N))
+    p[rng.choice(np.flatnonzero(~yes), 2, replace=False)] = 0.95             # two high-scored mistakes
+    with psycopg.connect(env["owner"], autocommit=True) as c:
+        c.execute("CREATE TABLE shop.rare (id int PRIMARY KEY, p text, truth text)")
+        with c.cursor() as cur:
+            cur.executemany("INSERT INTO shop.rare VALUES (%s, %s, %s)",
+                            [(i + 1, f"{p[i]:.6f}", "yes" if yes[i] else "no") for i in range(N)])
+    spec = {"kind": "noul", "question": "the row is rare", "backend": env["url"], "model": "fake", "batch_size": 1}
+    ledger.create(env["owner"], "rare", "shop.rare", "id", ["p"], spec)
+    Worker(env["owner"], poll=0.1, log=lambda *a: None).run(once=True)
+    ledger.import_labels(env["owner"], "rare", column="truth", sample=200, positive="yes")
+    cal = ledger.calibrate(env["owner"], "rare")
+    assert cal["threshold"] is None and "threshold_from" not in cal            # #51: none from 200 at random
+
+    out = tmp_path / "band.csv"
+    capsys.readouterr()
+    cli.main(["label", "--dsn", env["owner"], "rare", "--band", "--sample", "100", "--out", str(out)])
+    assert "drawn at random within the top band" in capsys.readouterr().out
+    rows = list(csv.DictReader(open(out, newline="")))
+    assert len(rows) == 100 and all(r["drawn"].startswith("in band: v1 ≥ ") and r["label"] == "" for r in rows)
+    for r in rows:                                                           # labelled by hand, from the truth
+        r["label"] = "yes" if yes[int(r["key"]) - 1] else "no"
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    cli.main(["label", "--dsn", env["owner"], "rare", "--csv", str(out), "--positive", "yes"])
+    assert "100 labels imported for rare (drawn within the top band)" in capsys.readouterr().out
+
+    k = max(100, int((p >= 0.5).sum()))                                       # the first draw set the band: K rows
+    more = ledger.draw_band(env["owner"], "rare", 200, column="truth", positive="yes")   # continues the same band
+    assert more["continued"] and more["rows"] == k and more["n"] > 0
+    with psycopg.connect(env["owner"]) as c:
+        mine = "decision_id = (SELECT id FROM docket.decision WHERE name = 'rare')"
+        kinds = dict(c.execute(f"SELECT sampling, count(*) FROM docket.label WHERE {mine} GROUP BY 1").fetchall())
+        cuts = {r[0] for r in c.execute(f"SELECT DISTINCT band_cut FROM docket.label WHERE {mine} AND band_cut IS NOT NULL")}
+    assert kinds["random"] == 200 and kinds["band"] == 100 + more["n"] and cuts == {more["cut"]}
+
+    cal = ledger.calibrate(env["owner"], "rare")
+    assert cal["threshold_from"] == "band" and cal["band"]["labels"] == k         # every row of the band, one way or the other
+    t = cal["threshold"]
+    assert t is not None and t >= more["cut"]
+    acc = p >= t
+    assert yes[acc].mean() >= 0.9 and cal["coverage"] == pytest.approx(acc.mean())
+    with psycopg.connect(env["owner"]) as c:
+        auto = {int(k) for (k,) in c.execute("SELECT key FROM docket.v_rare WHERE auto")}
+    assert auto == {i + 1 for i in np.flatnonzero(acc)}
+    assert ledger.estimate(env["owner"], "rare")[0]["labels"] == 200              # estimates keep to random labels
+    capsys.readouterr()
+    cli.main(["calibrate", "--dsn", env["owner"], "rare"])
+    assert f"from the {k} labels in the top band" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        ledger.draw_band(env["owner"], "triage", 10, out=str(tmp_path / "x.csv"))   # a choice decision has no band

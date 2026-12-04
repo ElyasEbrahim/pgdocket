@@ -115,6 +115,10 @@ The other five have errors that are more frequent or run both ways. Their shortf
   - gliclass on Movies' text reference, where DecideSQL's expected-precision rule missed in every draw.
 - The reason is that `precision_threshold` starts testing only where at least 58 labelled rows are accepted, twice the ⌈log 0.05 / log 0.9⌉ = 29 that the target needs even if every row is right. With 200 labels, that is the top 30 %, and a question answered yes on 13 % of rows can't be 90 % precise there.
 - In those cells little could be automated anyway: 3.2 % of rows was achievable. DecideSQL's rule accepted 3.3 % and missed in 40.4 % of draws.
+- **Built since (#53): labels drawn within the top band of the scores.** 200 labels drawn at random within the rows the model answers yes (and at least 200) are a random sample of every part of that band above a threshold, so the guarantee holds there.
+  - On these 200 cells they certified a threshold in 41.6 % of draws and accepted 1.95 % of rows, 60 % of what any threshold could.
+  - Misses averaged 0.10 %.
+  - See [rare thresholds](rare-thresholds.md).
 
 **Common questions.**
 - In the 69 cells where pgdocket certified a threshold in some draw, it did so in 86.1 % of draws.

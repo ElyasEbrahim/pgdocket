@@ -110,7 +110,7 @@ def noul_answer(answer, spec, cal):
     return "yes" if calibrated(answer, spec, cal) >= t else "no"
 
 
-def fit(spec, answers, labels, precision_target=0.9, alpha=0.05, per_answer=False, recall_target=None):
+def fit(spec, answers, labels, precision_target=0.9, alpha=0.05, per_answer=False, recall_target=None, band=None):
     """answers: raw backend answers; labels: option names (choice) or booleans (noul), same order.
 
     Choice decisions also get `per_answer`: precision per answer among the accepted rows, with bounds and a flag for
@@ -122,6 +122,12 @@ def fit(spec, answers, labels, precision_target=0.9, alpha=0.05, per_answer=Fals
 
     Yes/no decisions can also take `recall_target`: rows scored below `recall_threshold` are answered "no" without
     review, while at least that share of the true yeses stays above it (#21).
+
+    `band` (yes/no decisions, #53): {"cut", "answers", "labels"} for the rows labelled within the top band of scores,
+    those drawn in it and those drawn at random that lie in it. The threshold then comes from them alone
+    (`threshold_from: "band"`): a random sample of every part of the band above a threshold, so the guarantee holds
+    for thresholds inside it. Everything else, the Platt map, the calibration error and the recall threshold, keeps
+    to `answers` and `labels`, drawn at random.
     """
     if recall_target is not None and spec["kind"] != "noul":
         raise ValueError("recall targets apply to yes/no decisions")
@@ -161,6 +167,11 @@ def fit(spec, answers, labels, precision_target=0.9, alpha=0.05, per_answer=Fals
         ok = y
     score = np.array([raw_score(a, spec) for a in answers])
     th = M.precision_threshold(score, ok, precision_target, alpha)
+    if band is not None and spec["kind"] == "noul":
+        b_score = np.array([raw_score(a, spec) for a in band["answers"]], float)
+        b_ok = np.array([bool(l) for l in band["labels"]], float)
+        th = M.precision_threshold(b_score, b_ok, precision_target, alpha)
+        cal.update(threshold_from="band", band={"cut": float(band["cut"]), "labels": len(b_ok), "yes": int(b_ok.sum())})
     chosen = th["chosen"]
     cal.update(common, threshold=chosen["threshold"] if chosen else None, threshold_on="raw score",
                coverage=chosen["coverage"] if chosen else 0.0,

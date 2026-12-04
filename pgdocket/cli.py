@@ -113,7 +113,11 @@ def main(argv=None):
     src = lb.add_mutually_exclusive_group(required=True)
     src.add_argument("--from-column")
     src.add_argument("--csv")
+    src.add_argument("--out", help="with --band: write the rows drawn to this CSV to label (blind), instead of importing")
     lb.add_argument("--sample", type=int, default=None, help="with --from-column: a random sample of this many rows")
+    lb.add_argument("--band", action="store_true",
+                    help="yes/no decisions: draw the --sample rows at random within the top band of the model's scores "
+                         "(the rows it answers yes, and at least that many), for calibrate's threshold on a rare answer")
     lb.add_argument("--seed", default="1")
     lb.add_argument("--positive", help="yes/no decisions: the label value that means yes")
     lb.add_argument("--random", action="store_true",
@@ -315,7 +319,21 @@ def _ledger_command(a):
         totals = Worker(a.dsn, api_key=os.environ.get("TYPESAFE_API_KEY") or None, claim_size=a.claim_size,
                         concurrency=a.concurrency, max_usd=a.max_usd, poll=a.poll).run(once=a.once)
         print(json.dumps(totals))
+    elif a.cmd == "label" and a.band:
+        if not a.sample or a.csv or a.random or a.stratified:
+            sys.exit("--band draws --sample N rows within the top band of the scores: with --from-column COL (and "
+                     "--positive) or --out FILE")
+        r = ledger.draw_band(a.dsn, a.name, a.sample, a.seed, column=a.from_column, positive=a.positive, out=a.out)
+        where = (f"the top band of v{r['version']}'s scores, P(yes) ≥ {r['cut']:.3f} ({r['rows']:,} rows)"
+                 + ("; it continues the band drawn before" if r["continued"] else ""))
+        if a.out:
+            print(f"{r['n']} rows to label written to {a.out}, blind (no AI answer), drawn at random within {where}\n"
+                  f"  then: pgdocket label {a.name} --csv {a.out} --positive VALUE")
+        else:
+            print(f"{r['n']} labels imported for {a.name}, drawn at random within {where}")
     elif a.cmd == "label":
+        if a.out:
+            sys.exit("--out writes the rows a band draw takes: add --band and --sample N")
         if a.stratified and (a.from_column or a.random):
             sys.exit("--stratified goes with --csv, for a file from pgdocket estimate --by COL --draw")
         n = ledger.import_labels(a.dsn, a.name, column=a.from_column, csv_path=a.csv, sample=a.sample, seed=a.seed,
@@ -324,11 +342,16 @@ def _ledger_command(a):
                 else ("whole column" if a.from_column else "manual"))
         if a.csv:                                     # rows the file marks drawn by weight are stored as such (#26)
             import csv
+            from . import band as band_mod
             with open(a.csv, newline="") as f:
-                weighted = sum((r.get("drawn") or "").strip() == "by weight" and bool((r.get("label") or "").strip())
-                               for r in csv.DictReader(f))
+                marked = [(r.get("drawn") or "").strip() for r in csv.DictReader(f) if (r.get("label") or "").strip()]
+            weighted = sum(x == "by weight" for x in marked)
+            in_band = sum(band_mod.parse(x) is not None for x in marked)
             if weighted:
                 kind = "drawn by weight" if weighted >= n else f"{weighted:,} drawn by weight, the rest {kind}"
+            elif in_band:                                 # drawn within the top band of the scores (#53)
+                kind = ("drawn within the top band" if in_band >= n
+                        else f"{in_band:,} drawn within the top band, the rest {kind}")
         print(f"{n} labels imported for {a.name} ({kind})")
     elif a.cmd == "calibrate":
         try:
@@ -431,6 +454,9 @@ def _ledger_command(a):
         else:
             print(f"v{a.version} is not calibrated ({r['calibration_missing']}): `auto` is empty until you label rows "
                   f"and run `pgdocket calibrate {a.name}`")
+        if r.get("band_dropped"):
+            print(f"  v{r['previous']}'s threshold came from labels within the top band of its scores; v{a.version}'s "
+                  f"scores differ, so draw its own band (pgdocket label {a.name} --band --sample N ...) and calibrate again")
     elif a.cmd == "retire":
         ledger.retire(a.dsn, a.name, a.version)
         print(f"{a.name} v{a.version} retired: it no longer judges new or changed rows")
@@ -670,6 +696,13 @@ def _threshold_summary(cal):
         ok = sum(t is not None for t in cal["thresholds"].values())
         return (f"per answer: {ok} of {len(cal['thresholds'])} answers certified at ≥ {tgt} precision (95 % confidence "
                 f"each); {100 * cal['coverage']:.1f} % of labelled rows auto")
+    if cal.get("threshold_from") == "band":                # from labels drawn within the top band (#53)
+        b = cal["band"]
+        src = f"{b['labels']} labels in the top band (P(yes) ≥ {b['cut']:.3f}), {b['yes']} of them yes"
+        if cal["threshold"] is None:
+            return f"no threshold reaches {tgt} precision with the {src}: `auto` is false everywhere"
+        return (f"auto when the model's score ≥ {cal['threshold']:.3f}: {100 * cal['coverage']:.1f} % of judged rows, "
+                f"precision ≥ {tgt} (95 % confidence), from the {src}")
     if cal["threshold"] is None:
         return f"no threshold reaches {tgt} precision with {cal['n_labels']} labels: `auto` is false everywhere"
     return (f"auto when the model's score ≥ {cal['threshold']:.3f}: {100 * cal['coverage']:.1f} % of labelled rows, "
