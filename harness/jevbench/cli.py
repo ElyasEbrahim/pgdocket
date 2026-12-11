@@ -41,6 +41,7 @@
   scoreband   thresholds for rare answers from labels drawn within the top score band (#53, no API calls)
   clusters    guarantees when a table grows by new clusters: vehicles, movies, products (#54, no API calls)
   reviewqueue thresholds from the review queue's labels and audits (#55, no API calls)
+  imperfect   guarantees with imperfect labels: a free proxy and a few careful labels (#56, no API calls)
 """
 import argparse
 import json
@@ -155,6 +156,10 @@ def main(argv=None):
     rq.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
     rq.add_argument("--draws", type=int, default=500, help="draws per cell and set (500 in issue #55)")
     rq.add_argument("--workers", type=int, help="processes (default: one per CPU)")
+    ip = sub.add_parser("imperfect")
+    ip.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
+    ip.add_argument("--draws", type=int, default=500, help="draws per pair and set (500 in issue #56)")
+    ip.add_argument("--workers", type=int, help="processes (default: one per CPU)")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -322,6 +327,9 @@ def main(argv=None):
     elif args.cmd == "reviewqueue":
         from . import reviewqueue
         print("report:", reviewqueue.run(args.data, args.draws, args.workers) + "/report.md")
+    elif args.cmd == "imperfect":
+        from . import imperfect
+        print("report:", imperfect.run(args.data, args.draws, args.workers) + "/report.md")
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")

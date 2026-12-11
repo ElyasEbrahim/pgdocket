@@ -2,7 +2,7 @@
 
 Every source pgdocket builds on, applies or measures itself against, grouped by the feature it shaped. Each entry says where it is used. Titles and authors of arXiv papers were checked against arXiv's metadata when they were added (most on 2026-10-27); venues are given where the paper or its arXiv record states one.
 
-[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Clustered rows](#clustered-rows) · [The review queue](#the-review-queue) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
+[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Clustered rows](#clustered-rows) · [The review queue](#the-review-queue) · [Imperfect labels](#imperfect-labels) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
 
 ## At a glance
 
@@ -25,6 +25,7 @@ The work behind each feature; details and links in the sections below.
 | [Other deciders](#other-deciders) (`jevbench decidesql`) | DecideSQL's 1.0 million recorded decisions from 18 deciders (Hassanzadeh, Vu & Subramanian, 2026). pgdocket's thresholds and counts were replayed on them, and compared with the numbers DecideSQL shows from its own calibration: Platt scaling on labels stratified by score. |
 | [Clustered rows](#clustered-rows) (`jevbench clusters`) | Whether guarantees hold when a table grows by new clusters, the failure Certified Selective Automation (Gan et al., 2026) and Cluster-Robust PPI (Broska & Howes, 2026) found elsewhere. Cluster-aware arms: TaskBoot, Cluster-Robust PPI++, and Korn & Graubard's (1998) effective sample size. |
 | [The review queue](#the-review-queue) (`label --review-queue`, `calibrate --with-review`) | Thresholds from the labels a decision in use produces: the review band, labelled in full, and an audit of the accepted rows. An exact stratified bound, where auditing LLM judges from positive and unlabelled outputs (Zhang et al., 2026) and adaptive human auditing (Gao et al., 2026) give estimates. |
+| [Imperfect labels](#imperfect-labels) (`jevbench imperfect`) | What a guarantee certified against free labels is worth against careful ones, and whether a free label on every row can stand in for the model, as noisy-label corrections do for estimates (PA-DSL: Chew & Williams, 2026). Related: robust conformalized selection (Yu, Wei & Jing, 2026). |
 | [Design](#built-on) | pg-jev (realZachi) and TypeSafe's Jev, which pgdocket builds on. winkrun's list of pg-jev caveats (4 October 2026) shaped the design. |
 
 ## Built on
@@ -213,6 +214,13 @@ The work behind each feature; details and links in the sections below.
 
 - Zhang, Z., Hung, Y.-T., Ding, L. & Yeh, C.-K. (2026). *Quantifying and Auditing LLM Evaluation via Positive–Unlabeled Learning.* [arXiv:2606.19057](https://arxiv.org/abs/2606.19057). Audits an LLM judge from human-verified positives and unlabelled outputs. It estimates quality and certifies no threshold.
 - Gao, H., Hu, J., Liu, P. & Zhou, W. (2026). *Anytime-Valid Empirical Likelihood Inference from LLM Annotations with Adaptive Human Auditing.* [arXiv:2611.15197](https://arxiv.org/abs/2611.15197). Estimates a mean of human labels from audits chosen adaptively, under a floor on the audit probability. #55 bounds a threshold's precision instead, from strata whose probabilities are known.
+
+## Imperfect labels
+
+*`jevbench imperfect` ([imperfect labels](docs/phase1/imperfect-labels.md), #56).*
+
+- Chew, R. & Williams, M. R. (2026). *Design-Based Supervised Learning with Noisy Human Labels.* [arXiv:2607.15455](https://arxiv.org/abs/2607.15455). Corrects estimates for noisy human labels with an adjudicated subset drawn with known probabilities (PA-DSL). #56 asks the same of thresholds, with a free label on every row and careful labels on a random few.
+- Yu, C., Wei, H. & Jing, B. (2026). *Robust Conformalized Selection with Noisy Responses.* [arXiv:2607.22985](https://arxiv.org/abs/2607.22985). Controls the error of a selected set when calibration labels are contaminated, asymptotically. pgdocket's thresholds are exact against the labels they are given; #56 measures what that means against better ones.
 
 ## Jev in applied studies
 

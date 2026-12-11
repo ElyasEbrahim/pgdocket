@@ -4,6 +4,16 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-11
 
+### Measured (guarantees with imperfect labels, #56)
+- **The question.** A threshold is certified against the labels it is given (ADR 0003). DecideSQL's rows carry two: the data's own (form fields, critics' verdicts, star ratings), free, and a strict text reference, which played the careful labeller.
+- **The test.** `jevbench imperfect` (new, no API calls) on the 130 pairs of question and model with both labels, 500 draws on each of two sets, judged by the rule fixed in #56.
+- **Thresholds certified on 200 free labels** fell short of 90 % precision by the careful labels in 15.7–15.8 % of draws, and 34 pairs were significantly above 5 %: every movie pair, and 16 of 17 for products' "positive".
+  - Counts from free labels held the careful count in 64.1 % of draws, against 97.4 % with careful labels.
+  - With the roles swapped, precision held but recall missed in 15.1 %.
+- **The free label in the model's place** in `estimate`'s interval (PPI++ above its floors, betting below) was valid but accepted 0.94 times the rows of careful labels alone. Examined, not built.
+  - Near a 90 % threshold the labelled rows are mostly yes, so the interval falls back on betting, whose fitted slope stays 0 until the first labelled "no".
+- **Docs.** [Imperfect labels](docs/phase1/imperfect-labels.md) (new), ADR 0003 (notes for #54–#56), `pgdocket/README.md`, REFERENCES and the READMEs.
+
 ### Added (thresholds from the review queue, #55)
 - **The idea.** A decision in use produces labels `calibrate` used to leave out: people review the rows between the two thresholds, and audits label rows `auto` accepted. Drawn as one queue under one calibration, they are a stratified sample with known probabilities: every row of the review band, and a random sample of the accepted rows.
 - **`pgdocket label NAME --review-queue --out FILE [--audit N]`** writes the active version's review band and N accepted rows drawn at random (100 by default), blind. `label --csv FILE` imports them as review labels; `--from-column COL` copies them from a column instead.

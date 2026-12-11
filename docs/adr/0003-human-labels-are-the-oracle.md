@@ -39,8 +39,14 @@ Semantic query research (LOTUS, BARGAIN, SUPG-IT, Cortex AISQL cascades) treats 
   - **`check` too.** `pgdocket check` uses the same rule, so it reports the threshold `calibrate` would store. On the saved Kubernetes and CFPB reports, only the thresholds changed, and two stricter targets became reachable: tied top scores are no longer split at random by fold.
   - **Labels used.** `calibrate` uses `random` and `all` labels. Hand-picked ones (`manual`, such as the disagreements `compare` exports) need `--include-manual`. A label naming an option the version lacks counts as wrong for it.
 
+- *Measured (2026-12-11, #56):* **labels that are only roughly right.** A threshold holds against the labels it was certified on, not against better ones.
+  - On DecideSQL's decisions, thresholds certified on the data's own labels (critics' verdicts, star ratings) fell short of 90 % precision by the text in 15.7 % of draws, and 84 % on movie reviews. Counts from those labels held in 64 % of draws.
+  - A free label on every row, put in the model's place in `estimate`'s interval, didn't make careful labels go further: 0.94 times the rows of careful labels alone. See [imperfect labels](../phase1/imperfect-labels.md).
+- *Added (2026-12-11, #55):* **the review queue's labels.** Review labels and audit labels, drawn together under one calibration, are a stratified sample with known probabilities. `calibrate --with-review` takes a threshold from them. See [the review queue](../phase1/review-queue.md).
+- *Measured (2026-12-11, #54):* **tables that grow by new clusters.** Thresholds held, but counts from labels drawn before the growth fell short. The docs say to draw labels again. See [new clusters](../phase1/clusters.md).
+
 ## Consequences
 
-- pgdocket's numbers are only as good as the sampling assumptions. The docs must state them: gold drawn from the same population, labels correct, distribution stable since labeling.
+- pgdocket's numbers are only as good as the sampling assumptions. The docs must state them: gold drawn from the same population, labels correct, distribution stable since labeling. Label what the decision means: a guarantee against a column that only roughly says it is a guarantee about that column (#56).
 - Drift monitoring has to tell the user when gold labels are stale. `pgdocket drift` (#22) does this for the rows and for the model; its alarm says to label a fresh random sample.
 - The review queue becomes a core feature rather than an add-on.

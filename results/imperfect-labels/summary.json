@@ -1,0 +1,619 @@
+{
+ "draws": 500,
+ "labels": 200,
+ "target": 0.9,
+ "alpha": 0.05,
+ "pairs": 130,
+ "verdict": {
+  "P": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.0011846153846153847,
+     "significantly_above": [],
+     "passes": true
+    },
+    "confirmation": {
+     "mean_miss": 0.0010923076923076923,
+     "significantly_above": [],
+     "passes": true
+    }
+   },
+   "passes": true,
+   "accepted": 0.12464111190312765
+  },
+  "F": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.1580923076923077,
+     "significantly_above": [
+      "movies/positive/elephant-1",
+      "movies/positive/gemini-2.5-flash",
+      "movies/positive/gemini-2.5-flash-token",
+      "movies/positive/gliclass",
+      "movies/positive/gpt-4.1",
+      "movies/positive/gpt-4.1-token",
+      "movies/positive/gpt-oss-120b",
+      "movies/positive/gpt-oss-120b-8shot",
+      "movies/positive/llama-3.1-405b-token",
+      "movies/positive/llama-4-maverick",
+      "movies/positive/llama-4-maverick-8shot",
+      "movies/positive/mistral-large-3",
+      "movies/positive/mistral-large-3-8shot",
+      "movies/positive/mistral-large-3-token",
+      "movies/positive/nli-bart",
+      "movies/positive/nli-deberta",
+      "movies/positive/pplx-decider",
+      "movies/positive/pplx-flash",
+      "products/positive/elephant-1",
+      "products/positive/gemini-2.5-flash",
+      "products/positive/gemini-2.5-flash-token",
+      "products/positive/gliclass",
+      "products/positive/gpt-4.1",
+      "products/positive/gpt-4.1-token",
+      "products/positive/gpt-oss-120b",
+      "products/positive/llama-3.1-405b-token",
+      "products/positive/llama-4-maverick",
+      "products/positive/llama-4-maverick-8shot",
+      "products/positive/mistral-large-3",
+      "products/positive/mistral-large-3-8shot",
+      "products/positive/nli-bart",
+      "products/positive/nli-deberta",
+      "products/positive/pplx-decider",
+      "products/positive/pplx-flash"
+     ],
+     "passes": false
+    },
+    "confirmation": {
+     "mean_miss": 0.15666153846153846,
+     "significantly_above": [
+      "movies/positive/elephant-1",
+      "movies/positive/gemini-2.5-flash",
+      "movies/positive/gemini-2.5-flash-token",
+      "movies/positive/gliclass",
+      "movies/positive/gpt-4.1",
+      "movies/positive/gpt-4.1-token",
+      "movies/positive/gpt-oss-120b",
+      "movies/positive/gpt-oss-120b-8shot",
+      "movies/positive/llama-3.1-405b-token",
+      "movies/positive/llama-4-maverick",
+      "movies/positive/llama-4-maverick-8shot",
+      "movies/positive/mistral-large-3",
+      "movies/positive/mistral-large-3-8shot",
+      "movies/positive/mistral-large-3-token",
+      "movies/positive/nli-bart",
+      "movies/positive/nli-deberta",
+      "movies/positive/pplx-decider",
+      "movies/positive/pplx-flash",
+      "products/positive/elephant-1",
+      "products/positive/gemini-2.5-flash",
+      "products/positive/gemini-2.5-flash-token",
+      "products/positive/gliclass",
+      "products/positive/gpt-4.1",
+      "products/positive/gpt-4.1-token",
+      "products/positive/gpt-oss-120b",
+      "products/positive/llama-3.1-405b-token",
+      "products/positive/llama-4-maverick",
+      "products/positive/llama-4-maverick-8shot",
+      "products/positive/mistral-large-3",
+      "products/positive/mistral-large-3-8shot",
+      "products/positive/nli-bart",
+      "products/positive/nli-deberta",
+      "products/positive/pplx-decider",
+      "products/positive/pplx-flash"
+     ],
+     "passes": false
+    }
+   },
+   "passes": false,
+   "accepted": 0.17751561513348055
+  },
+  "PP200": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.0019384615384615384,
+     "significantly_above": [],
+     "passes": true
+    },
+    "confirmation": {
+     "mean_miss": 0.001553846153846154,
+     "significantly_above": [],
+     "passes": true
+    }
+   },
+   "passes": true,
+   "accepted": 0.1167509072137457
+  },
+  "PP100": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.0007538461538461539,
+     "significantly_above": [],
+     "passes": true
+    },
+    "confirmation": {
+     "mean_miss": 0.0009384615384615384,
+     "significantly_above": [],
+     "passes": true
+    }
+   },
+   "passes": true,
+   "accepted": 0.07507652584999645
+  },
+  "F_holds": false,
+  "decision": "examined, not built: PP200 accepts 0.94 times what P does"
+ },
+ "tables": {
+  "Both sets": {
+   "P": {
+    "precision_miss": 0.0011384615384615385,
+    "recall_miss": 0.003715384615384615,
+    "certified": 0.20435384615384614,
+    "accepted": 0.12464111190312765,
+    "dismissed": 0.11990521150409998
+   },
+   "F": {
+    "precision_miss": 0.15737692307692308,
+    "recall_miss": 0.00027692307692307695,
+    "certified": 0.25224615384615384,
+    "accepted": 0.17751561513348055,
+    "dismissed": 0.08187556085424608
+   },
+   "PP200": {
+    "precision_miss": 0.0017461538461538463,
+    "recall_miss": 0.0,
+    "certified": 0.1949153846153846,
+    "accepted": 0.1167509072137457,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0008461538461538462,
+    "recall_miss": 0.0,
+    "certified": 0.10558461538461537,
+    "accepted": 0.07507652584999645,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9742615384615384,
+    "width": 0.06900337950353198
+   },
+   "count_F": {
+    "coverage": 0.6407538461538461,
+    "width": 0.06895301744458741
+   },
+   "count_PP": {
+    "coverage": 0.9666,
+    "width": 0.07005599136922722
+   },
+   "achievable": 0.20236995211253428,
+   "agree": 0.949828505318406
+  },
+  "vehicles: crash": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9881111111111112,
+    "width": 0.07541737817135076
+   },
+   "count_F": {
+    "coverage": 0.9866666666666666,
+    "width": 0.07478728682389563
+   },
+   "count_PP": {
+    "coverage": 0.9906666666666667,
+    "width": 0.07807596759443343
+   },
+   "achievable": 0.029186894328340776,
+   "agree": 0.9870938807689276
+  },
+  "vehicles: fire": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9988888888888889,
+    "width": 0.05343950000000002
+   },
+   "count_F": {
+    "coverage": 0.9968888888888888,
+    "width": 0.05906596700126511
+   },
+   "count_PP": {
+    "coverage": 0.9995555555555556,
+    "width": 0.05403263888888891
+   },
+   "achievable": 0.011549801597811249,
+   "agree": 0.9963120536834202
+  },
+  "vehicles: injury": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9986666666666666,
+    "width": 0.06367718124544038
+   },
+   "count_F": {
+    "coverage": 0.9921111111111112,
+    "width": 0.06881284919323481
+   },
+   "count_PP": {
+    "coverage": 0.9991111111111112,
+    "width": 0.06502428927031793
+   },
+   "achievable": 0.01295966451429953,
+   "agree": 0.9889630847825112
+  },
+  "vehicles: medical": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9993333333333334,
+    "width": 0.046991833333333344
+   },
+   "count_F": {
+    "coverage": 0.9899999999999999,
+    "width": 0.06038830735520042
+   },
+   "count_PP": {
+    "coverage": 1.0,
+    "width": 0.04623333333333335
+   },
+   "achievable": 0.01016532618409294,
+   "agree": 0.9897788203753352
+  },
+  "vehicles: police": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 1.0,
+    "width": 0.06094933333333339
+   },
+   "count_F": {
+    "coverage": 0.972,
+    "width": 0.07217586337476428
+   },
+   "count_PP": {
+    "coverage": 1.0,
+    "width": 0.05863796744006758
+   },
+   "achievable": 0.020665773011617514,
+   "agree": 0.9800603217158178
+  },
+  "vehicles: towed": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0008333333333333333,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.03717495839796499
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 4.606047065832589e-05
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9678888888888889,
+    "width": 0.07500312763086711
+   },
+   "count_F": {
+    "coverage": 0.37655555555555553,
+    "width": 0.06286316698329267
+   },
+   "count_PP": {
+    "coverage": 0.9374444444444444,
+    "width": 0.06911341628811307
+   },
+   "achievable": 0.09081906490025932,
+   "agree": 0.9323512862123056
+  },
+  "movies: positive": {
+   "P": {
+    "precision_miss": 0.005388888888888889,
+    "recall_miss": 0.016833333333333332,
+    "certified": 0.5751111111111111,
+    "accepted": 0.23479221008183535,
+    "dismissed": 0.42388844413286964
+   },
+   "F": {
+    "precision_miss": 0.8430555555555556,
+    "recall_miss": 0.0,
+    "certified": 0.8951666666666667,
+    "accepted": 0.5354259892554166,
+    "dismissed": 0.27445104413485466
+   },
+   "PP200": {
+    "precision_miss": 0.006222222222222223,
+    "recall_miss": 0.0,
+    "certified": 0.5170555555555556,
+    "accepted": 0.20327898573434813,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.002611111111111111,
+    "recall_miss": 0.0,
+    "certified": 0.006666666666666666,
+    "accepted": 0.003525247607419033,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9488888888888888,
+    "width": 0.08857403099753193
+   },
+   "count_F": {
+    "coverage": 0.0,
+    "width": 0.08746995134866647
+   },
+   "count_PP": {
+    "coverage": 0.9455555555555555,
+    "width": 0.09795897708210893
+   },
+   "achievable": 0.45779159774935807,
+   "agree": 0.8408975856021195
+  },
+  "products: negative": {
+   "P": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0065294117647058825,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.19026966809239174
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0021176470588235297,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.15097029519432326
+   },
+   "PP200": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.0,
+    "certified": 0.0,
+    "accepted": 0.0,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9527058823529411,
+    "width": 0.06216067102088839
+   },
+   "count_F": {
+    "coverage": 0.9403529411764706,
+    "width": 0.06201737528570352
+   },
+   "count_PP": {
+    "coverage": 0.9450588235294117,
+    "width": 0.05992679878058921
+   },
+   "achievable": 0.09497931050681321,
+   "agree": 0.9605773399608303
+  },
+  "products: positive": {
+   "P": {
+    "precision_miss": 0.003,
+    "recall_miss": 0.003176470588235294,
+    "certified": 0.9537647058823528,
+    "accepted": 0.7045343979960916,
+    "dismissed": 0.23846775837690076
+   },
+   "F": {
+    "precision_miss": 0.3108235294117647,
+    "recall_miss": 0.0,
+    "certified": 0.9811176470588234,
+    "accepted": 0.7905507153385277,
+    "dismissed": 0.18449294175583883
+   },
+   "PP200": {
+    "precision_miss": 0.006764705882352942,
+    "recall_miss": 0.0,
+    "certified": 0.9430588235294117,
+    "accepted": 0.6775644820334514,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0037058823529411765,
+    "recall_miss": 0.0,
+    "certified": 0.8003529411764706,
+    "accepted": 0.5703819943274115,
+    "dismissed": 0.0
+   },
+   "count_P": {
+    "coverage": 0.9538823529411765,
+    "width": 0.06940485313474298
+   },
+   "count_F": {
+    "coverage": 0.06388235294117647,
+    "width": 0.068112846555478
+   },
+   "count_PP": {
+    "coverage": 0.9347058823529412,
+    "width": 0.07165965836351758
+   },
+   "achievable": 0.8093779872238389,
+   "agree": 0.930426555699888
+  },
+  "The other direction (the data's labels careful, the text reference free), selection": {
+   "P": {
+    "precision_miss": 0.0012307692307692308,
+    "recall_miss": 0.003215384615384615,
+    "certified": 0.25227692307692307,
+    "accepted": 0.17759690139067447,
+    "dismissed": 0.08208589038835534
+   },
+   "F": {
+    "precision_miss": 0.0,
+    "recall_miss": 0.15115384615384614,
+    "certified": 0.2055076923076923,
+    "accepted": 0.12520569621297148,
+    "dismissed": 0.1201144972374322
+   },
+   "PP200": {
+    "precision_miss": 0.0009846153846153846,
+    "recall_miss": 0.0,
+    "certified": 0.24543076923076923,
+    "accepted": 0.16919947327016122,
+    "dismissed": 0.0
+   },
+   "PP100": {
+    "precision_miss": 0.0015230769230769232,
+    "recall_miss": 0.0,
+    "certified": 0.16301538461538462,
+    "accepted": 0.11729341559373944,
+    "dismissed": 0.0
+   },
+   "achievable": 0.21775048648970355,
+   "agree": 0.949828505318406
+  }
+ }
+}

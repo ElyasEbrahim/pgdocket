@@ -136,6 +136,10 @@ WHERE status = 'judged' AND auto;            -- the answers you can act on witho
   - The queue is drawn under the current calibration's bands, and leaves out rows whose labels could have set them. Calibrate with the same options; `--from-column COL` copies the queue's labels from a column instead.
   - Review labels count for that version's threshold only. The recall threshold, estimates and drift checks keep to labels drawn at random.
   - On DecideSQL's decisions it accepted 1.1 times the rows of the same extra labels drawn at random, with misses at 0.03 %. Where 200 labels at random certified nothing, it certified a threshold in 27 % of draws with no extra label. See [docs/phase1/review-queue.md](../docs/phase1/review-queue.md).
+- **A guarantee is against the labels you give** (#56). Label what the decision means. A free column that only roughly says it, such as a form field or a rating, gives a guarantee about that column.
+  - On DecideSQL's decisions, thresholds certified on critics' verdicts and star ratings fell short of 90 % precision by what the text says in 16 % of draws, and 84 % on movie reviews.
+  - Counts from those labels held in 64 % of draws.
+  - Using such a column in the model's place, with careful labels on a random few, saved no careful labels. See [docs/phase1/imperfect-labels.md](../docs/phase1/imperfect-labels.md).
 - **Some answers can be kept under review.** `calibrate --review yes` (or any option names, comma-separated) makes rows given those answers never `auto`, whatever their score; nothing else changes. On a yes/no decision with a recall target, only the "no" band is then automatic. `promote` keeps the switch, `--harden` checks only what can still be automatic, and `calibrate` says when nothing is left automatic.
 - **New decisions use jev-1.14.0 by default,** pinned. `jev-latest` moved to it, and `compare` found it matched 1.13. Existing decisions keep the model they were created with.
 - **`calibrate` uses labels drawn at random or a whole column.** Hand-picked labels, such as the disagreements `compare` exports, would bias it toward hard rows. They need `--include-manual`.
