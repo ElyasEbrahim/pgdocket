@@ -2,7 +2,7 @@
 
 Every source pgdocket builds on, applies or measures itself against, grouped by the feature it shaped. Each entry says where it is used. Titles and authors of arXiv papers were checked against arXiv's metadata when they were added (most on 2026-10-27); venues are given where the paper or its arXiv record states one.
 
-[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
+[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Clustered rows](#clustered-rows) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
 
 ## At a glance
 
@@ -23,6 +23,7 @@ The work behind each feature; details and links in the sections below.
 | [Rows that steer the model](#rows-that-steer-the-model) (`check --steer`, `--untrusted`, `--harden`) | The attacks reported by Datadog Security Labs, Check Point and HiddenLayer (2026) and by Wu & Lim (2026). Erase-and-check (Kumar et al., 2024), the vote of structured ablation for keep-one (Levine & Feizi, 2020), and spotlighting (Hines et al., 2024). Adaptive attacks (Nasr et al., 2025), the reason #49 let an author try again; bias-aware prompting (Yin et al., 2026), the basis of #50's sentence against claims. |
 | [Other backends](#other-backends) (`check --backend URL`, `jevbench backends`) | Laya (Convai Innovations, 2026), open weights, run locally and measured against Jev on the same labels. Earlier comparisons of the two reviewed their published specifications (dos Santos Barbosa, 2026). |
 | [Other deciders](#other-deciders) (`jevbench decidesql`) | DecideSQL's 1.0 million recorded decisions from 18 deciders (Hassanzadeh, Vu & Subramanian, 2026). pgdocket's thresholds and counts were replayed on them, and compared with the numbers DecideSQL shows from its own calibration: Platt scaling on labels stratified by score. |
+| [Clustered rows](#clustered-rows) (`jevbench clusters`) | Whether guarantees hold when a table grows by new clusters, the failure Certified Selective Automation (Gan et al., 2026) and Cluster-Robust PPI (Broska & Howes, 2026) found elsewhere. Cluster-aware arms: TaskBoot, Cluster-Robust PPI++, and Korn & Graubard's (1998) effective sample size. |
 | [Design](#built-on) | pg-jev (realZachi) and TypeSafe's Jev, which pgdocket builds on. winkrun's list of pg-jev caveats (4 October 2026) shaped the design. |
 
 ## Built on
@@ -196,6 +197,14 @@ The work behind each feature; details and links in the sections below.
   - its stratified label draw and Platt map, reimplemented from its source;
   - the numbers it shows next to answers: expected precision, recall estimate and count intervals. Its §8.3 calls these optimistic.
 - Hassanzadeh, O., Vu, L. & Subramanian, D. (2026). *Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models.* [arXiv:2612.00949](https://arxiv.org/abs/2612.00949). The study behind the recorded decisions: 18 deciders, with 200 calibration labels per predicate.
+
+## Clustered rows
+
+*`jevbench clusters` ([new clusters](docs/phase1/clusters.md), #54).*
+
+- Gan, C., Liang, Y., Zhang, Q. & Ni, S. (2026). *Certified Selective Automation of LLM Agent Evaluation.* [arXiv:2609.34320](https://arxiv.org/abs/2609.34320). Certificates that treat clustered trajectories as independent can fail when tasks are resampled. Its task-level bootstrap, TaskBoot, is #54's arm CB, tested in `calibrate`'s fixed sequence.
+- Broska, D. & Howes, M. (2026). *Cluster-Robust Prediction-Powered Inference.* [arXiv:2610.09601](https://arxiv.org/abs/2610.09601). PPI++ with closed-form standard errors for partly labelled clusters: #54's arm CR for counts.
+- Korn, E. L. & Graubard, B. I. (1998). *Confidence intervals for proportions with small expected number of positive counts estimated from survey data.* Survey Methodology 24(2), 193–201. Clopper–Pearson on an effective sample size, with a degrees-of-freedom adjustment: #54's arm DE.
 
 ## Jev in applied studies
 

@@ -269,7 +269,7 @@ def build(data=DATA, check=True):
                 notes["unlabelled"][key] = notes["unlabelled"].get(key, 0) + len(ps) - len(ids)
                 cells.append({"domain": domain, "atom": atom, "decider": decider, "family": family[decider],
                               "ref": ref, "p": np.array([ps[i] for i in ids], float),
-                              "y": np.array([lab[i] for i in ids], int)})
+                              "y": np.array([lab[i] for i in ids], int), "ids": ids})   # ids: for #54's clusters
     return cells, notes
 
 

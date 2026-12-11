@@ -39,6 +39,7 @@
   decidesql   pgdocket's guarantees on DecideSQL's 18 deciders, against its own numbers (recorded decisions, no API calls)
   disagreefloor a floor on disagreements for estimate's usual interval (#52, no API calls)
   scoreband   thresholds for rare answers from labels drawn within the top score band (#53, no API calls)
+  clusters    guarantees when a table grows by new clusters: vehicles, movies, products (#54, no API calls)
 """
 import argparse
 import json
@@ -144,6 +145,11 @@ def main(argv=None):
     sb.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
     sb.add_argument("--draws", type=int, default=500, help="draws per arm and set (500 in issue #53)")
     sb.add_argument("--workers", type=int, help="processes (default: one per CPU)")
+    cs = sub.add_parser("clusters")
+    cs.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
+    cs.add_argument("--draws", type=int, default=500, help="draws per cell and set (500 in issue #54)")
+    cs.add_argument("--workers", type=int, help="processes (default: one per CPU)")
+    cs.add_argument("--rule-only", action="store_true", help="the two sets the rule reads, without the other settings")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -305,6 +311,9 @@ def main(argv=None):
     elif args.cmd == "scoreband":
         from . import scoreband
         print("report:", scoreband.run(args.data, args.draws, args.workers) + "/report.md")
+    elif args.cmd == "clusters":
+        from . import clusters
+        print("report:", clusters.run(args.data, args.draws, args.workers, secondary=not args.rule_only) + "/report.md")
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")

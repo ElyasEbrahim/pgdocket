@@ -2,6 +2,22 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-11
+
+### Measured (guarantees when a table grows by new clusters, #54)
+- **The question.** A label drawn with `--sample N` stays `random` for good, but tables grow. When the new rows come from new clusters (a new customer's tickets, a new product's reviews), the old labels are a random sample of the old clusters only.
+- **The test.** `jevbench clusters` (new, no API calls) on DecideSQL's 269 cells, whose texts belong to 300 vehicles, 500 movies and 1,250 products.
+  - The clusters arrive in random order, and 200 labels are drawn when the table holds a quarter of the rows. The table then grows to every row.
+  - 500 draws per cell, on two sets, judged by the rule fixed in #54 before any decision was compared with a label by cluster.
+- **Thresholds held.** On the grown table, precision and recall thresholds missed in 0.18–0.20 % and 0.43–0.45 % of draws, with no cell significantly above 5 %. Nothing built.
+- **Counts didn't.** `estimate`'s intervals held in 95.7 % of draws on average, but 36–38 cells were significantly below 95 %. Movie reviews held in 88.4 %, against 96.5 % on the table at labelling time.
+  - Cluster-Robust PPI++ (Broska & Howes, 2026) brought movie reviews to 98.6 %, at 58 % more width. It left 6–7 cells short, nearly all `towed` on vehicle complaints, where a few vehicles hold the yes rows. Examined, not built.
+  - The docs now say: after a table grows by new clusters, draw labels from it again before trusting `estimate`.
+- **Also examined.**
+  - Korn and Graubard's effective sample size for the thresholds: valid, keeping 24.0 % of rows automatic against 24.9 %.
+  - A cluster bootstrap after TaskBoot (Gan et al., 2026): not valid. Recall thresholds missed in 16.7 % of draws, claimed from too few labelled yes rows.
+- **Docs.** [When a table grows by new clusters](docs/phase1/clusters.md) (new), counts, `pgdocket/README.md`, REFERENCES and the READMEs. `decidesql.build` keeps each cell's item ids.
+
 ## 2026-12-04
 
 ### Added (labels drawn within the top band of scores, #53)

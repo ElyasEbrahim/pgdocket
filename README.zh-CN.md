@@ -82,6 +82,7 @@ pgdocket check --table public.tickets --key id --text subject,body \
      - pgdocket 的计数区间在 96.8% 的抽样中覆盖了真实值，但在一个单元中降到 91%。#52 加上的第二个下限把这个单元提高到 95%（见上文第 3 点）。
      - 代价：只用 200 条随机标注时，对于答“是”的行占 13% 或更少的问题，pgdocket 无法认证任何阈值；它自动判为“否”的行也远少于理想阈值所能做到的（[详情](docs/phase1/deciders.md)，英文）。
      - 对于这些少见的问题，`label --band` 现在在模型得分最高的一段行中随机抽取标注（#53）。这样抽取的 200 条标注在 42% 的抽样中认证了阈值，自动接受的行达到任何阈值所能达到的 60%，失误率为 0.1%（[详情](docs/phase1/rare-thresholds.md)，英文）。
+     - 标注抽取之后，表因新的车辆、电影或商品增长到原来的四倍时（#54），阈值仍然成立：失误率为 0.2% 和 0.4%，没有单元高于 5%。但计数区间在 36–38 个单元中显著低于 95%，主要是影评（88%，而非 95%）。表这样增长之后，请重新抽取标注（[详情](docs/phase1/clusters.md)，英文）。
 
 架构与 SQL 草图：[REPORT.md §4](REPORT.md#4-the-recommended-project-docket)。已做出的架构决策：[docs/adr/](docs/adr/)。
 

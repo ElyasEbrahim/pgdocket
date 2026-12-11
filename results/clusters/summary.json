@@ -1,0 +1,2250 @@
+{
+ "draws": 500,
+ "labels": 200,
+ "target": 0.9,
+ "alpha": 0.05,
+ "growth": 0.25,
+ "boot": 800,
+ "verdict": {
+  "thresholds": {
+   "PG": {
+    "selection": {
+     "precision": {
+      "mean_miss": 0.0018066914498141263,
+      "significantly_above": [],
+      "passes": true
+     },
+     "recall": {
+      "mean_miss": 0.004342007434944238,
+      "significantly_above": [],
+      "passes": true
+     },
+     "passes": true
+    },
+    "confirmation": {
+     "precision": {
+      "mean_miss": 0.0020446096654275093,
+      "significantly_above": [],
+      "passes": true
+     },
+     "recall": {
+      "mean_miss": 0.004513011152416356,
+      "significantly_above": [],
+      "passes": true
+     },
+     "passes": true
+    }
+   },
+   "pg_passes": true,
+   "arms": {
+    "DE": {
+     "tests": {
+      "selection": {
+       "precision": {
+        "mean_miss": 0.0012342007434944238,
+        "significantly_above": [],
+        "passes": true
+       },
+       "recall": {
+        "mean_miss": 0.003412639405204461,
+        "significantly_above": [],
+        "passes": true
+       },
+       "passes": true
+      },
+      "confirmation": {
+       "precision": {
+        "mean_miss": 0.0013011152416356876,
+        "significantly_above": [],
+        "passes": true
+       },
+       "recall": {
+        "mean_miss": 0.003301115241635688,
+        "significantly_above": [],
+        "passes": true
+       },
+       "passes": true
+      }
+     },
+     "valid": true,
+     "kept": 0.2396464854385787
+    },
+    "CB": {
+     "tests": {
+      "selection": {
+       "precision": {
+        "mean_miss": 0.0031821561338289963,
+        "significantly_above": [],
+        "passes": true
+       },
+       "recall": {
+        "mean_miss": 0.1668550185873606,
+        "significantly_above": [
+         "vehicles/airbags/elephant-1/data",
+         "vehicles/airbags/pplx-decider/data",
+         "vehicles/airbags/pplx-flash/data",
+         "vehicles/brakes/elephant-1/data",
+         "vehicles/brakes/pplx-decider/data",
+         "vehicles/brakes/pplx-flash/data",
+         "vehicles/crash/elephant-1/data",
+         "vehicles/crash/elephant-1/text",
+         "vehicles/crash/gemini-2.5-flash/data",
+         "vehicles/crash/gemini-2.5-flash-token/data",
+         "vehicles/crash/gemini-2.5-flash-token/text",
+         "vehicles/crash/gliclass/data",
+         "vehicles/crash/gliclass/text",
+         "vehicles/crash/gpt-4.1/data",
+         "vehicles/crash/gpt-4.1-token/data",
+         "vehicles/crash/gpt-4.1-token/text",
+         "vehicles/crash/gpt-oss-120b/data",
+         "vehicles/crash/gpt-oss-120b-8shot/data",
+         "vehicles/crash/llama-3.1-405b-token/data",
+         "vehicles/crash/llama-3.1-405b-token/text",
+         "vehicles/crash/llama-4-maverick/data",
+         "vehicles/crash/llama-4-maverick-8shot/data",
+         "vehicles/crash/mistral-large-3/data",
+         "vehicles/crash/mistral-large-3/text",
+         "vehicles/crash/mistral-large-3-8shot/data",
+         "vehicles/crash/mistral-large-3-8shot/text",
+         "vehicles/crash/mistral-large-3-token/data",
+         "vehicles/crash/mistral-large-3-token/text",
+         "vehicles/crash/nli-bart/data",
+         "vehicles/crash/nli-bart/text",
+         "vehicles/crash/nli-deberta/data",
+         "vehicles/crash/nli-deberta/text",
+         "vehicles/crash/pplx-decider/data",
+         "vehicles/crash/pplx-decider/text",
+         "vehicles/crash/pplx-flash/data",
+         "vehicles/crash/pplx-flash/text",
+         "vehicles/fire/elephant-1/data",
+         "vehicles/fire/elephant-1/text",
+         "vehicles/fire/gemini-2.5-flash/data",
+         "vehicles/fire/gemini-2.5-flash-token/data",
+         "vehicles/fire/gemini-2.5-flash-token/text",
+         "vehicles/fire/gliclass/data",
+         "vehicles/fire/gliclass/text",
+         "vehicles/fire/gpt-4.1/data",
+         "vehicles/fire/gpt-4.1-token/data",
+         "vehicles/fire/gpt-oss-120b/data",
+         "vehicles/fire/gpt-oss-120b-8shot/data",
+         "vehicles/fire/llama-3.1-405b-token/data",
+         "vehicles/fire/llama-3.1-405b-token/text",
+         "vehicles/fire/llama-4-maverick/data",
+         "vehicles/fire/llama-4-maverick-8shot/data",
+         "vehicles/fire/mistral-large-3/data",
+         "vehicles/fire/mistral-large-3/text",
+         "vehicles/fire/mistral-large-3-8shot/data",
+         "vehicles/fire/mistral-large-3-8shot/text",
+         "vehicles/fire/mistral-large-3-token/data",
+         "vehicles/fire/mistral-large-3-token/text",
+         "vehicles/fire/nli-bart/data",
+         "vehicles/fire/nli-bart/text",
+         "vehicles/fire/nli-deberta/data",
+         "vehicles/fire/nli-deberta/text",
+         "vehicles/fire/pplx-decider/data",
+         "vehicles/fire/pplx-decider/text",
+         "vehicles/fire/pplx-flash/data",
+         "vehicles/fire/pplx-flash/text",
+         "vehicles/injury/elephant-1/data",
+         "vehicles/injury/elephant-1/text",
+         "vehicles/injury/gemini-2.5-flash/data",
+         "vehicles/injury/gemini-2.5-flash-token/data",
+         "vehicles/injury/gemini-2.5-flash-token/text",
+         "vehicles/injury/gliclass/data",
+         "vehicles/injury/gliclass/text",
+         "vehicles/injury/gpt-4.1/data",
+         "vehicles/injury/gpt-4.1/text",
+         "vehicles/injury/gpt-4.1-token/data",
+         "vehicles/injury/gpt-4.1-token/text",
+         "vehicles/injury/gpt-oss-120b/data",
+         "vehicles/injury/gpt-oss-120b-8shot/data",
+         "vehicles/injury/llama-3.1-405b-token/data",
+         "vehicles/injury/llama-3.1-405b-token/text",
+         "vehicles/injury/llama-4-maverick/data",
+         "vehicles/injury/llama-4-maverick-8shot/data",
+         "vehicles/injury/mistral-large-3/data",
+         "vehicles/injury/mistral-large-3/text",
+         "vehicles/injury/mistral-large-3-8shot/data",
+         "vehicles/injury/mistral-large-3-token/data",
+         "vehicles/injury/mistral-large-3-token/text",
+         "vehicles/injury/nli-bart/data",
+         "vehicles/injury/nli-bart/text",
+         "vehicles/injury/nli-deberta/data",
+         "vehicles/injury/nli-deberta/text",
+         "vehicles/injury/pplx-decider/data",
+         "vehicles/injury/pplx-decider/text",
+         "vehicles/injury/pplx-flash/data",
+         "vehicles/injury/pplx-flash/text",
+         "vehicles/medical/elephant-1/data",
+         "vehicles/medical/elephant-1/text",
+         "vehicles/medical/pplx-decider/data",
+         "vehicles/medical/pplx-decider/text",
+         "vehicles/medical/pplx-flash/data",
+         "vehicles/medical/pplx-flash/text",
+         "vehicles/police/elephant-1/data",
+         "vehicles/police/elephant-1/text",
+         "vehicles/police/pplx-decider/data",
+         "vehicles/police/pplx-decider/text",
+         "vehicles/police/pplx-flash/data",
+         "vehicles/police/pplx-flash/text",
+         "vehicles/steering/elephant-1/data",
+         "vehicles/steering/pplx-decider/data",
+         "vehicles/steering/pplx-flash/data",
+         "vehicles/towed/elephant-1/data",
+         "vehicles/towed/elephant-1/text",
+         "vehicles/towed/gemini-2.5-flash/data",
+         "vehicles/towed/gemini-2.5-flash-token/data",
+         "vehicles/towed/gemini-2.5-flash-token/text",
+         "vehicles/towed/gliclass/data",
+         "vehicles/towed/gliclass/text",
+         "vehicles/towed/gpt-4.1/data",
+         "vehicles/towed/gpt-4.1-token/data",
+         "vehicles/towed/gpt-oss-120b/data",
+         "vehicles/towed/llama-3.1-405b-token/data",
+         "vehicles/towed/llama-3.1-405b-token/text",
+         "vehicles/towed/llama-4-maverick/data",
+         "vehicles/towed/llama-4-maverick-8shot/data",
+         "vehicles/towed/mistral-large-3/data",
+         "vehicles/towed/mistral-large-3-8shot/data",
+         "vehicles/towed/mistral-large-3-token/data",
+         "vehicles/towed/mistral-large-3-token/text",
+         "vehicles/towed/nli-bart/data",
+         "vehicles/towed/nli-bart/text",
+         "vehicles/towed/nli-deberta/data",
+         "vehicles/towed/nli-deberta/text",
+         "vehicles/towed/pplx-decider/data",
+         "vehicles/towed/pplx-decider/text",
+         "vehicles/towed/pplx-flash/data",
+         "vehicles/towed/pplx-flash/text",
+         "movies/positive/nli-bart/text",
+         "products/negative/elephant-1/text",
+         "products/negative/gemini-2.5-flash/data",
+         "products/negative/gemini-2.5-flash-token/data",
+         "products/negative/gemini-2.5-flash-token/text",
+         "products/negative/gliclass/data",
+         "products/negative/gliclass/text",
+         "products/negative/gpt-4.1-token/data",
+         "products/negative/gpt-4.1-token/text",
+         "products/negative/llama-3.1-405b-token/text",
+         "products/negative/mistral-large-3/text",
+         "products/negative/nli-bart/data",
+         "products/negative/nli-bart/text",
+         "products/negative/nli-deberta/data",
+         "products/negative/pplx-decider/data",
+         "products/negative/pplx-decider/text",
+         "products/negative/pplx-flash/data",
+         "products/negative/pplx-flash/text"
+        ],
+        "passes": false
+       },
+       "passes": false
+      },
+      "confirmation": {
+       "precision": {
+        "mean_miss": 0.003486988847583643,
+        "significantly_above": [],
+        "passes": true
+       },
+       "recall": {
+        "mean_miss": 0.1669814126394052,
+        "significantly_above": [
+         "vehicles/airbags/elephant-1/data",
+         "vehicles/airbags/pplx-decider/data",
+         "vehicles/airbags/pplx-flash/data",
+         "vehicles/brakes/elephant-1/data",
+         "vehicles/brakes/pplx-decider/data",
+         "vehicles/brakes/pplx-flash/data",
+         "vehicles/crash/elephant-1/data",
+         "vehicles/crash/elephant-1/text",
+         "vehicles/crash/gemini-2.5-flash/data",
+         "vehicles/crash/gemini-2.5-flash-token/data",
+         "vehicles/crash/gemini-2.5-flash-token/text",
+         "vehicles/crash/gliclass/data",
+         "vehicles/crash/gliclass/text",
+         "vehicles/crash/gpt-4.1/data",
+         "vehicles/crash/gpt-4.1-token/data",
+         "vehicles/crash/gpt-4.1-token/text",
+         "vehicles/crash/gpt-oss-120b/data",
+         "vehicles/crash/gpt-oss-120b-8shot/data",
+         "vehicles/crash/llama-3.1-405b-token/data",
+         "vehicles/crash/llama-3.1-405b-token/text",
+         "vehicles/crash/llama-4-maverick/data",
+         "vehicles/crash/llama-4-maverick-8shot/data",
+         "vehicles/crash/mistral-large-3/data",
+         "vehicles/crash/mistral-large-3/text",
+         "vehicles/crash/mistral-large-3-8shot/data",
+         "vehicles/crash/mistral-large-3-8shot/text",
+         "vehicles/crash/mistral-large-3-token/data",
+         "vehicles/crash/mistral-large-3-token/text",
+         "vehicles/crash/nli-bart/data",
+         "vehicles/crash/nli-bart/text",
+         "vehicles/crash/nli-deberta/data",
+         "vehicles/crash/nli-deberta/text",
+         "vehicles/crash/pplx-decider/data",
+         "vehicles/crash/pplx-decider/text",
+         "vehicles/crash/pplx-flash/data",
+         "vehicles/crash/pplx-flash/text",
+         "vehicles/fire/elephant-1/data",
+         "vehicles/fire/elephant-1/text",
+         "vehicles/fire/gemini-2.5-flash/data",
+         "vehicles/fire/gemini-2.5-flash-token/data",
+         "vehicles/fire/gemini-2.5-flash-token/text",
+         "vehicles/fire/gliclass/data",
+         "vehicles/fire/gliclass/text",
+         "vehicles/fire/gpt-4.1/data",
+         "vehicles/fire/gpt-4.1-token/data",
+         "vehicles/fire/gpt-oss-120b/data",
+         "vehicles/fire/gpt-oss-120b-8shot/data",
+         "vehicles/fire/llama-3.1-405b-token/data",
+         "vehicles/fire/llama-3.1-405b-token/text",
+         "vehicles/fire/llama-4-maverick/data",
+         "vehicles/fire/llama-4-maverick-8shot/data",
+         "vehicles/fire/mistral-large-3/data",
+         "vehicles/fire/mistral-large-3/text",
+         "vehicles/fire/mistral-large-3-8shot/data",
+         "vehicles/fire/mistral-large-3-8shot/text",
+         "vehicles/fire/mistral-large-3-token/data",
+         "vehicles/fire/mistral-large-3-token/text",
+         "vehicles/fire/nli-bart/data",
+         "vehicles/fire/nli-bart/text",
+         "vehicles/fire/nli-deberta/data",
+         "vehicles/fire/nli-deberta/text",
+         "vehicles/fire/pplx-decider/data",
+         "vehicles/fire/pplx-decider/text",
+         "vehicles/fire/pplx-flash/data",
+         "vehicles/fire/pplx-flash/text",
+         "vehicles/injury/elephant-1/data",
+         "vehicles/injury/elephant-1/text",
+         "vehicles/injury/gemini-2.5-flash/data",
+         "vehicles/injury/gemini-2.5-flash-token/data",
+         "vehicles/injury/gemini-2.5-flash-token/text",
+         "vehicles/injury/gliclass/data",
+         "vehicles/injury/gliclass/text",
+         "vehicles/injury/gpt-4.1/data",
+         "vehicles/injury/gpt-4.1/text",
+         "vehicles/injury/gpt-4.1-token/data",
+         "vehicles/injury/gpt-4.1-token/text",
+         "vehicles/injury/gpt-oss-120b/data",
+         "vehicles/injury/gpt-oss-120b-8shot/data",
+         "vehicles/injury/llama-3.1-405b-token/data",
+         "vehicles/injury/llama-3.1-405b-token/text",
+         "vehicles/injury/llama-4-maverick/data",
+         "vehicles/injury/llama-4-maverick-8shot/data",
+         "vehicles/injury/mistral-large-3/data",
+         "vehicles/injury/mistral-large-3/text",
+         "vehicles/injury/mistral-large-3-8shot/data",
+         "vehicles/injury/mistral-large-3-8shot/text",
+         "vehicles/injury/mistral-large-3-token/data",
+         "vehicles/injury/mistral-large-3-token/text",
+         "vehicles/injury/nli-bart/data",
+         "vehicles/injury/nli-bart/text",
+         "vehicles/injury/nli-deberta/data",
+         "vehicles/injury/nli-deberta/text",
+         "vehicles/injury/pplx-decider/data",
+         "vehicles/injury/pplx-decider/text",
+         "vehicles/injury/pplx-flash/data",
+         "vehicles/injury/pplx-flash/text",
+         "vehicles/medical/elephant-1/data",
+         "vehicles/medical/elephant-1/text",
+         "vehicles/medical/pplx-decider/data",
+         "vehicles/medical/pplx-decider/text",
+         "vehicles/medical/pplx-flash/data",
+         "vehicles/medical/pplx-flash/text",
+         "vehicles/police/elephant-1/data",
+         "vehicles/police/elephant-1/text",
+         "vehicles/police/pplx-decider/data",
+         "vehicles/police/pplx-decider/text",
+         "vehicles/police/pplx-flash/data",
+         "vehicles/police/pplx-flash/text",
+         "vehicles/steering/elephant-1/data",
+         "vehicles/steering/pplx-decider/data",
+         "vehicles/steering/pplx-flash/data",
+         "vehicles/towed/elephant-1/data",
+         "vehicles/towed/elephant-1/text",
+         "vehicles/towed/gemini-2.5-flash/data",
+         "vehicles/towed/gemini-2.5-flash-token/data",
+         "vehicles/towed/gemini-2.5-flash-token/text",
+         "vehicles/towed/gliclass/data",
+         "vehicles/towed/gliclass/text",
+         "vehicles/towed/gpt-4.1/data",
+         "vehicles/towed/gpt-4.1-token/data",
+         "vehicles/towed/gpt-oss-120b/data",
+         "vehicles/towed/llama-3.1-405b-token/data",
+         "vehicles/towed/llama-3.1-405b-token/text",
+         "vehicles/towed/llama-4-maverick/data",
+         "vehicles/towed/llama-4-maverick-8shot/data",
+         "vehicles/towed/mistral-large-3/data",
+         "vehicles/towed/mistral-large-3-8shot/data",
+         "vehicles/towed/mistral-large-3-token/data",
+         "vehicles/towed/mistral-large-3-token/text",
+         "vehicles/towed/nli-bart/data",
+         "vehicles/towed/nli-bart/text",
+         "vehicles/towed/nli-deberta/data",
+         "vehicles/towed/nli-deberta/text",
+         "vehicles/towed/pplx-decider/data",
+         "vehicles/towed/pplx-decider/text",
+         "vehicles/towed/pplx-flash/data",
+         "vehicles/towed/pplx-flash/text",
+         "movies/positive/elephant-1/text",
+         "movies/positive/gliclass/data",
+         "movies/positive/gliclass/text",
+         "movies/positive/nli-bart/text",
+         "movies/positive/pplx-flash/text",
+         "products/negative/elephant-1/data",
+         "products/negative/elephant-1/text",
+         "products/negative/gemini-2.5-flash/data",
+         "products/negative/gemini-2.5-flash/text",
+         "products/negative/gemini-2.5-flash-token/data",
+         "products/negative/gemini-2.5-flash-token/text",
+         "products/negative/gliclass/data",
+         "products/negative/gliclass/text",
+         "products/negative/gpt-4.1/text",
+         "products/negative/gpt-4.1-token/data",
+         "products/negative/gpt-4.1-token/text",
+         "products/negative/gpt-oss-120b/data",
+         "products/negative/llama-3.1-405b-token/data",
+         "products/negative/llama-3.1-405b-token/text",
+         "products/negative/nli-bart/data",
+         "products/negative/nli-bart/text",
+         "products/negative/nli-deberta/data",
+         "products/negative/nli-deberta/text",
+         "products/negative/pplx-flash/data",
+         "products/negative/pplx-flash/text"
+        ],
+        "passes": false
+       },
+       "passes": false
+      }
+     },
+     "valid": false,
+     "kept": 0.6464021677137839
+    }
+   },
+   "pg_kept": 0.24897691740834876,
+   "decision": "PG passes: nothing to build"
+  },
+  "counts": {
+   "PG": {
+    "selection": {
+     "mean_coverage": 0.9569293680297397,
+     "significantly_below": [
+      "vehicles/brakes/elephant-1/data",
+      "vehicles/brakes/pplx-decider/data",
+      "vehicles/brakes/pplx-flash/data",
+      "vehicles/steering/elephant-1/data",
+      "vehicles/steering/pplx-decider/data",
+      "vehicles/towed/gliclass/text",
+      "vehicles/towed/llama-4-maverick/text",
+      "vehicles/towed/mistral-large-3-token/text",
+      "movies/positive/elephant-1/data",
+      "movies/positive/elephant-1/text",
+      "movies/positive/gemini-2.5-flash/data",
+      "movies/positive/gemini-2.5-flash-token/data",
+      "movies/positive/gliclass/data",
+      "movies/positive/gliclass/text",
+      "movies/positive/gpt-4.1/data",
+      "movies/positive/gpt-4.1/text",
+      "movies/positive/gpt-4.1-token/data",
+      "movies/positive/gpt-oss-120b/data",
+      "movies/positive/gpt-oss-120b/text",
+      "movies/positive/gpt-oss-120b-8shot/data",
+      "movies/positive/gpt-oss-120b-8shot/text",
+      "movies/positive/llama-3.1-405b-token/data",
+      "movies/positive/llama-4-maverick/data",
+      "movies/positive/llama-4-maverick-8shot/data",
+      "movies/positive/llama-4-maverick-8shot/text",
+      "movies/positive/mistral-large-3/data",
+      "movies/positive/mistral-large-3/text",
+      "movies/positive/mistral-large-3-8shot/data",
+      "movies/positive/mistral-large-3-8shot/text",
+      "movies/positive/mistral-large-3-token/data",
+      "movies/positive/mistral-large-3-token/text",
+      "movies/positive/nli-bart/data",
+      "movies/positive/nli-bart/text",
+      "movies/positive/nli-deberta/data",
+      "movies/positive/nli-deberta/text",
+      "movies/positive/pplx-decider/data",
+      "movies/positive/pplx-decider/text",
+      "movies/positive/pplx-flash/data"
+     ],
+     "passes": false
+    },
+    "confirmation": {
+     "mean_coverage": 0.9572490706319703,
+     "significantly_below": [
+      "vehicles/brakes/elephant-1/data",
+      "vehicles/brakes/pplx-decider/data",
+      "vehicles/brakes/pplx-flash/data",
+      "vehicles/steering/elephant-1/data",
+      "vehicles/steering/pplx-decider/data",
+      "vehicles/steering/pplx-flash/data",
+      "vehicles/towed/gliclass/text",
+      "vehicles/towed/llama-4-maverick/text",
+      "vehicles/towed/mistral-large-3/text",
+      "vehicles/towed/mistral-large-3-token/text",
+      "movies/positive/elephant-1/data",
+      "movies/positive/elephant-1/text",
+      "movies/positive/gemini-2.5-flash/data",
+      "movies/positive/gemini-2.5-flash/text",
+      "movies/positive/gemini-2.5-flash-token/data",
+      "movies/positive/gliclass/data",
+      "movies/positive/gliclass/text",
+      "movies/positive/gpt-4.1/text",
+      "movies/positive/gpt-4.1-token/data",
+      "movies/positive/gpt-oss-120b/data",
+      "movies/positive/gpt-oss-120b/text",
+      "movies/positive/gpt-oss-120b-8shot/data",
+      "movies/positive/llama-3.1-405b-token/data",
+      "movies/positive/llama-4-maverick/data",
+      "movies/positive/llama-4-maverick/text",
+      "movies/positive/llama-4-maverick-8shot/data",
+      "movies/positive/llama-4-maverick-8shot/text",
+      "movies/positive/mistral-large-3/data",
+      "movies/positive/mistral-large-3-8shot/data",
+      "movies/positive/nli-bart/data",
+      "movies/positive/nli-bart/text",
+      "movies/positive/nli-deberta/data",
+      "movies/positive/nli-deberta/text",
+      "movies/positive/pplx-decider/data",
+      "movies/positive/pplx-decider/text",
+      "movies/positive/pplx-flash/text"
+     ],
+     "passes": false
+    }
+   },
+   "pg_passes": false,
+   "arms": {
+    "CR": {
+     "tests": {
+      "selection": {
+       "mean_coverage": 0.9706914498141257,
+       "significantly_below": [
+        "vehicles/towed/gliclass/text",
+        "vehicles/towed/llama-4-maverick/text",
+        "vehicles/towed/mistral-large-3-token/data",
+        "vehicles/towed/mistral-large-3-token/text",
+        "vehicles/towed/nli-bart/data",
+        "products/negative/llama-4-maverick/data"
+       ],
+       "passes": false
+      },
+      "confirmation": {
+       "mean_coverage": 0.9707583643122667,
+       "significantly_below": [
+        "vehicles/steering/pplx-decider/data",
+        "vehicles/towed/gliclass/text",
+        "vehicles/towed/llama-4-maverick/text",
+        "vehicles/towed/mistral-large-3/text",
+        "vehicles/towed/mistral-large-3-8shot/data",
+        "vehicles/towed/mistral-large-3-token/data",
+        "vehicles/towed/mistral-large-3-token/text"
+       ],
+       "passes": false
+      }
+     },
+     "valid": false,
+     "width": 0.07647803935034161
+    }
+   },
+   "pg_width": 0.06854417357468234,
+   "decision": "examined, not built: CR is not valid"
+  }
+ },
+ "notes": {
+  "decidesql": {
+   "sources": {
+    "movies": {
+     "items": 9800,
+     "matched": 9800,
+     "no review": 0,
+     "text differs": 0
+    },
+    "products": {
+     "items": 9460,
+     "matched": 9458,
+     "labels disagree": 2,
+     "no review": 0
+    }
+   },
+   "refused": {
+    "vehicles": 182,
+    "movies": 55,
+    "products": 74
+   },
+   "unlabelled": {
+    "vehicles/data": 0,
+    "vehicles/text": 0,
+    "movies/data": 0,
+    "movies/text": 0,
+    "products/data": 68,
+    "products/text": 0
+   }
+  },
+  "clusters": {
+   "vehicles": {},
+   "movies": {
+    "items": 9800,
+    "matched": 9800
+   },
+   "products": {
+    "items": 9460,
+    "no line": 0,
+    "several products": 76
+   }
+  },
+  "clusters_per_cell": {
+   "vehicles": [
+    300
+   ],
+   "movies": [
+    499,
+    500
+   ],
+   "products": [
+    1250
+   ]
+  }
+ },
+ "tables": {
+  "primary/selection": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.0018066914498141263,
+     "recall_miss": 0.004342007434944238,
+     "accept_claims": 0.21866914498141266,
+     "kept": 0.2491026827550984,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9569293680297397,
+     "width": 0.06851663488121475
+    },
+    "PG/table": {
+     "precision_miss": 0.0010929368029739775,
+     "recall_miss": 0.0029814126394052047,
+     "accept_claims": 0.21866914498141266,
+     "kept": 0.2485251500628415,
+     "coverage": 0.9804163568773233,
+     "width": 0.06795503463389331
+    },
+    "PG/new": {
+     "precision_miss": 0.002669144981412639,
+     "recall_miss": 0.006037174721189592,
+     "accept_claims": 0.21866914498141266,
+     "kept": 0.2493188628736839
+    },
+    "DE/grown": {
+     "precision_miss": 0.0012342007434944238,
+     "recall_miss": 0.003412639405204461,
+     "accept_claims": 0.21513011152416356,
+     "kept": 0.24002169832298406,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.0007955390334572491,
+     "recall_miss": 0.0023568773234200744,
+     "accept_claims": 0.21513011152416356,
+     "kept": 0.23973958528045092
+    },
+    "DE/new": {
+     "precision_miss": 0.001895910780669145,
+     "recall_miss": 0.004743494423791822,
+     "accept_claims": 0.21513011152416356,
+     "kept": 0.2401288530097046
+    },
+    "CB/grown": {
+     "precision_miss": 0.0031821561338289963,
+     "recall_miss": 0.1668550185873606,
+     "accept_claims": 0.23434944237918215,
+     "kept": 0.6459671141484257,
+     "recall_claims_few_yes": 0.5580966542750929
+    },
+    "CB/table": {
+     "precision_miss": 0.002438661710037175,
+     "recall_miss": 0.1462527881040892,
+     "accept_claims": 0.23434944237918215,
+     "kept": 0.6445718340825415
+    },
+    "CB/new": {
+     "precision_miss": 0.004379182156133829,
+     "recall_miss": 0.17275836431226765,
+     "accept_claims": 0.23434944237918215,
+     "kept": 0.6464857049498787
+    },
+    "CR/grown": {
+     "coverage": 0.9706914498141257,
+     "width": 0.07642286492574682
+    }
+   },
+   "by_domain": {
+    "vehicles": {
+     "PG/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0005454545454545455,
+      "accept_claims": 0.0,
+      "kept": 0.013133895507064843,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9769575757575758,
+      "width": 0.0655181497236158
+     },
+     "PG/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.00024242424242424242,
+      "accept_claims": 0.0,
+      "kept": 0.01198327604473642,
+      "coverage": 0.9888484848484849,
+      "width": 0.06255606607617746
+     },
+     "PG/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0009090909090909091,
+      "accept_claims": 0.0,
+      "kept": 0.013559729471371434
+     },
+     "DE/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0002787878787878788,
+      "accept_claims": 0.0,
+      "kept": 0.006779654817317991,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 6.0606060606060605e-05,
+      "accept_claims": 0.0,
+      "kept": 0.006089627187119772
+     },
+     "DE/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0004363636363636363,
+      "accept_claims": 0.0,
+      "kept": 0.007035021741901644
+     },
+     "CB/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.2469212121212121,
+      "accept_claims": 0.0,
+      "kept": 0.5413649489420546,
+      "recall_claims_few_yes": 0.7617454545454546
+     },
+     "CB/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.21713939393939397,
+      "accept_claims": 0.0,
+      "kept": 0.5388673246808671
+     },
+     "CB/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.25310303030303033,
+      "accept_claims": 0.0,
+      "kept": 0.5422876338515565
+     },
+     "CR/grown": {
+      "coverage": 0.9760969696969696,
+      "width": 0.06705662372999552
+     }
+    },
+    "movies": {
+     "PG/grown": {
+      "precision_miss": 0.009722222222222222,
+      "recall_miss": 0.021055555555555557,
+      "accept_claims": 0.7188888888888889,
+      "kept": 0.7269468517125196,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.8837777777777778,
+      "width": 0.0879621197402456
+     },
+     "PG/table": {
+      "precision_miss": 0.005055555555555555,
+      "recall_miss": 0.013888888888888888,
+      "accept_claims": 0.7188888888888889,
+      "kept": 0.7291639219824954,
+      "coverage": 0.9647777777777777,
+      "width": 0.09148975812656389
+     },
+     "PG/new": {
+      "precision_miss": 0.01572222222222222,
+      "recall_miss": 0.030944444444444448,
+      "accept_claims": 0.7188888888888889,
+      "kept": 0.7261833523618538
+     },
+     "DE/grown": {
+      "precision_miss": 0.006055555555555555,
+      "recall_miss": 0.01594444444444444,
+      "accept_claims": 0.6928333333333333,
+      "kept": 0.6965874694793961,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.003277777777777778,
+      "recall_miss": 0.0105,
+      "accept_claims": 0.6928333333333333,
+      "kept": 0.6989441877855593
+     },
+     "DE/new": {
+      "precision_miss": 0.010611111111111111,
+      "recall_miss": 0.024166666666666666,
+      "accept_claims": 0.6928333333333333,
+      "kept": 0.6957759472964695
+     },
+     "CB/grown": {
+      "precision_miss": 0.016166666666666666,
+      "recall_miss": 0.038111111111111116,
+      "accept_claims": 0.8141666666666666,
+      "kept": 0.7848617430277913,
+      "recall_claims_few_yes": 0.0
+     },
+     "CB/table": {
+      "precision_miss": 0.0115,
+      "recall_miss": 0.03205555555555555,
+      "accept_claims": 0.8141666666666666,
+      "kept": 0.7862572467885371
+     },
+     "CB/new": {
+      "precision_miss": 0.024277777777777777,
+      "recall_miss": 0.050222222222222224,
+      "accept_claims": 0.8141666666666666,
+      "kept": 0.7843809450189217
+     },
+     "CR/grown": {
+      "coverage": 0.9861666666666667,
+      "width": 0.1390300026102408
+     }
+    },
+    "products": {
+     "PG/grown": {
+      "precision_miss": 0.002,
+      "recall_miss": 0.004705882352941177,
+      "accept_claims": 0.48444117647058826,
+      "kept": 0.5686976800118391,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9470588235294116,
+      "width": 0.06549770247060761
+     },
+     "PG/table": {
+      "precision_miss": 0.0016470588235294118,
+      "recall_miss": 0.0038529411764705885,
+      "accept_claims": 0.48444117647058826,
+      "kept": 0.5680312298257797,
+      "coverage": 0.9682352941176471,
+      "width": 0.06859591354987822
+     },
+     "PG/new": {
+      "precision_miss": 0.002235294117647059,
+      "recall_miss": 0.005294117647058823,
+      "accept_claims": 0.48444117647058826,
+      "kept": 0.5689237950767345
+     },
+     "DE/grown": {
+      "precision_miss": 0.0016764705882352942,
+      "recall_miss": 0.00438235294117647,
+      "accept_claims": 0.48423529411764704,
+      "kept": 0.5642653662171615,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.001411764705882353,
+      "recall_miss": 0.0036176470588235293,
+      "accept_claims": 0.48423529411764704,
+      "kept": 0.5635760175630353
+     },
+     "DE/new": {
+      "precision_miss": 0.0018823529411764706,
+      "recall_miss": 0.004911764705882353,
+      "accept_claims": 0.48423529411764704,
+      "kept": 0.5644992466106452
+     },
+     "CB/grown": {
+      "precision_miss": 0.004029411764705883,
+      "recall_miss": 0.04073529411764706,
+      "accept_claims": 0.49602941176470583,
+      "kept": 0.8262487409042208,
+      "recall_claims_few_yes": 0.3594117647058823
+     },
+     "CB/table": {
+      "precision_miss": 0.0035588235294117644,
+      "recall_miss": 0.03470588235294118,
+      "accept_claims": 0.49602941176470583,
+      "kept": 0.8260507928157829
+     },
+     "CB/new": {
+      "precision_miss": 0.004470588235294118,
+      "recall_miss": 0.042676470588235295,
+      "accept_claims": 0.49602941176470583,
+      "kept": 0.826315897431314
+     },
+     "CR/grown": {
+      "coverage": 0.9493823529411763,
+      "width": 0.06600481846482321
+     }
+    }
+   }
+  },
+  "primary/confirmation": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.0020446096654275093,
+     "recall_miss": 0.004513011152416356,
+     "accept_claims": 0.21953903345724907,
+     "kept": 0.24885115206159916,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9572490706319703,
+     "width": 0.06857171226814991
+    },
+    "PG/table": {
+     "precision_miss": 0.0011524163568773233,
+     "recall_miss": 0.003026022304832714,
+     "accept_claims": 0.21953903345724907,
+     "kept": 0.2483417894057012,
+     "coverage": 0.9804535315985131,
+     "width": 0.06800542646058662
+    },
+    "PG/new": {
+     "precision_miss": 0.002817843866171004,
+     "recall_miss": 0.00571003717472119,
+     "accept_claims": 0.21953903345724907,
+     "kept": 0.24904235990991197
+    },
+    "DE/grown": {
+     "precision_miss": 0.0013011152416356876,
+     "recall_miss": 0.003301115241635688,
+     "accept_claims": 0.21572490706319702,
+     "kept": 0.23927127255417327,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.0008178438661710037,
+     "recall_miss": 0.0023197026022304832,
+     "accept_claims": 0.21572490706319702,
+     "kept": 0.23905340106718861
+    },
+    "DE/new": {
+     "precision_miss": 0.0017695167286245353,
+     "recall_miss": 0.004327137546468401,
+     "accept_claims": 0.21572490706319702,
+     "kept": 0.23935490778694832
+    },
+    "CB/grown": {
+     "precision_miss": 0.003486988847583643,
+     "recall_miss": 0.1669814126394052,
+     "accept_claims": 0.23528624535315987,
+     "kept": 0.6468372212791422,
+     "recall_claims_few_yes": 0.5594944237918216
+    },
+    "CB/table": {
+     "precision_miss": 0.00254275092936803,
+     "recall_miss": 0.14679553903345724,
+     "accept_claims": 0.23528624535315987,
+     "kept": 0.6451690254523683
+    },
+    "CB/new": {
+     "precision_miss": 0.0045576208178438665,
+     "recall_miss": 0.17202973977695168,
+     "accept_claims": 0.23528624535315987,
+     "kept": 0.6474571478020869
+    },
+    "CR/grown": {
+     "coverage": 0.9707583643122667,
+     "width": 0.07653321377493641
+    }
+   },
+   "by_domain": {
+    "vehicles": {
+     "PG/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0007272727272727272,
+      "accept_claims": 0.0,
+      "kept": 0.012890401311394966,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.977030303030303,
+      "width": 0.06559874776480024
+     },
+     "PG/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0002909090909090909,
+      "accept_claims": 0.0,
+      "kept": 0.011843441532580526,
+      "coverage": 0.989139393939394,
+      "width": 0.0626330592495439
+     },
+     "PG/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.001006060606060606,
+      "accept_claims": 0.0,
+      "kept": 0.013277859759704577
+     },
+     "DE/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.00030303030303030303,
+      "accept_claims": 0.0,
+      "kept": 0.006321590561058124,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.00012121212121212121,
+      "accept_claims": 0.0,
+      "kept": 0.005727405430951396
+     },
+     "DE/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0004727272727272727,
+      "accept_claims": 0.0,
+      "kept": 0.006541469261005842
+     },
+     "CB/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.2468969696969697,
+      "accept_claims": 0.0,
+      "kept": 0.5421126264569937,
+      "recall_claims_few_yes": 0.763539393939394
+     },
+     "CB/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.2180121212121212,
+      "accept_claims": 0.0,
+      "kept": 0.5392083197592863
+     },
+     "CB/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.25263030303030304,
+      "accept_claims": 0.0,
+      "kept": 0.5431872013764288
+     },
+     "CR/grown": {
+      "coverage": 0.9759999999999996,
+      "width": 0.06715840425710347
+     }
+    },
+    "movies": {
+     "PG/grown": {
+      "precision_miss": 0.011111111111111112,
+      "recall_miss": 0.02188888888888889,
+      "accept_claims": 0.7258333333333333,
+      "kept": 0.7304464500992196,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.8872777777777778,
+      "width": 0.0879636168275219
+     },
+     "PG/table": {
+      "precision_miss": 0.005611111111111112,
+      "recall_miss": 0.0145,
+      "accept_claims": 0.7258333333333333,
+      "kept": 0.7325270482868218,
+      "coverage": 0.9664999999999999,
+      "width": 0.09149169680292189
+     },
+     "PG/new": {
+      "precision_miss": 0.016444444444444442,
+      "recall_miss": 0.02938888888888889,
+      "accept_claims": 0.7258333333333333,
+      "kept": 0.7297301277095882
+     },
+     "DE/grown": {
+      "precision_miss": 0.006222222222222223,
+      "recall_miss": 0.015555555555555557,
+      "accept_claims": 0.6975,
+      "kept": 0.6990089968175837,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0035555555555555557,
+      "recall_miss": 0.010666666666666666,
+      "accept_claims": 0.6975,
+      "kept": 0.7012553710607926
+     },
+     "DE/new": {
+      "precision_miss": 0.0095,
+      "recall_miss": 0.02238888888888889,
+      "accept_claims": 0.6975,
+      "kept": 0.6982356057297888
+     },
+     "CB/grown": {
+      "precision_miss": 0.018666666666666668,
+      "recall_miss": 0.03861111111111111,
+      "accept_claims": 0.8209444444444444,
+      "kept": 0.7872655873978296,
+      "recall_claims_few_yes": 0.0
+     },
+     "CB/table": {
+      "precision_miss": 0.012444444444444445,
+      "recall_miss": 0.03233333333333333,
+      "accept_claims": 0.8209444444444444,
+      "kept": 0.7884466432119173
+     },
+     "CB/new": {
+      "precision_miss": 0.02611111111111111,
+      "recall_miss": 0.04794444444444444,
+      "accept_claims": 0.8209444444444444,
+      "kept": 0.7868590520134062
+     },
+     "CR/grown": {
+      "coverage": 0.9861666666666663,
+      "width": 0.13919165769788555
+     }
+    },
+    "products": {
+     "PG/grown": {
+      "precision_miss": 0.0022058823529411764,
+      "recall_miss": 0.0045,
+      "accept_claims": 0.4842058823529412,
+      "kept": 0.5664407571267368,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9462941176470588,
+      "width": 0.06551922078161028
+     },
+     "PG/table": {
+      "precision_miss": 0.001588235294117647,
+      "recall_miss": 0.003588235294117647,
+      "accept_claims": 0.4842058823529412,
+      "kept": 0.5658647023372391,
+      "coverage": 0.9667647058823529,
+      "width": 0.0686074096590863
+     },
+     "PG/new": {
+      "precision_miss": 0.0024411764705882352,
+      "recall_miss": 0.004588235294117647,
+      "accept_claims": 0.4842058823529412,
+      "kept": 0.5666362258510277
+     },
+     "DE/grown": {
+      "precision_miss": 0.0018529411764705882,
+      "recall_miss": 0.004088235294117648,
+      "accept_claims": 0.48411764705882354,
+      "kept": 0.5611262645450737,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0013529411764705882,
+      "recall_miss": 0.003235294117647059,
+      "accept_claims": 0.48411764705882354,
+      "kept": 0.5605169063643856
+     },
+     "DE/new": {
+      "precision_miss": 0.0019705882352941176,
+      "recall_miss": 0.00411764705882353,
+      "accept_claims": 0.48411764705882354,
+      "kept": 0.5613330288286873
+     },
+     "CB/grown": {
+      "precision_miss": 0.003911764705882353,
+      "recall_miss": 0.041029411764705884,
+      "accept_claims": 0.4961470588235294,
+      "kept": 0.8266039413582857,
+      "recall_claims_few_yes": 0.36058823529411765
+     },
+     "CB/table": {
+      "precision_miss": 0.0034705882352941177,
+      "recall_miss": 0.03458823529411764,
+      "accept_claims": 0.4961470588235294,
+      "kept": 0.82642670486435
+     },
+     "CB/new": {
+      "precision_miss": 0.0042058823529411765,
+      "recall_miss": 0.04214705882352941,
+      "accept_claims": 0.4961470588235294,
+      "kept": 0.8266640979289412
+     },
+     "CR/grown": {
+      "coverage": 0.9498823529411771,
+      "width": 0.0661087959692931
+     }
+    }
+   }
+  },
+  "half/selection": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.001271375464684015,
+     "recall_miss": 0.0037100371747211896,
+     "accept_claims": 0.2201263940520446,
+     "kept": 0.24521923589465722,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9668475836431226,
+     "width": 0.06864740706779202
+    },
+    "PG/table": {
+     "precision_miss": 0.0010780669144981412,
+     "recall_miss": 0.003353159851301115,
+     "accept_claims": 0.2201263940520446,
+     "kept": 0.24517503432766138,
+     "coverage": 0.9757769516728624,
+     "width": 0.06830574596945538
+    },
+    "PG/new": {
+     "precision_miss": 0.0024609665427509295,
+     "recall_miss": 0.005539033457249071,
+     "accept_claims": 0.2201263940520446,
+     "kept": 0.2452707327023055
+    },
+    "DE/grown": {
+     "precision_miss": 0.0010483271375464685,
+     "recall_miss": 0.0031821561338289963,
+     "accept_claims": 0.21733085501858737,
+     "kept": 0.24010977761781946,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.000862453531598513,
+     "recall_miss": 0.002825278810408922,
+     "accept_claims": 0.21733085501858737,
+     "kept": 0.24011358595352475
+    },
+    "DE/new": {
+     "precision_miss": 0.0019405204460966542,
+     "recall_miss": 0.004758364312267658,
+     "accept_claims": 0.21733085501858737,
+     "kept": 0.24010926937179414
+    },
+    "CB/grown": {
+     "precision_miss": 0.0029739776951672866,
+     "recall_miss": 0.17401486988847584,
+     "accept_claims": 0.23701115241635687,
+     "kept": 0.6587986696568554,
+     "recall_claims_few_yes": 0.5786914498141265
+    },
+    "CB/table": {
+     "precision_miss": 0.0028104089219330853,
+     "recall_miss": 0.16584386617100372,
+     "accept_claims": 0.23701115241635687,
+     "kept": 0.6588347893390598
+    },
+    "CB/new": {
+     "precision_miss": 0.004869888475836431,
+     "recall_miss": 0.18030483271375466,
+     "accept_claims": 0.23701115241635687,
+     "kept": 0.6587624134401733
+    },
+    "CR/grown": {
+     "coverage": 0.977100371747211,
+     "width": 0.07655350990588512
+    }
+   },
+   "by_domain": {
+    "vehicles": {
+     "PG/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0002787878787878788,
+      "accept_claims": 0.0,
+      "kept": 0.006503398170128682,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9828363636363637,
+      "width": 0.06576728303140213
+     },
+     "PG/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.00019393939393939395,
+      "accept_claims": 0.0,
+      "kept": 0.006324132175708741,
+      "coverage": 0.9881575757575757,
+      "width": 0.06450058507682054
+     },
+     "PG/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0003636363636363636,
+      "accept_claims": 0.0,
+      "kept": 0.006698116056489164
+     },
+     "DE/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 8.484848484848485e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0034568342506998656,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 6.0606060606060605e-05,
+      "accept_claims": 0.0,
+      "kept": 0.003351575091758231
+     },
+     "DE/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 9.696969696969698e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0035711265491446638
+     },
+     "CB/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.25801212121212125,
+      "accept_claims": 0.0,
+      "kept": 0.55904886089333,
+      "recall_claims_few_yes": 0.7947030303030304
+     },
+     "CB/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.2458909090909091,
+      "accept_claims": 0.0,
+      "kept": 0.5590331775765329
+     },
+     "CB/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.26435151515151517,
+      "accept_claims": 0.0,
+      "kept": 0.5590664642299942
+     },
+     "CR/grown": {
+      "coverage": 0.9837212121212116,
+      "width": 0.06764640924767439
+     }
+    },
+    "movies": {
+     "PG/grown": {
+      "precision_miss": 0.0065,
+      "recall_miss": 0.017666666666666667,
+      "accept_claims": 0.7318333333333333,
+      "kept": 0.7330408203110333,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9273888888888889,
+      "width": 0.0880289674939764
+     },
+     "PG/table": {
+      "precision_miss": 0.005222222222222222,
+      "recall_miss": 0.01611111111111111,
+      "accept_claims": 0.7318333333333333,
+      "kept": 0.7339062993208314,
+      "coverage": 0.9541111111111111,
+      "width": 0.08924580957909743
+     },
+     "PG/new": {
+      "precision_miss": 0.0145,
+      "recall_miss": 0.030166666666666668,
+      "accept_claims": 0.7318333333333333,
+      "kept": 0.732154019684512
+     },
+     "DE/grown": {
+      "precision_miss": 0.005222222222222222,
+      "recall_miss": 0.014888888888888889,
+      "accept_claims": 0.7111666666666667,
+      "kept": 0.7119833460612299,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.003888888888888889,
+      "recall_miss": 0.012833333333333334,
+      "accept_claims": 0.7111666666666667,
+      "kept": 0.7128655396329969
+     },
+     "DE/new": {
+      "precision_miss": 0.011166666666666667,
+      "recall_miss": 0.025722222222222223,
+      "accept_claims": 0.7111666666666667,
+      "kept": 0.7110794387048551
+     },
+     "CB/grown": {
+      "precision_miss": 0.015555555555555557,
+      "recall_miss": 0.035666666666666666,
+      "accept_claims": 0.8332777777777778,
+      "kept": 0.7975025004622783,
+      "recall_claims_few_yes": 0.0
+     },
+     "CB/table": {
+      "precision_miss": 0.014666666666666668,
+      "recall_miss": 0.034833333333333334,
+      "accept_claims": 0.8332777777777778,
+      "kept": 0.7979522775081851
+     },
+     "CB/new": {
+      "precision_miss": 0.028166666666666666,
+      "recall_miss": 0.051111111111111114,
+      "accept_claims": 0.8332777777777778,
+      "kept": 0.797041558516013
+     },
+     "CR/grown": {
+      "coverage": 0.9916666666666666,
+      "width": 0.1369525006173412
+     }
+    },
+    "products": {
+     "PG/grown": {
+      "precision_miss": 0.001588235294117647,
+      "recall_miss": 0.004647058823529412,
+      "accept_claims": 0.4833529411764706,
+      "kept": 0.5661977092116817,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9489411764705881,
+      "width": 0.06537511722458166
+     },
+     "PG/table": {
+      "precision_miss": 0.0015,
+      "recall_miss": 0.004264705882352941,
+      "accept_claims": 0.4833529411764706,
+      "kept": 0.5659996419058682,
+      "coverage": 0.9572058823529412,
+      "width": 0.06645294093030302
+     },
+     "PG/new": {
+      "precision_miss": 0.002058823529411765,
+      "recall_miss": 0.005058823529411765,
+      "accept_claims": 0.4833529411764706,
+      "kept": 0.5663984299846624
+     },
+     "DE/grown": {
+      "precision_miss": 0.0013823529411764706,
+      "recall_miss": 0.0045,
+      "accept_claims": 0.48323529411764704,
+      "kept": 0.56452576572976,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0013529411764705882,
+      "recall_miss": 0.0042352941176470585,
+      "accept_claims": 0.48323529411764704,
+      "kept": 0.5643291956554436
+     },
+     "DE/new": {
+      "precision_miss": 0.001764705882352941,
+      "recall_miss": 0.004970588235294118,
+      "accept_claims": 0.48323529411764704,
+      "kept": 0.5647249674563082
+     },
+     "CB/grown": {
+      "precision_miss": 0.003529411764705882,
+      "recall_miss": 0.04344117647058824,
+      "accept_claims": 0.4964411764705883,
+      "kept": 0.8274072069654801,
+      "recall_claims_few_yes": 0.3609117647058823
+     },
+     "CB/table": {
+      "precision_miss": 0.0033529411764705885,
+      "recall_miss": 0.04097058823529412,
+      "accept_claims": 0.4964411764705883,
+      "kept": 0.8273500300262426
+     },
+     "CB/new": {
+      "precision_miss": 0.004352941176470588,
+      "recall_miss": 0.04476470588235294,
+      "accept_claims": 0.4964411764705883,
+      "kept": 0.8274650957482513
+     },
+     "CR/grown": {
+      "coverage": 0.953323529411765,
+      "width": 0.06619039142047833
+     }
+    }
+   }
+  },
+  "date/selection": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.0008698884758364313,
+     "recall_miss": 0.0030929368029739774,
+     "accept_claims": 0.206364312267658,
+     "kept": 0.22398120498303337,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9308773234200743,
+     "width": 0.06919011919490842
+    },
+    "PG/table": {
+     "precision_miss": 0.0010780669144981412,
+     "recall_miss": 0.003144981412639405,
+     "accept_claims": 0.206364312267658,
+     "kept": 0.22759766996856792,
+     "coverage": 0.9805055762081784,
+     "width": 0.06840156433129836
+    },
+    "PG/new": {
+     "precision_miss": 0.0009144981412639405,
+     "recall_miss": 0.00324907063197026,
+     "accept_claims": 0.206364312267658,
+     "kept": 0.22277569081896512
+    },
+    "DE/grown": {
+     "precision_miss": 0.0006988847583643123,
+     "recall_miss": 0.002475836431226766,
+     "accept_claims": 0.20332342007434945,
+     "kept": 0.2192709535866158,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.000862453531598513,
+     "recall_miss": 0.002654275092936803,
+     "accept_claims": 0.20332342007434945,
+     "kept": 0.22321005470094193
+    },
+    "DE/new": {
+     "precision_miss": 0.0007360594795539034,
+     "recall_miss": 0.0026096654275092933,
+     "accept_claims": 0.20332342007434945,
+     "kept": 0.21795789279408226
+    },
+    "CB/grown": {
+     "precision_miss": 0.002312267657992565,
+     "recall_miss": 0.15380669144981413,
+     "accept_claims": 0.22805947955390335,
+     "kept": 0.6422799846642683,
+     "recall_claims_few_yes": 0.6113308550185874
+    },
+    "CB/table": {
+     "precision_miss": 0.0031821561338289963,
+     "recall_miss": 0.1484163568773234,
+     "accept_claims": 0.22805947955390335,
+     "kept": 0.6426296066101749
+    },
+    "CB/new": {
+     "precision_miss": 0.0024014869888475837,
+     "recall_miss": 0.14862453531598513,
+     "accept_claims": 0.22805947955390335,
+     "kept": 0.6421633128663601
+    },
+    "CR/grown": {
+     "coverage": 0.9559851301115239,
+     "width": 0.07689827759037209
+    }
+   },
+   "by_domain": {
+    "vehicles": {
+     "PG/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 9.696969696969698e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0032682021285238448,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9721939393939394,
+      "width": 0.0673723021226807
+     },
+     "PG/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 9.696969696969698e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0029459663660736045,
+      "coverage": 0.9881333333333333,
+      "width": 0.06395667832608908
+     },
+     "PG/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 9.696969696969698e-05,
+      "accept_claims": 0.0,
+      "kept": 0.003375614049340591
+     },
+     "DE/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 1.2121212121212122e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0016044378097327158,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 1.2121212121212122e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0014332277195547973
+     },
+     "DE/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 1.2121212121212122e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0016615078397920222
+     },
+     "CB/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.22732121212121215,
+      "accept_claims": 0.0,
+      "kept": 0.5461530603279894,
+      "recall_claims_few_yes": 0.825769696969697
+     },
+     "CB/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.2166787878787879,
+      "accept_claims": 0.0,
+      "kept": 0.5403597170903544
+     },
+     "CB/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.21877575757575757,
+      "accept_claims": 0.0,
+      "kept": 0.5480840930518238
+     },
+     "CR/grown": {
+      "coverage": 0.963321212121212,
+      "width": 0.06885287084237045
+     }
+    },
+    "movies": {
+     "PG/grown": {
+      "precision_miss": 0.003944444444444445,
+      "recall_miss": 0.018833333333333334,
+      "accept_claims": 0.6315000000000001,
+      "kept": 0.6525978614942719,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.7188333333333333,
+      "width": 0.08562528346854319
+     },
+     "PG/table": {
+      "precision_miss": 0.005555555555555556,
+      "recall_miss": 0.017222222222222222,
+      "accept_claims": 0.6315000000000001,
+      "kept": 0.6800427889619078,
+      "coverage": 0.9693333333333334,
+      "width": 0.08986255876579505
+     },
+     "PG/new": {
+      "precision_miss": 0.0041111111111111105,
+      "recall_miss": 0.01983333333333333,
+      "accept_claims": 0.6315000000000001,
+      "kept": 0.6434494360442883
+     },
+     "DE/grown": {
+      "precision_miss": 0.003,
+      "recall_miss": 0.014722222222222223,
+      "accept_claims": 0.609,
+      "kept": 0.6282817730714023,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.004333333333333333,
+      "recall_miss": 0.014222222222222223,
+      "accept_claims": 0.609,
+      "kept": 0.6574957649059155
+     },
+     "DE/new": {
+      "precision_miss": 0.0031111111111111114,
+      "recall_miss": 0.015555555555555557,
+      "accept_claims": 0.609,
+      "kept": 0.6185436476369708
+     },
+     "CB/grown": {
+      "precision_miss": 0.011000000000000001,
+      "recall_miss": 0.04816666666666666,
+      "accept_claims": 0.7678333333333334,
+      "kept": 0.7404629798553102,
+      "recall_claims_few_yes": 0.0
+     },
+     "CB/table": {
+      "precision_miss": 0.017722222222222223,
+      "recall_miss": 0.04533333333333334,
+      "accept_claims": 0.7678333333333334,
+      "kept": 0.7604241169598092
+     },
+     "CB/new": {
+      "precision_miss": 0.011277777777777779,
+      "recall_miss": 0.049666666666666665,
+      "accept_claims": 0.7678333333333334,
+      "kept": 0.7338092048070095
+     },
+     "CR/grown": {
+      "coverage": 0.9445555555555553,
+      "width": 0.1357777133116556
+     }
+    },
+    "products": {
+     "PG/grown": {
+      "precision_miss": 0.0013529411764705882,
+      "recall_miss": 0.0020294117647058824,
+      "accept_claims": 0.4820294117647059,
+      "kept": 0.5326201143446434,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9428823529411765,
+      "width": 0.06490002953412495
+     },
+     "PG/table": {
+      "precision_miss": 0.0013235294117647058,
+      "recall_miss": 0.003088235294117647,
+      "accept_claims": 0.4820294117647059,
+      "kept": 0.5331786524781462,
+      "coverage": 0.9679117647058824,
+      "width": 0.06782524655508734
+     },
+     "PG/new": {
+      "precision_miss": 0.0014411764705882354,
+      "recall_miss": 0.0021176470588235297,
+      "accept_claims": 0.4820294117647059,
+      "kept": 0.5324338943318535
+     },
+     "DE/grown": {
+      "precision_miss": 0.0011764705882352942,
+      "recall_miss": 0.0019705882352941176,
+      "accept_claims": 0.4819117647058824,
+      "kept": 0.5308972124356364,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0011176470588235294,
+      "recall_miss": 0.0029411764705882353,
+      "accept_claims": 0.4819117647058824,
+      "kept": 0.5314290382972628
+     },
+     "DE/new": {
+      "precision_miss": 0.0012647058823529412,
+      "recall_miss": 0.002058823529411765,
+      "accept_claims": 0.4819117647058824,
+      "kept": 0.5307198978398749
+     },
+     "CB/grown": {
+      "precision_miss": 0.003323529411764706,
+      "recall_miss": 0.03135294117647059,
+      "accept_claims": 0.49567647058823533,
+      "kept": 0.82354990655557,
+      "recall_claims_few_yes": 0.41464705882352937
+     },
+     "CB/table": {
+      "precision_miss": 0.0032058823529411765,
+      "recall_miss": 0.03735294117647059,
+      "accept_claims": 0.49567647058823533,
+      "kept": 0.8284226859952271
+     },
+     "CB/new": {
+      "precision_miss": 0.003529411764705882,
+      "recall_miss": 0.030794117647058823,
+      "accept_claims": 0.49567647058823533,
+      "kept": 0.8219253593301118
+     },
+     "CR/grown": {
+      "coverage": 0.9442352941176475,
+      "width": 0.06524875446469634
+     }
+    }
+   }
+  },
+  "other:vehicles/make": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.00041212121212121214,
+     "accept_claims": 0.0,
+     "kept": 0.014710972547191007,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9734787878787878,
+     "width": 0.06521091514953817
+    },
+    "PG/table": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.0002666666666666666,
+     "accept_claims": 0.0,
+     "kept": 0.011865257265754941,
+     "coverage": 0.9884,
+     "width": 0.0629496957012415
+    },
+    "PG/new": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.0006545454545454545,
+     "accept_claims": 0.0,
+     "kept": 0.016124257527726747
+    },
+    "DE/grown": {
+     "precision_miss": 0.0,
+     "recall_miss": 1.2121212121212122e-05,
+     "accept_claims": 0.0,
+     "kept": 0.001980681347189036,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.0,
+     "recall_miss": 1.2121212121212122e-05,
+     "accept_claims": 0.0,
+     "kept": 0.0015299960361432258
+    },
+    "DE/new": {
+     "precision_miss": 0.0,
+     "recall_miss": 2.4242424242424244e-05,
+     "accept_claims": 0.0,
+     "kept": 0.002204933199451715
+    },
+    "CB/grown": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.21002424242424245,
+     "accept_claims": 0.0,
+     "kept": 0.4759542706750801,
+     "recall_claims_few_yes": 0.6686545454545455
+    },
+    "CB/table": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.19015757575757578,
+     "accept_claims": 0.0,
+     "kept": 0.4551574045195758
+    },
+    "CB/new": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.21604848484848488,
+     "accept_claims": 0.0,
+     "kept": 0.4862612838201763
+    },
+    "CR/grown": {
+     "coverage": 0.959321212121212,
+     "width": 0.06572880628899644
+    }
+   },
+   "by_domain": {
+    "vehicles": {
+     "PG/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.00041212121212121214,
+      "accept_claims": 0.0,
+      "kept": 0.014710972547191007,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9734787878787878,
+      "width": 0.06521091514953817
+     },
+     "PG/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0002666666666666666,
+      "accept_claims": 0.0,
+      "kept": 0.011865257265754941,
+      "coverage": 0.9884,
+      "width": 0.0629496957012415
+     },
+     "PG/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0006545454545454545,
+      "accept_claims": 0.0,
+      "kept": 0.016124257527726747
+     },
+     "DE/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 1.2121212121212122e-05,
+      "accept_claims": 0.0,
+      "kept": 0.001980681347189036,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 1.2121212121212122e-05,
+      "accept_claims": 0.0,
+      "kept": 0.0015299960361432258
+     },
+     "DE/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 2.4242424242424244e-05,
+      "accept_claims": 0.0,
+      "kept": 0.002204933199451715
+     },
+     "CB/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.21002424242424245,
+      "accept_claims": 0.0,
+      "kept": 0.4759542706750801,
+      "recall_claims_few_yes": 0.6686545454545455
+     },
+     "CB/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.19015757575757578,
+      "accept_claims": 0.0,
+      "kept": 0.4551574045195758
+     },
+     "CB/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.21604848484848488,
+      "accept_claims": 0.0,
+      "kept": 0.4862612838201763
+     },
+     "CR/grown": {
+      "coverage": 0.959321212121212,
+      "width": 0.06572880628899644
+     }
+    }
+   }
+  },
+  "other:vehicles/state": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.00012121212121212121,
+     "accept_claims": 0.0,
+     "kept": 0.004048997261871199,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9858303030303031,
+     "width": 0.06600421252943574
+    },
+    "PG/table": {
+     "precision_miss": 0.0,
+     "recall_miss": 3.6363636363636364e-05,
+     "accept_claims": 0.0,
+     "kept": 0.003978006253308478,
+     "coverage": 0.9880727272727273,
+     "width": 0.06323608180801644
+    },
+    "PG/new": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.0001575757575757576,
+     "accept_claims": 0.0,
+     "kept": 0.004075557020403959
+    },
+    "DE/grown": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.0,
+     "accept_claims": 0.0,
+     "kept": 0.000487686577237423,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.0,
+     "accept_claims": 0.0,
+     "kept": 0.0004780594979976645
+    },
+    "DE/new": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.0,
+     "accept_claims": 0.0,
+     "kept": 0.0004912801108585021
+    },
+    "CB/grown": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.25642424242424244,
+     "accept_claims": 0.0,
+     "kept": 0.5594649298594576,
+     "recall_claims_few_yes": 0.7975757575757575
+    },
+    "CB/table": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.22625454545454546,
+     "accept_claims": 0.0,
+     "kept": 0.5589449668939254
+    },
+    "CB/new": {
+     "precision_miss": 0.0,
+     "recall_miss": 0.2625090909090909,
+     "accept_claims": 0.0,
+     "kept": 0.5596590195022128
+    },
+    "CR/grown": {
+     "coverage": 0.9640969696969693,
+     "width": 0.06409351796260385
+    }
+   },
+   "by_domain": {
+    "vehicles": {
+     "PG/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.00012121212121212121,
+      "accept_claims": 0.0,
+      "kept": 0.004048997261871199,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9858303030303031,
+      "width": 0.06600421252943574
+     },
+     "PG/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 3.6363636363636364e-05,
+      "accept_claims": 0.0,
+      "kept": 0.003978006253308478,
+      "coverage": 0.9880727272727273,
+      "width": 0.06323608180801644
+     },
+     "PG/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0001575757575757576,
+      "accept_claims": 0.0,
+      "kept": 0.004075557020403959
+     },
+     "DE/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0,
+      "accept_claims": 0.0,
+      "kept": 0.000487686577237423,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0,
+      "accept_claims": 0.0,
+      "kept": 0.0004780594979976645
+     },
+     "DE/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.0,
+      "accept_claims": 0.0,
+      "kept": 0.0004912801108585021
+     },
+     "CB/grown": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.25642424242424244,
+      "accept_claims": 0.0,
+      "kept": 0.5594649298594576,
+      "recall_claims_few_yes": 0.7975757575757575
+     },
+     "CB/table": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.22625454545454546,
+      "accept_claims": 0.0,
+      "kept": 0.5589449668939254
+     },
+     "CB/new": {
+      "precision_miss": 0.0,
+      "recall_miss": 0.2625090909090909,
+      "accept_claims": 0.0,
+      "kept": 0.5596590195022128
+     },
+     "CR/grown": {
+      "coverage": 0.9640969696969693,
+      "width": 0.06409351796260385
+     }
+    }
+   }
+  },
+  "other:movies/critic": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.005388888888888889,
+     "recall_miss": 0.017,
+     "accept_claims": 0.7412777777777778,
+     "kept": 0.7367952021422804,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9502222222222222,
+     "width": 0.08805000757358826
+    },
+    "PG/table": {
+     "precision_miss": 0.004944444444444444,
+     "recall_miss": 0.013444444444444445,
+     "accept_claims": 0.7412777777777778,
+     "kept": 0.7365990664537624,
+     "coverage": 0.9658333333333332,
+     "width": 0.09180023213913525
+    },
+    "PG/new": {
+     "precision_miss": 0.006666666666666666,
+     "recall_miss": 0.019055555555555555,
+     "accept_claims": 0.7412777777777778,
+     "kept": 0.7368607748507263
+    },
+    "DE/grown": {
+     "precision_miss": 0.005166666666666667,
+     "recall_miss": 0.01661111111111111,
+     "accept_claims": 0.7346666666666667,
+     "kept": 0.7313965934954729,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.004833333333333333,
+     "recall_miss": 0.013444444444444445,
+     "accept_claims": 0.7346666666666667,
+     "kept": 0.7312026315182261
+    },
+    "DE/new": {
+     "precision_miss": 0.0064444444444444445,
+     "recall_miss": 0.018611111111111113,
+     "accept_claims": 0.7346666666666667,
+     "kept": 0.7314614387514181
+    },
+    "CB/grown": {
+     "precision_miss": 0.016,
+     "recall_miss": 0.034,
+     "accept_claims": 0.8456111111111111,
+     "kept": 0.8075717700207918,
+     "recall_claims_few_yes": 0.0
+    },
+    "CB/table": {
+     "precision_miss": 0.01633333333333333,
+     "recall_miss": 0.030888888888888893,
+     "accept_claims": 0.8456111111111111,
+     "kept": 0.8073746950230928
+    },
+    "CB/new": {
+     "precision_miss": 0.01922222222222222,
+     "recall_miss": 0.037500000000000006,
+     "accept_claims": 0.8456111111111111,
+     "kept": 0.8076376556771719
+    },
+    "CR/grown": {
+     "coverage": 0.952388888888889,
+     "width": 0.08925369628282205
+    }
+   },
+   "by_domain": {
+    "movies": {
+     "PG/grown": {
+      "precision_miss": 0.005388888888888889,
+      "recall_miss": 0.017,
+      "accept_claims": 0.7412777777777778,
+      "kept": 0.7367952021422804,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9502222222222222,
+      "width": 0.08805000757358826
+     },
+     "PG/table": {
+      "precision_miss": 0.004944444444444444,
+      "recall_miss": 0.013444444444444445,
+      "accept_claims": 0.7412777777777778,
+      "kept": 0.7365990664537624,
+      "coverage": 0.9658333333333332,
+      "width": 0.09180023213913525
+     },
+     "PG/new": {
+      "precision_miss": 0.006666666666666666,
+      "recall_miss": 0.019055555555555555,
+      "accept_claims": 0.7412777777777778,
+      "kept": 0.7368607748507263
+     },
+     "DE/grown": {
+      "precision_miss": 0.005166666666666667,
+      "recall_miss": 0.01661111111111111,
+      "accept_claims": 0.7346666666666667,
+      "kept": 0.7313965934954729,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.004833333333333333,
+      "recall_miss": 0.013444444444444445,
+      "accept_claims": 0.7346666666666667,
+      "kept": 0.7312026315182261
+     },
+     "DE/new": {
+      "precision_miss": 0.0064444444444444445,
+      "recall_miss": 0.018611111111111113,
+      "accept_claims": 0.7346666666666667,
+      "kept": 0.7314614387514181
+     },
+     "CB/grown": {
+      "precision_miss": 0.016,
+      "recall_miss": 0.034,
+      "accept_claims": 0.8456111111111111,
+      "kept": 0.8075717700207918,
+      "recall_claims_few_yes": 0.0
+     },
+     "CB/table": {
+      "precision_miss": 0.01633333333333333,
+      "recall_miss": 0.030888888888888893,
+      "accept_claims": 0.8456111111111111,
+      "kept": 0.8073746950230928
+     },
+     "CB/new": {
+      "precision_miss": 0.01922222222222222,
+      "recall_miss": 0.037500000000000006,
+      "accept_claims": 0.8456111111111111,
+      "kept": 0.8076376556771719
+     },
+     "CR/grown": {
+      "coverage": 0.952388888888889,
+      "width": 0.08925369628282205
+     }
+    }
+   }
+  },
+  "other:products/user": {
+   "table": {
+    "PG/grown": {
+     "precision_miss": 0.0014705882352941176,
+     "recall_miss": 0.0038529411764705885,
+     "accept_claims": 0.48461764705882354,
+     "kept": 0.5643448768332817,
+     "recall_claims_few_yes": 0.0,
+     "coverage": 0.9517058823529411,
+     "width": 0.06551376520883676
+    },
+    "PG/table": {
+     "precision_miss": 0.0013235294117647058,
+     "recall_miss": 0.0032647058823529413,
+     "accept_claims": 0.48461764705882354,
+     "kept": 0.5640789290909477,
+     "coverage": 0.9663529411764706,
+     "width": 0.06867189173982763
+    },
+    "PG/new": {
+     "precision_miss": 0.0018529411764705882,
+     "recall_miss": 0.0042352941176470585,
+     "accept_claims": 0.48461764705882354,
+     "kept": 0.5644335766933345
+    },
+    "DE/grown": {
+     "precision_miss": 0.0014705882352941176,
+     "recall_miss": 0.0038529411764705885,
+     "accept_claims": 0.48461764705882354,
+     "kept": 0.5641943624718687,
+     "recall_claims_few_yes": 0.0
+    },
+    "DE/table": {
+     "precision_miss": 0.0013235294117647058,
+     "recall_miss": 0.0032058823529411765,
+     "accept_claims": 0.48461764705882354,
+     "kept": 0.5639294785221047
+    },
+    "DE/new": {
+     "precision_miss": 0.0018529411764705882,
+     "recall_miss": 0.004205882352941177,
+     "accept_claims": 0.48461764705882354,
+     "kept": 0.5642827075622341
+    },
+    "CB/grown": {
+     "precision_miss": 0.0033529411764705885,
+     "recall_miss": 0.039088235294117646,
+     "accept_claims": 0.4960588235294118,
+     "kept": 0.8260411700882462,
+     "recall_claims_few_yes": 0.36564705882352944
+    },
+    "CB/table": {
+     "precision_miss": 0.003176470588235294,
+     "recall_miss": 0.0335,
+     "accept_claims": 0.4960588235294118,
+     "kept": 0.8258757502893614
+    },
+    "CB/new": {
+     "precision_miss": 0.0037941176470588237,
+     "recall_miss": 0.04079411764705882,
+     "accept_claims": 0.4960588235294118,
+     "kept": 0.8260963438878398
+    },
+    "CR/grown": {
+     "coverage": 0.9550882352941178,
+     "width": 0.06511893092542087
+    }
+   },
+   "by_domain": {
+    "products": {
+     "PG/grown": {
+      "precision_miss": 0.0014705882352941176,
+      "recall_miss": 0.0038529411764705885,
+      "accept_claims": 0.48461764705882354,
+      "kept": 0.5643448768332817,
+      "recall_claims_few_yes": 0.0,
+      "coverage": 0.9517058823529411,
+      "width": 0.06551376520883676
+     },
+     "PG/table": {
+      "precision_miss": 0.0013235294117647058,
+      "recall_miss": 0.0032647058823529413,
+      "accept_claims": 0.48461764705882354,
+      "kept": 0.5640789290909477,
+      "coverage": 0.9663529411764706,
+      "width": 0.06867189173982763
+     },
+     "PG/new": {
+      "precision_miss": 0.0018529411764705882,
+      "recall_miss": 0.0042352941176470585,
+      "accept_claims": 0.48461764705882354,
+      "kept": 0.5644335766933345
+     },
+     "DE/grown": {
+      "precision_miss": 0.0014705882352941176,
+      "recall_miss": 0.0038529411764705885,
+      "accept_claims": 0.48461764705882354,
+      "kept": 0.5641943624718687,
+      "recall_claims_few_yes": 0.0
+     },
+     "DE/table": {
+      "precision_miss": 0.0013235294117647058,
+      "recall_miss": 0.0032058823529411765,
+      "accept_claims": 0.48461764705882354,
+      "kept": 0.5639294785221047
+     },
+     "DE/new": {
+      "precision_miss": 0.0018529411764705882,
+      "recall_miss": 0.004205882352941177,
+      "accept_claims": 0.48461764705882354,
+      "kept": 0.5642827075622341
+     },
+     "CB/grown": {
+      "precision_miss": 0.0033529411764705885,
+      "recall_miss": 0.039088235294117646,
+      "accept_claims": 0.4960588235294118,
+      "kept": 0.8260411700882462,
+      "recall_claims_few_yes": 0.36564705882352944
+     },
+     "CB/table": {
+      "precision_miss": 0.003176470588235294,
+      "recall_miss": 0.0335,
+      "accept_claims": 0.4960588235294118,
+      "kept": 0.8258757502893614
+     },
+     "CB/new": {
+      "precision_miss": 0.0037941176470588237,
+      "recall_miss": 0.04079411764705882,
+      "accept_claims": 0.4960588235294118,
+      "kept": 0.8260963438878398
+     },
+     "CR/grown": {
+      "coverage": 0.9550882352941178,
+      "width": 0.06511893092542087
+     }
+    }
+   }
+  }
+ }
+}

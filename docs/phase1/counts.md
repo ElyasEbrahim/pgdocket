@@ -79,5 +79,6 @@ Each row reports:
   - #51's cell then held in 95.0 % of its draws (97.2 % on fresh ones).
   - The cost is width: 15 % on average on DecideSQL's cells and 4 % on these Kubernetes and CFPB answers, more for a model the labels show almost no error of.
   - See [rare answers](rare-answers.md#a-second-floor-disagreements-52).
+- **Labels drawn before the table grew by new clusters (#54).** When new customers, products or titles bring their own rows, labels drawn before cover only the old ones. On DecideSQL's decisions, after the table grew fourfold by new movies, intervals held in 88 % of draws, against 96.5 % before. Draw labels from the grown table again (with `--from-column`, the same seed and a larger `--sample` take the first rows of the same random order over every row). Thresholds held. See [new clusters](clusters.md).
 - **It counts judged rows only.** Rows still `pending` in the scope are reported, not estimated.
 - **A `--where` scope uses only the labels inside it,** so a narrow scope needs its own labels.

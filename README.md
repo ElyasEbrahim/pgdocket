@@ -80,6 +80,7 @@ On two years of Kubernetes issues, routing to 10 teams (SIGs) agreed with the hu
      - pgdocket's count intervals held in 96.8 % of draws, but fell to 91 % in one cell. A second floor added in #52 lifts that cell to 95 % (see 3 above).
      - The cost: with 200 random labels, pgdocket certified no threshold for questions answered yes on 13 % of rows or fewer, and it dismissed far fewer rows than a perfect threshold could ([details](docs/phase1/deciders.md)).
      - For those rare questions, `label --band` now draws the labels within the top band of the model's scores (#53). 200 of them certified a threshold in 42 % of draws, accepting 60 % of what any threshold could, with misses at 0.1 % ([details](docs/phase1/rare-thresholds.md)).
+     - When the table grew fourfold by new vehicles, movies or products after the labels were drawn (#54), the thresholds still held: 0.2 % and 0.4 % misses, no cell above 5 %. Counts fell significantly short in 36–38 cells, mostly movie reviews (88 % instead of 95 %). After such growth, draw labels again ([details](docs/phase1/clusters.md)).
 
 Architecture and SQL sketch: [REPORT.md §4](REPORT.md#4-the-recommended-project-docket). Decisions so far: [docs/adr/](docs/adr/).
 
