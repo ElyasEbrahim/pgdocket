@@ -4,13 +4,32 @@
 
 - Text sent: `title, body` · labels: `sig`
 - Backend `http://laya:8000/v1/systemone` · model `laya` · 1 row(s) per request
-- 500 labeled rows sampled from 2,550 in scope (table: 3,884 rows) · 2026-10-30T10:02:07+00:00 · docket 0.1.0a2 · re-analysed 2026-10-30T10:20:29+00:00 with docket 0.1.0a2 (no API calls)
+- 500 labeled rows sampled from 2,550 in scope (table: 3,884 rows) · 2026-10-30T10:02:07+00:00 · docket 0.1.0a2 · re-analysed 2026-12-11T12:57:07+00:00 with docket 0.1.0a2 (no API calls)
 
 ## Recommendations
 
 1. **Don't read the raw scores as probabilities.** Calibration error is 0.193; after a one-parameter calibrator fitted on these labels it is 0.179.
 2. **No threshold reaches 90.0 % precision with this many labels.** Even the 15.0 % of answers the model was surest of were right only 30.7 % of the time (at most 40.6 % at 95 % confidence), so more labels are unlikely to help: rephrase the question, or try another model or backend.
 3. **Judge one row per request.** Sending 20 rows per request changed 76.0 % of answers.
+
+## How many rows have each answer
+
+Of the 2,550 rows in scope, by your 500 labels (95 % intervals). The check judges only the labelled rows, so these come from the labels alone: the interval `pgdocket estimate` gives when every judged row is labelled. Once the ledger judges every row, `pgdocket estimate` narrows them with the model's answers.
+
+| answer | labelled | estimate | 95 % interval |
+| --- | ---: | ---: | ---: |
+| node | 167 | 852 | 746 – 957 |
+| api-machinery | 114 | 581 | 488 – 675 |
+| scheduling | 64 | 326 | 252 – 401 |
+| network | 43 | 219 | 157 – 282 |
+| storage | 34 | 173 | 117 – 230 |
+| apps | 23 | 117 | 70 – 164 |
+| auth | 17 | 87 | 46 – 127 |
+| cli | 15 | 76 | 38 – 115 |
+| testing | 9 | 46 | 12 – 103 (betting) |
+| instrumentation | 14 | 71 | 34 – 108 |
+
+(betting): fewer than 10 labelled rows with or without that answer, so the interval is by betting: valid at any number of labels, and wider.
 
 ## Agreement with your labels
 

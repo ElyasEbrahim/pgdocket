@@ -2,6 +2,8 @@
 
 *2026-12-03 · issue #51 · data: DecideSQL at commit `96aaac7` (Hassanzadeh, Vu & Subramanian, 2026, arXiv:2612.00962; its study, arXiv:2612.00949) · evidence: [results/decidesql](../../results/decidesql/report.md) · no model calls*
 
+*Update 2026-12-11 (#58):* a held-out decider (Jev on DecideSQL's texts and questions) and a third arm, DecideSQL given pgdocket's own labels, are in [a fair replay](fair-replay.md). pgdocket's guarantees held on the held-out decider; DecideSQL's rules still missed in 30–33 % of draws with the same labels.
+
 pgdocket's guarantees had been measured on one decision model (Jev) and two datasets. DecideSQL, a semantic query engine on DuckDB, ships **1.0 million recorded decisions from 18 deciders** on three domains:
 - **Deciders:** 3 decision models (pplx-decider, pplx-flash, elephant-1), 12 LLMs (8 open, 4 hosted), and 3 small NLI and zero-shot models.
 - **Domains:** vehicle complaints, movie reviews and product reviews.

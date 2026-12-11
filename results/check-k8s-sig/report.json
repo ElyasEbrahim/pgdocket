@@ -63,6 +63,8 @@
     "batch_size": 1,
     "repeat": 100,
     "batch_test": 100,
+    "steer": 0,
+    "untrusted": false,
     "precision_target": 0.9,
     "alpha": 0.05,
     "max_usd": 1.0,
@@ -598,7 +600,94 @@
     "seconds": 17.548314571380615
   },
   "reanalysed": {
-    "at": "2026-10-22T12:08:33+00:00",
+    "at": "2026-12-11T12:57:05+00:00",
     "docket_version": "0.1.0a2"
+  },
+  "counts": {
+    "rows_in_scope": 2550,
+    "labels": 500,
+    "level": 0.95,
+    "answers": [
+      {
+        "answer": "node",
+        "labelled": 167,
+        "estimate": 851.7,
+        "low": 746.1767042118545,
+        "high": 957.2232957881456,
+        "method": "usual"
+      },
+      {
+        "answer": "api-machinery",
+        "labelled": 114,
+        "estimate": 581.4,
+        "low": 487.53275475491847,
+        "high": 675.2672452450815,
+        "method": "usual"
+      },
+      {
+        "answer": "scheduling",
+        "labelled": 64,
+        "estimate": 326.40000000000003,
+        "low": 251.6517161219545,
+        "high": 401.1482838780455,
+        "method": "usual"
+      },
+      {
+        "answer": "network",
+        "labelled": 43,
+        "estimate": 219.29999999999998,
+        "low": 156.57216153286495,
+        "high": 282.02783846713504,
+        "method": "usual"
+      },
+      {
+        "answer": "storage",
+        "labelled": 34,
+        "estimate": 173.4,
+        "low": 117.07510231132615,
+        "high": 229.72489768867388,
+        "method": "usual"
+      },
+      {
+        "answer": "apps",
+        "labelled": 23,
+        "estimate": 117.3,
+        "low": 70.43041564254533,
+        "high": 164.16958435745465,
+        "method": "usual"
+      },
+      {
+        "answer": "auth",
+        "labelled": 17,
+        "estimate": 86.7,
+        "low": 46.15231903714375,
+        "high": 127.24768096285628,
+        "method": "usual"
+      },
+      {
+        "answer": "cli",
+        "labelled": 15,
+        "estimate": 76.5,
+        "low": 38.333310349614514,
+        "high": 114.66668965038549,
+        "method": "usual"
+      },
+      {
+        "answer": "testing",
+        "labelled": 9,
+        "estimate": 45.9,
+        "low": 11.999999999999998,
+        "high": 103.0,
+        "method": "betting"
+      },
+      {
+        "answer": "instrumentation",
+        "labelled": 14,
+        "estimate": 71.4,
+        "low": 34.489481402897844,
+        "high": 108.31051859710216,
+        "method": "usual"
+      }
+    ]
   }
 }

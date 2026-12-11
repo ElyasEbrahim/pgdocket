@@ -4,13 +4,21 @@
 
 - Text sent: `title, body` · labels: `kind` (yes = `feature`)
 - Backend `https://api.typesafe.ai/v1/systemone` · model `jev-1.13.0` · 1 row(s) per request
-- 500 labeled rows sampled from 3,014 in scope (table: 3,884 rows) · 2026-10-19T14:05:57+00:00 · docket 0.0.1 · re-analysed 2026-10-25T11:51:02+00:00 with docket 0.1.0a2 (no API calls)
+- 500 labeled rows sampled from 3,014 in scope (table: 3,884 rows) · 2026-10-19T14:05:57+00:00 · docket 0.0.1 · re-analysed 2026-12-11T12:57:05+00:00 with docket 0.1.0a2 (no API calls)
 
 ## Recommendations
 
 1. Raw scores are already reasonably calibrated here (error 0.037).
 2. **No threshold reaches 90.0 % precision with this many labels.** The highest target that can be guaranteed here is 85.0 %, for 15.2 % of rows, catching 65.7 % of the real yeses (see the table under Threshold). Otherwise: label more rows, or rephrase the question.
 3. **Judge one row per request.** Sending 20 rows per request changed 8.0 % of answers.
+
+## How many rows have each answer
+
+Of the 3,014 rows in scope, by your 500 labels (95 % intervals). The check judges only the labelled rows, so these come from the labels alone: the interval `pgdocket estimate` gives when every judged row is labelled. Once the ledger judges every row, `pgdocket estimate` narrows them with the model's answers.
+
+| answer | labelled | estimate | 95 % interval |
+| --- | ---: | ---: | ---: |
+| feature | 108 | 651 | 542 – 760 |
 
 ## Agreement with your labels
 

@@ -19,6 +19,7 @@ Eight pieces work today:
 - **calibration**: how far the model's confidence is from reality, before and after a one-parameter calibrator fitted on your labels;
 - **a threshold with a guarantee**: which answers you can accept automatically with precision ≥ your target at 95 % confidence, and a table of what each target allows;
 - **precision per answer** among the accepted rows, flagging any answer that is demonstrably below the target (the guarantee is for all accepted rows together);
+- **how many rows have each answer** among the rows in scope, each with its 95 % interval;
 - **consistency** (optional): how many answers change if you ask again, or send 20 rows per request;
 - **cost** for this check and projected for the whole table, at Jev's list price (a backend you run yourself has no API cost).
 
@@ -80,11 +81,15 @@ The threshold applies to the **model's own score**: the top probability for a ch
 
 It assumes the labeled sample is representative of the rows the threshold will be applied to. If the data drifts, run the check again; on a ledger, `pgdocket drift` watches for it.
 
+The share of rows a threshold accepts, and the precision the report observes, are measured on the labels that chose it. On Kubernetes routing, a cut fitted on half the labels accepted a median 79 % of the other half, against 90 % on all of them; the guaranteed precision held on the held-out half ([held out](../docs/phase1/held-out.md)). The calibration errors the report gives after calibrating are out of fold: each row's calibrated score comes from a fit that left it out.
+
+**How many rows have each answer.** The report gives each answer's count among the rows in scope, with its 95 % interval. The check judges only its labelled sample, so the interval comes from the labels alone, as `pgdocket estimate` gives it when every judged row is labelled: the usual interval with at least 10 labelled rows with and without the answer, and the betting interval below that. Once the ledger judges every row, `pgdocket estimate` narrows it with the model's answers.
+
 ## Example reports
 
 Real data, real model (jev-1.13.0), October 2026:
 
-- [Kubernetes issues → which SIG should handle it](../results/check-k8s-sig/report.md): 88.8 % agreement; 90 % of issues can be auto-routed with precision ≥ 90 % guaranteed (56 % at ≥ 95 %).
+- [Kubernetes issues → which SIG should handle it](../results/check-k8s-sig/report.md): 88.8 % agreement; with precision ≥ 90 % guaranteed, a cut fitted on 250 labels auto-routed a median 79 % of the other 250 issues, at 94 % precision (90 % on the 500 labels that chose the cut; [held out](../docs/phase1/held-out.md)). 56 % at ≥ 95 %.
 - [Kubernetes issues → is it a feature request?](../results/check-k8s-feature/report.md): AUROC 0.97; 80 % precision catches 82 % of feature requests.
 - [CFPB complaints → which financial product?](../results/check-cfpb-product/report.md): reproduces the Phase 0 benchmark (79.8 % vs 79.3 %).
 

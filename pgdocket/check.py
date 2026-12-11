@@ -154,6 +154,39 @@ def _floor(P):
     return Q / Q.sum(axis=1, keepdims=True)
 
 
+def counts_in_scope(cfg, labels, rows_in_scope, level=0.95):
+    """How many rows in scope truly have each answer, with the interval `pgdocket estimate` gives from these labels.
+
+    The check judges only its labelled sample, so the model's answers add nothing here: the interval is from the
+    labels alone. That is what `estimate` returns when every judged row is labelled: the usual (normal) interval with
+    at least MIN_EACH_SIDE labelled rows with and without the answer, and the betting interval below that, which
+    holds at any number of labels (labels drawn without replacement from the rows in scope, in the order drawn).
+    Assumes the labelled rows are a random sample of the rows in scope, as `check` draws them (#57's check 4)."""
+    from . import betting
+    from .estimate import MIN_EACH_SIDE, norm_ppf
+    names = option_names(cfg) if cfg.kind == "choice" else [cfg.positive]
+    n, N = len(labels), int(rows_in_scope)
+    if n < 2 or N < n:
+        return None
+    z = norm_ppf(0.5 + level / 2)
+    out = []
+    for name in names:
+        y = np.array([l == name for l in labels], float)
+        k = int(y.sum())
+        share = k / n
+        if n >= N:                                       # every row in scope labelled: the count is known
+            lo, hi, method = share, share, "exact"
+        elif min(k, n - k) >= MIN_EACH_SIDE:
+            se = float(np.sqrt(np.var(y, ddof=1) / n))
+            lo, hi, method = max(0.0, share - z * se), min(1.0, share + z * se), "usual"
+        else:
+            ci = betting.interval(y, np.zeros(n), 0.0, N, alpha=1 - level)
+            lo, hi, method = (ci if ci else (None, None)) + ("betting",)
+        out.append({"answer": name, "labelled": k, "estimate": share * N,
+                    "low": None if lo is None else lo * N, "high": None if hi is None else hi * N, "method": method})
+    return {"rows_in_scope": N, "labels": n, "level": level, "answers": out}
+
+
 # ---------------------------------------------------------------- analysis
 LADDER = (0.95, 0.9, 0.85, 0.8, 0.75, 0.7)
 
@@ -355,6 +388,7 @@ def run_check(cfg, api_key=None, log=print, yes=False):
         "sample": {"labeled_rows": len(sample), "rows_in_scope": in_scope, "table_rows": table_rows,
                    "label_counts": dict(Counter(s["label"] for s in sample).most_common())},
         "analysis": analysis, "stability": stability, "batching": batching, "steering": steering,
+        "counts": counts_in_scope(cfg, [s["label"] for s in sample], in_scope),
         "cost": {"paid": backend.paid, "requests": backend.stats["requests"], "input_tokens": backend.stats["input_tokens"],
                  "usd": backend.cost_usd(), "tokens_per_row": tokens_per_row,
                  "projected_usd_table": tokens_per_row * table_rows * backend.usd_per_token,
@@ -391,6 +425,7 @@ def reanalyze(out, precision_target=None):
     analysis.pop("_top", None)
     analysis.pop("_p", None)
     result["analysis"], result["config"] = analysis, {k: v for k, v in asdict(cfg).items() if k != "dsn"}
+    result["counts"] = counts_in_scope(cfg, [s["label"] for s in sample], result["sample"]["rows_in_scope"])
     result["reanalysed"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                             "docket_version": __import__("pgdocket").__version__}
     md = render(result)                               # before opening any file: a failure leaves the reports intact
@@ -494,6 +529,27 @@ def recommendations(r):
     return out
 
 
+def _counts_section(r):
+    k = r.get("counts")
+    if not k:
+        return []
+    lvl = f"{100 * k['level']:.0f} %"
+    n = lambda x: "–" if x is None else f"{x:,.0f}"
+    L = ["", "## How many rows have each answer", "",
+         f"Of the {k['rows_in_scope']:,} rows in scope, by your {k['labels']} labels ({lvl} intervals). The check "
+         "judges only the labelled rows, so these come from the labels alone: the interval `pgdocket estimate` gives "
+         "when every judged row is labelled. Once the ledger judges every row, `pgdocket estimate` narrows them with "
+         "the model's answers.", "",
+         f"| answer | labelled | estimate | {lvl} interval |", "| --- | ---: | ---: | ---: |"]
+    L += [f"| {x['answer']} | {x['labelled']} | {n(x['estimate'])} | {n(x['low'])} – {n(x['high'])}"
+          + (" (betting)" if x["method"] == "betting" else "") + " |" for x in k["answers"]]
+    if any(x["method"] == "betting" for x in k["answers"]):
+        from .estimate import MIN_EACH_SIDE
+        L += ["", f"(betting): fewer than {MIN_EACH_SIDE} labelled rows with or without that answer, so the interval "
+                  "is by betting: valid at any number of labels, and wider."]
+    return L
+
+
 def render(r):
     cfg, a, c = r["config"], r["analysis"], r["cost"]
     L = [f"# pgdocket check: `{cfg['table']}`", "",
@@ -509,6 +565,7 @@ def render(r):
             if r.get("reanalysed") else ""), "",
          "## Recommendations", ""]
     L += [f"{i}. {t}" for i, t in enumerate(recommendations(r), 1)]
+    L += _counts_section(r)
     L += ["", "## Agreement with your labels", ""]
     if cfg["kind"] == "choice":
         L += ["| measure | value |", "| --- | ---: |",

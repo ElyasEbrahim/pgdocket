@@ -4,13 +4,21 @@
 
 - Text sent: `title, body` · labels: `kind` (yes = `feature`)
 - Backend `http://laya:8000/v1/systemone` · model `laya` · 1 row(s) per request
-- 500 labeled rows sampled from 3,014 in scope (table: 3,884 rows) · 2026-10-30T10:08:02+00:00 · docket 0.1.0a2 · re-analysed 2026-10-30T10:20:30+00:00 with docket 0.1.0a2 (no API calls)
+- 500 labeled rows sampled from 3,014 in scope (table: 3,884 rows) · 2026-10-30T10:08:02+00:00 · docket 0.1.0a2 · re-analysed 2026-12-11T12:57:06+00:00 with docket 0.1.0a2 (no API calls)
 
 ## Recommendations
 
 1. **Don't read the raw scores as probabilities.** Calibration error is 0.365; after a one-parameter calibrator fitted on these labels it is 0.093.
 2. **No threshold reaches 90.0 % precision with this many labels.** The highest target that can be guaranteed here is 70.0 %, for 5.0 % of rows, catching 20.4 % of the real yeses (see the table under Threshold). Otherwise: label more rows, or rephrase the question.
 3. **Judge one row per request.** Sending 20 rows per request changed 53.0 % of answers.
+
+## How many rows have each answer
+
+Of the 3,014 rows in scope, by your 500 labels (95 % intervals). The check judges only the labelled rows, so these come from the labels alone: the interval `pgdocket estimate` gives when every judged row is labelled. Once the ledger judges every row, `pgdocket estimate` narrows them with the model's answers.
+
+| answer | labelled | estimate | 95 % interval |
+| --- | ---: | ---: | ---: |
+| feature | 108 | 651 | 542 – 760 |
 
 ## Agreement with your labels
 

@@ -1,0 +1,286 @@
+{
+  "splits": 1000,
+  "alpha": 0.05,
+  "checks": {
+    "check-k8s-sig": {
+      "question": "Which Kubernetes SIG (special interest group) should handle this issue?",
+      "kind": "choice",
+      "n": 500,
+      "targets": {
+        "0.95": {
+          "all_500": {
+            "share": 0.558,
+            "n": 279,
+            "right": 276,
+            "precision": 0.989247311827957,
+            "recall": null,
+            "threshold": 1.0
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.874,
+            "share_median": 0.56,
+            "share_p10": 0.532,
+            "share_p90": 0.648,
+            "precision_median": 0.986013986013986,
+            "precision_p10": 0.9520958083832335,
+            "precision_p90": 0.9929577464788732,
+            "precision_pooled": 0.9821778378335159,
+            "below_target": 0.06292906178489703,
+            "fit_share_median": 0.564,
+            "fit_precision_median": 0.987987879662362,
+            "optimism_mean": 0.0062745308482653524,
+            "threshold_median": 1.0,
+            "stands": true
+          }
+        },
+        "0.9": {
+          "all_500": {
+            "share": 0.9,
+            "n": 450,
+            "right": 416,
+            "precision": 0.9244444444444444,
+            "recall": null,
+            "threshold": 0.7689999999999999
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.794,
+            "share_p10": 0.716,
+            "share_p90": 0.896,
+            "precision_median": 0.9417732573072379,
+            "precision_p10": 0.908695652173913,
+            "precision_p90": 0.9717514124293786,
+            "precision_pooled": 0.9382511748825118,
+            "below_target": 0.032,
+            "fit_share_median": 0.8,
+            "fit_precision_median": 0.9424083769633508,
+            "optimism_mean": 0.003615049411403555,
+            "threshold_median": 0.9179999999999999,
+            "stands": true
+          }
+        },
+        "0.85": {
+          "all_500": {
+            "share": 1.0,
+            "n": 500,
+            "right": 444,
+            "precision": 0.888,
+            "recall": null,
+            "threshold": 0.4
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.956,
+            "share_p10": 0.912,
+            "share_p90": 1.0,
+            "precision_median": 0.897119341563786,
+            "precision_p10": 0.868,
+            "precision_p90": 0.9367083984335369,
+            "precision_pooled": 0.8983578673537026,
+            "below_target": 0.002,
+            "fit_share_median": 0.952,
+            "fit_precision_median": 0.8991596638655462,
+            "optimism_mean": 0.0019531212668207289,
+            "threshold_median": 0.5545000000000002,
+            "stands": true
+          }
+        },
+        "0.8": {
+          "all_500": {
+            "share": 1.0,
+            "n": 500,
+            "right": 444,
+            "precision": 0.888,
+            "recall": null,
+            "threshold": 0.4
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.996,
+            "share_p10": 0.992,
+            "share_p90": 1.0,
+            "precision_median": 0.888,
+            "precision_p10": 0.868,
+            "precision_p90": 0.907258064516129,
+            "precision_pooled": 0.8878333942272562,
+            "below_target": 0.0,
+            "fit_share_median": 1.0,
+            "fit_precision_median": 0.888,
+            "optimism_mean": 4.7023950155472896e-05,
+            "threshold_median": 0.43,
+            "stands": true
+          }
+        }
+      }
+    },
+    "check-k8s-feature": {
+      "question": "the issue asks for a new feature or enhancement, rather than reporting a problem",
+      "kind": "noul",
+      "n": 500,
+      "targets": {
+        "0.95": {
+          "all_500": null,
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.0
+          }
+        },
+        "0.9": {
+          "all_500": null,
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.0
+          }
+        },
+        "0.85": {
+          "all_500": {
+            "share": 0.152,
+            "n": 76,
+            "right": 71,
+            "precision": 0.9342105263157895,
+            "recall": 0.6574074074074074,
+            "threshold": 0.85
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.217,
+            "share_median": 0.144,
+            "share_p10": 0.11040000000000001,
+            "share_p90": 0.196,
+            "precision_median": 0.9,
+            "precision_p10": 0.8163265306122449,
+            "precision_p90": 0.9354838709677419,
+            "precision_pooled": 0.8803227808814401,
+            "below_target": 0.18433179723502305,
+            "fit_share_median": 0.156,
+            "fit_precision_median": 0.9736842105263158,
+            "optimism_mean": 0.07503155105632639,
+            "threshold_median": 0.8520000000000002,
+            "stands": true,
+            "recall_median": 0.6470588235294118
+          }
+        },
+        "0.8": {
+          "all_500": {
+            "share": 0.2,
+            "n": 100,
+            "right": 88,
+            "precision": 0.88,
+            "recall": 0.8148148148148148,
+            "threshold": 0.6120000000000004
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.745,
+            "share_median": 0.172,
+            "share_p10": 0.12960000000000002,
+            "share_p90": 0.208,
+            "precision_median": 0.9019607843137255,
+            "precision_p10": 0.8299478121236451,
+            "precision_p90": 0.9666666666666667,
+            "precision_pooled": 0.8888465689075097,
+            "below_target": 0.04161073825503356,
+            "fit_share_median": 0.16,
+            "fit_precision_median": 0.9210526315789473,
+            "optimism_mean": 0.029295194565462788,
+            "threshold_median": 0.7930000000000001,
+            "stands": true,
+            "recall_median": 0.7291666666666666
+          }
+        }
+      }
+    },
+    "check-cfpb-product": {
+      "question": "Which financial product is this consumer complaint about?",
+      "kind": "choice",
+      "n": 500,
+      "targets": {
+        "0.95": {
+          "all_500": null,
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.0
+          }
+        },
+        "0.9": {
+          "all_500": null,
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.043,
+            "share_median": 0.516,
+            "share_p10": 0.488,
+            "share_p90": 0.5432,
+            "precision_median": 0.8837209302325582,
+            "precision_p10": 0.8752066115702479,
+            "precision_p90": 0.8887111111111111,
+            "precision_pooled": 0.8823529411764706,
+            "below_target": 1.0,
+            "fit_share_median": 0.5,
+            "fit_precision_median": 0.952,
+            "optimism_mean": 0.07065588440347342,
+            "threshold_median": 1.0,
+            "stands": false
+          }
+        },
+        "0.85": {
+          "all_500": {
+            "share": 0.702,
+            "n": 351,
+            "right": 312,
+            "precision": 0.8888888888888888,
+            "recall": null,
+            "threshold": 0.95
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.755,
+            "share_median": 0.54,
+            "share_p10": 0.488,
+            "share_p90": 0.732,
+            "precision_median": 0.9047619047619048,
+            "precision_p10": 0.8587570621468926,
+            "precision_p90": 0.9262295081967213,
+            "precision_pooled": 0.8908194158708483,
+            "below_target": 0.05695364238410596,
+            "fit_share_median": 0.54,
+            "fit_precision_median": 0.9085714285714286,
+            "optimism_mean": 0.015515744935051461,
+            "threshold_median": 1.0,
+            "stands": true
+          }
+        },
+        "0.8": {
+          "all_500": {
+            "share": 0.856,
+            "n": 428,
+            "right": 358,
+            "precision": 0.8364485981308412,
+            "recall": null,
+            "threshold": 0.79
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.999,
+            "share_median": 0.792,
+            "share_p10": 0.72,
+            "share_p90": 0.884,
+            "precision_median": 0.8578680203045685,
+            "precision_p10": 0.8088888888888889,
+            "precision_p90": 0.9027027027027027,
+            "precision_pooled": 0.8528088300577101,
+            "below_target": 0.043043043043043044,
+            "fit_share_median": 0.8,
+            "fit_precision_median": 0.8557213930348259,
+            "optimism_mean": 0.0016167611708600505,
+            "threshold_median": 0.87,
+            "stands": true
+          }
+        }
+      }
+    }
+  }
+}

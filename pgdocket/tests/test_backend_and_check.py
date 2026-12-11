@@ -228,3 +228,34 @@ def test_steer_test_measures_steering_and_what_the_harden_check_catches(server):
     assert f["policy"]["steered"] == f["claim"]["steered"] == 0.0 and f["policy"]["erase_caught"] is None
     assert st["clean"]["auto"] == 1.0 and st["clean"]["erase_flagged"] == st["clean"]["flagged"] == 0.0
 
+
+
+def test_check_reports_counts_with_intervals():
+    """Plan check 4: the check's report gives each answer's count in scope with the interval estimate ships."""
+    from pgdocket.check import counts_in_scope
+    cfg = _cfg("choice", options=[{"name": n, "description": n} for n in "abc"])
+    labels = list(np.random.default_rng(1).permutation(["a"] * 300 + ["b"] * 192 + ["c"] * 8))   # in draw order
+    k = counts_in_scope(cfg, labels, 5000)                       # c: under the floor, so betting
+    by = {x["answer"]: x for x in k["answers"]}
+    assert by["a"]["method"] == "usual" and by["c"]["method"] == "betting"
+    assert by["a"]["estimate"] == pytest.approx(3000) and by["a"]["low"] < 3000 < by["a"]["high"]
+    assert by["c"]["low"] <= 80 <= by["c"]["high"]
+    assert by["c"]["high"] - by["c"]["low"] > 2 * 1.96 * 5000 * np.sqrt(0.016 * 0.984 / 500)   # wider than normal
+    noul = counts_in_scope(_cfg("noul", positive="yes"), ["yes"] * 30 + ["no"] * 70, 100)
+    assert [x["answer"] for x in noul["answers"]] == ["yes"]
+    assert noul["answers"][0]["low"] == noul["answers"][0]["high"] == 30                  # every row labelled: exact
+
+
+def test_check_counts_cover_the_true_count():
+    """The usual and betting intervals hold at about their level on a finite table, labels drawn at random."""
+    from pgdocket.check import counts_in_scope
+    rng = np.random.default_rng(57)
+    cfg = _cfg("choice", options=[{"name": n, "description": n} for n in "abc"])
+    table = np.array(["a"] * 1200 + ["b"] * 760 + ["c"] * 40)
+    held = {"a": 0, "c": 0}
+    for _ in range(200):
+        draw = rng.choice(table, 300, replace=False)
+        by = {x["answer"]: x for x in counts_in_scope(cfg, list(draw), len(table))["answers"]}
+        for ans in held:
+            held[ans] += by[ans]["low"] <= (table == ans).sum() <= by[ans]["high"]
+    assert held["a"] >= 180 and held["c"] >= 190                 # 95 %: ≥ 90 % of 200 for the normal one

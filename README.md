@@ -7,7 +7,7 @@
 
 **Durable, versioned, calibrated AI decisions for Postgres.** Declare a semantic decision once (*"is this complaint about debt collection?"*). pgdocket keeps the answer stored as data, versioned, calibrated against your own labels, and honest about its uncertainty, in any Postgres and with any decision model.
 
-> **Status: Phase 1 in progress.** Working: [`pgdocket check`](pgdocket/README.md) measures how trustworthy an AI decision is on *your* table; the [ledger](docs/phase1/ledger.md) stores decisions in Postgres and keeps them current as rows change; [`pgdocket estimate`](docs/phase1/counts.md) gives counts with confidence intervals; [`pgdocket compare`](docs/phase1/versions.md) tests a revised decision against the current one before switching. It works with any `/v1/systemone` server, and [Laya, run on your own machine](docs/phase1/backends.md), has been measured against Jev. Not built yet: adapters for other APIs, such as OpenAI Decisions, and a published release. The repository also contains the design ([REPORT.md](REPORT.md), [ADRs](docs/adr/)) and the Phase 0 benchmark ([findings](docs/phase0/FINDINGS-jev-1.13.md)). Progress is tracked in [issues](https://github.com/ElyasEbrahim/pgdocket/issues) and [milestones](https://github.com/ElyasEbrahim/pgdocket/milestones).
+> **Status: Phase 1 in progress.** Working: [`pgdocket check`](pgdocket/README.md) measures how trustworthy an AI decision is on *your* table; the [ledger](docs/phase1/ledger.md) stores decisions in Postgres and keeps them current as rows change; [`pgdocket estimate`](docs/phase1/counts.md) gives counts with confidence intervals; [`pgdocket compare`](docs/phase1/versions.md) tests a revised decision against the current one before switching. It works with any `/v1/systemone` server, and [Laya, run on your own machine](docs/phase1/backends.md), has been measured against Jev. Not built yet: adapters for other APIs, such as OpenAI Decisions, and a published release. **No one outside the project uses pgdocket yet:** the user phase hasn't started. The repository also contains the design ([REPORT.md](REPORT.md), [ADRs](docs/adr/)) and the Phase 0 benchmark ([findings](docs/phase0/FINDINGS-jev-1.13.md)). Progress is tracked in [issues](https://github.com/ElyasEbrahim/pgdocket/issues) and [milestones](https://github.com/ElyasEbrahim/pgdocket/milestones).
 
 ## The problem
 
@@ -15,11 +15,11 @@
 
 - they disappear when the database session ends, so every session judges the whole table again;
 - they change when someone adds a label option, or switches model or backend;
-- they change when you simply ask again, or send the row alongside different rows;
+- they change when you simply ask again, or send the row alongside different rows (pg-jev's default sends 20 per request);
 - a score of `0.7` doesn't mean 70 %, and `count(*)` over AI labels has no error bar;
 - they don't run on managed hosts like Supabase, Neon or RDS.
 
-Model calls now cost roughly **$6–25 per million rows** (depending on text length and rows per request), so the bottleneck is no longer cost. It's whether people can trust and audit the answers.
+Model calls cost **$24–43 per million rows** at one row per request, measured on complaints and on GitHub issues, and a million rows take 6–8.5 hours to judge ([one table](docs/phase1/cost.md)). So the bottleneck is no longer cost. It's whether people can trust and audit the answers.
 
 ## What Phase 0 measured
 
@@ -28,10 +28,10 @@ Model calls now cost roughly **$6–25 per million rows** (depending on text len
 | Finding | Result |
 | --- | --- |
 | Scores are over-confident | 9-way choice ECE **0.089**; yes/no ECE **0.24–0.38** |
-| ~100 labels fix most of it | Calibration on 100 labels removes **45–85 %** of the error |
+| ~100 labels fix most of it | Calibration on 100 labels removes **45–85 %** of the error, scored on 1,000 rows it wasn't fitted on |
 | Asking again changes answers | **4.8 %** of rows change top answer across 3 identical runs |
 | Neighbours change answers | Re-batching the same rows changes **~16.5 %** of answers (≈ 5× noise) |
-| One row per request is better | Judging rows singly: **+2.4 pp** accuracy, +0.05 macro-F1, at 1.8× tokens |
+| One row per request is better | pg-jev's `jev.batch_size = 1`: **+2.4 pp** accuracy, +0.05 macro-F1, at 1.8× tokens; raw scores more over-confident (ECE 0.126 against 0.089), the same once calibrated (0.032 against 0.029) |
 | Adding an option moves answers | **2.5 %** of answers move to a new catch-all option |
 | Scores are coarse | Probabilities come on a 0.01 grid with exact zeros |
 
@@ -56,7 +56,7 @@ pgdocket check --table public.tickets --key id --text subject,body \
   --options billing,technical,security,sales --label-column team --yes
 ```
 
-On two years of Kubernetes issues, routing to 10 teams (SIGs) agreed with the human labels **88.8 %** of the time. **90 % of issues could be auto-routed with precision ≥ 90 % guaranteed** at 95 % confidence, or 56 % at ≥ 95 % ([write-up](docs/phase1/kubernetes-triage.md), [report](results/check-k8s-sig/report.md)). Full usage: [pgdocket/README.md](pgdocket/README.md).
+On two years of Kubernetes issues, routing to 10 teams (SIGs) agreed with the human labels **88.8 %** of the time. With precision ≥ 90 % guaranteed at 95 % confidence, **a cut fitted on 250 labels auto-routed a median 79 % of the other 250 issues, at 94 % precision**. On all 500 labels the cut covers 90 %, but that figure was measured on the labels that chose it ([held out](docs/phase1/held-out.md), [write-up](docs/phase1/kubernetes-triage.md), [report](results/check-k8s-sig/report.md)). The report also gives each SIG's count of issues with its confidence interval. Full usage: [pgdocket/README.md](pgdocket/README.md).
 
 ## What pgdocket does, and will do
 
@@ -78,6 +78,7 @@ On two years of Kubernetes issues, routing to 10 teams (SIGs) agreed with the hu
      - The precision and recall thresholds missed in 0.1 % and 0.3 % of draws, and in no cell above 5 %.
      - DecideSQL's own expected precision and recall estimate, used the same way, missed in 37 % and 36 % of draws. Its count intervals held in 23 %.
      - pgdocket's count intervals held in 96.8 % of draws, but fell to 91 % in one cell. A second floor added in #52 lifts that cell to 95 % (see 3 above).
+     - **Held out (#58):** Jev, which isn't among the 18, answered DecideSQL's questions on its texts ($0.46). No choice in pgdocket was made on its decisions. On its 21 cells, pgdocket's thresholds missed in 0.0 % and 0.2 % of draws (worst cell 1.8 %), and its count intervals held in 97.5 %. Given pgdocket's own random labels, DecideSQL's rules still missed in 30–33 % of draws. Where both accept rows (common questions), pgdocket took 81–85 % of what any threshold could, and DecideSQL 97–100 %, missing in 26–43 % ([details](docs/phase1/fair-replay.md)).
      - The cost: with 200 random labels, pgdocket certified no threshold for questions answered yes on 13 % of rows or fewer, and it dismissed far fewer rows than a perfect threshold could ([details](docs/phase1/deciders.md)).
      - For those rare questions, `label --band` now draws the labels within the top band of the model's scores (#53). 200 of them certified a threshold in 42 % of draws, accepting 60 % of what any threshold could, with misses at 0.1 % ([details](docs/phase1/rare-thresholds.md)).
      - When the table grew fourfold by new vehicles, movies or products after the labels were drawn (#54), the thresholds still held: 0.2 % and 0.4 % misses, no cell above 5 %. Counts fell significantly short in 36–38 cells, mostly movie reviews (88 % instead of 95 %). After such growth, draw labels again ([details](docs/phase1/clusters.md)).

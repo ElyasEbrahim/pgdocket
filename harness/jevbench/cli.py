@@ -42,6 +42,9 @@
   clusters    guarantees when a table grows by new clusters: vehicles, movies, products (#54, no API calls)
   reviewqueue thresholds from the review queue's labels and audits (#55, no API calls)
   imperfect   guarantees with imperfect labels: a free proxy and a few careful labels (#56, no API calls)
+  heldout     the checks' cuts fitted on half the labels, measured on the other half (#57, no API calls)
+  decidejev   Jev on DecideSQL's texts and questions, a decider #52 never saw (#58; about $0.35, needs --yes)
+  fairreplay  pgdocket and DecideSQL on the held-out decider and on the same labels (#58, no API calls)
 """
 import argparse
 import json
@@ -160,6 +163,16 @@ def main(argv=None):
     ip.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
     ip.add_argument("--draws", type=int, default=500, help="draws per pair and set (500 in issue #56)")
     ip.add_argument("--workers", type=int, help="processes (default: one per CPU)")
+    ho = sub.add_parser("heldout")
+    ho.add_argument("--splits", type=int, default=1000, help="random half splits per check and target (1,000 in #57)")
+    dj = sub.add_parser("decidejev")
+    dj.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
+    dj.add_argument("--max-usd", type=float, default=3.0, help="stop before spending more (the cap in #58)")
+    dj.add_argument("--yes", action="store_true", help="make the paid calls")
+    fr = sub.add_parser("fairreplay")
+    fr.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
+    fr.add_argument("--draws", type=int, default=500, help="draws per cell (500 in issue #58)")
+    fr.add_argument("--workers", type=int, help="processes (default: one per CPU)")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -330,6 +343,17 @@ def main(argv=None):
     elif args.cmd == "imperfect":
         from . import imperfect
         print("report:", imperfect.run(args.data, args.draws, args.workers) + "/report.md")
+    elif args.cmd == "heldout":
+        from . import heldout
+        print("report:", heldout.run(splits=args.splits) + "/report.md")
+    elif args.cmd == "decidejev":
+        if not args.yes:
+            sys.exit("decidejev calls TypeSafe's API (about $0.35, capped by --max-usd); re-run with --yes")
+        from . import decidejev
+        print("answers:", decidejev.run(args.data, max_usd=args.max_usd))
+    elif args.cmd == "fairreplay":
+        from . import fairreplay
+        print("report:", fairreplay.run(args.data, args.draws, args.workers) + "/report.md")
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")

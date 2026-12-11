@@ -1,0 +1,29 @@
+{
+  "model": "jev-1.14.0",
+  "domains": {
+    "vehicles": {
+      "texts": 5968,
+      "answers": 53712,
+      "missing": 0,
+      "tokens": 3952345,
+      "usd": 0.16599849000000003,
+      "seconds": 132.63140201568604
+    },
+    "movies": {
+      "texts": 9800,
+      "answers": 9800,
+      "missing": 0,
+      "tokens": 3083862,
+      "usd": 0.12952220400000003,
+      "seconds": 212.90032601356506
+    },
+    "products": {
+      "texts": 9448,
+      "answers": 18896,
+      "missing": 0,
+      "tokens": 3836806,
+      "usd": 0.16114585200000003,
+      "seconds": 211.8269555568695
+    }
+  }
+}

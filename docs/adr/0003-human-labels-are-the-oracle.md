@@ -5,7 +5,7 @@
 
 ## Context
 
-Semantic query research (LOTUS, BARGAIN, SUPG-IT, Cortex AISQL cascades) treats the LLM as the expensive oracle. At Jev's price (~$0.042 per M input tokens, roughly $6–7 per million rows) model calls are close to free, so the scarce resource is now human verification. Studies applying Jev (e.g. police crash narratives, arXiv 2609.24052) found that calibration varies by model and task, and that recalibrating on task labels cut calibration error 3.3×.
+Semantic query research (LOTUS, BARGAIN, SUPG-IT, Cortex AISQL cascades) treats the LLM as the expensive oracle. At Jev's price (~$0.042 per M input tokens; measured since at $24–43 per million rows one row per request, [cost and speed](../phase1/cost.md)) model calls are close to free, so the scarce resource is now human verification. Studies applying Jev (e.g. police crash narratives, arXiv 2609.24052) found that calibration varies by model and task, and that recalibrating on task labels cut calibration error 3.3×.
 
 ## Decision
 

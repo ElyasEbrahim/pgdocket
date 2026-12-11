@@ -25,14 +25,14 @@ Each candidate had to fix a real gap and keep its guarantee. Where possible, I t
 | Re-running `calibrate` as labels arrive | anytime-valid risk control (Xu et al., NeurIPS 2024) | **No change needed** at these sizes | Stopping at the first threshold found: 0.6–4.2 % failures (≤ 5 % allowed) |
 | Labelling where the model is unsure, for counts | active statistical inference (Zrnic & Candès 2024; Li et al., NeurIPS 2025; Gligorić et al., NAACL 2025) | **Not adopted** | 7–19 % narrower intervals for the two largest answers, but coverage fell to 45–63 % for *scheduling* |
 | Asking twice and averaging | ensembling LLM labels | **Not adopted** | Accuracy 77.0 % → 76.9 %, calibration error 0.033 → 0.030, at twice the cost |
-| Cheaper proxy models in a cascade | LOTUS, BARGAIN, streaming cascades | **Not now** | Jev already costs $24–43 per million rows |
+| Cheaper proxy models in a cascade | LOTUS, BARGAIN, streaming cascades | **Not now** | Jev already costs $24–43 per million rows ([cost and speed](../phase1/cost.md)) |
 | Calibration methods beyond temperature / Platt | 2025–2026 calibration papers | **No change** | Recent work still favours temperature scaling for accurate classifiers |
 
 ## 1. Precision per answer
 
 pgdocket's guarantee is about *all* auto-accepted rows together: "precision ≥ 90 % with 95 % confidence". That holds. But a team acts on answers one at a time: it routes *testing* issues to SIG Testing. When most rows have a few large, easy answers, those carry the average and hide weak ones.
 
-Kubernetes routing, overall target 90 % (threshold 0.769, 90 % of issues auto-accepted at 92.4 %):
+Kubernetes routing, overall target 90 % (threshold 0.769, 90 % of issues auto-accepted at 92.4 %, both measured on the labels that chose the threshold; held out, a cut fitted on 250 labels accepted 79 % of the rest at 94 %, [#57](../phase1/held-out.md)):
 
 | answer | auto-accepted | right | 95 % lower bound |
 | --- | ---: | ---: | ---: |

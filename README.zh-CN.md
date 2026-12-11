@@ -7,7 +7,7 @@
 
 **为 Postgres 提供可持久保存、可版本化、经过校准的 AI 判断。** 你只需定义一次语义判断（例如 *"这条投诉是否与催收有关？"*），pgdocket 会把结果作为数据保存下来：带版本、用你自己的标注校准，并如实给出不确定性。它适用于任何 Postgres，也适用于任何判断模型。
 
-> **状态：第 1 阶段进行中。** 已可用：[`pgdocket check`](pgdocket/README.md) 衡量 AI 判断在*你自己的*数据表上有多可靠；[判断记录表（ledger）](docs/phase1/ledger.md) 把判断保存在 Postgres 中，并在数据行变化时自动保持最新；[`pgdocket estimate`](docs/phase1/counts.md) 给出带置信区间的计数；[`pgdocket compare`](docs/phase1/versions.md) 在切换之前，把修改后的判断与当前版本进行对比。它可以接任何 `/v1/systemone` 服务器，并已用[在本机运行的 Laya](docs/phase1/backends.md)与 Jev 做过对比（英文）。尚未开发：其他 API（如 OpenAI Decisions）的适配器、正式发布。本仓库还包含设计文档（[REPORT.md](REPORT.md)、[架构决策记录](docs/adr/)）和第 0 阶段的基准测试（[实验结论](docs/phase0/FINDINGS-jev-1.13.md)）。进度通过 [Issues](https://github.com/ElyasEbrahim/pgdocket/issues) 和 [Milestones](https://github.com/ElyasEbrahim/pgdocket/milestones) 跟踪。
+> **状态：第 1 阶段进行中。** 已可用：[`pgdocket check`](pgdocket/README.md) 衡量 AI 判断在*你自己的*数据表上有多可靠；[判断记录表（ledger）](docs/phase1/ledger.md) 把判断保存在 Postgres 中，并在数据行变化时自动保持最新；[`pgdocket estimate`](docs/phase1/counts.md) 给出带置信区间的计数；[`pgdocket compare`](docs/phase1/versions.md) 在切换之前，把修改后的判断与当前版本进行对比。它可以接任何 `/v1/systemone` 服务器，并已用[在本机运行的 Laya](docs/phase1/backends.md)与 Jev 做过对比（英文）。尚未开发：其他 API（如 OpenAI Decisions）的适配器、正式发布。**目前还没有项目之外的人使用 pgdocket：**面向用户的阶段尚未开始。本仓库还包含设计文档（[REPORT.md](REPORT.md)、[架构决策记录](docs/adr/)）和第 0 阶段的基准测试（[实验结论](docs/phase0/FINDINGS-jev-1.13.md)）。进度通过 [Issues](https://github.com/ElyasEbrahim/pgdocket/issues) 和 [Milestones](https://github.com/ElyasEbrahim/pgdocket/milestones) 跟踪。
 
 > 注：除本 README 外，其余文档目前仅有英文版。
 
@@ -17,11 +17,11 @@
 
 - 数据库会话结束后结果就消失，每个新会话都要把整张表重新判断一遍；
 - 有人新增一个标签选项、换模型或换后端时，结果会变；
-- 只是再问一次，或者把这一行和不同的行放在同一批里发送，结果也会变；
+- 只是再问一次，或者把这一行和不同的行放在同一批里发送，结果也会变（pg-jev 默认每次请求发送 20 行）；
 - `0.7` 的分数并不代表 70%，基于 AI 标签的 `count(*)` 也没有误差范围；
 - 无法在 Supabase、Neon、RDS 等托管数据库上运行。
 
-如今模型调用的成本大约只有**每百万行 6–25 美元**（取决于文本长度和每次请求的行数），瓶颈已经不是成本，而是这些结果能否被信任、能否被审计。
+每次请求只判断一行时，模型调用的成本为**每百万行 24–43 美元**（在投诉文本和 GitHub issue 上实测），判断一百万行需要 6–8.5 小时（[汇总表](docs/phase1/cost.md)，英文）。所以瓶颈已经不是成本，而是这些结果能否被信任、能否被审计。
 
 ## 第 0 阶段测到了什么
 
@@ -30,10 +30,10 @@
 | 发现 | 结果 |
 | --- | --- |
 | 分数过于自信 | 9 选 1 分类的 ECE 为 **0.089**；是/否判断的 ECE 为 **0.24–0.38** |
-| 约 100 条标注就能修正大部分偏差 | 用 100 条标注校准，可消除 **45–85%** 的误差 |
+| 约 100 条标注就能修正大部分偏差 | 用 100 条标注校准，可消除 **45–85%** 的误差（在 1,000 条未用于拟合的行上评估） |
 | 再问一次，答案会变 | 3 次完全相同的运行中，**4.8%** 的行的首选答案发生变化 |
 | 同批的"邻居"会改变答案 | 同样的行换一种分批方式，约 **16.5%** 的答案改变（约为随机波动的 5 倍） |
-| 每次只判断一行更好 | 逐行判断：准确率 **+2.4 个百分点**，macro-F1 +0.05，token 用量为 1.8 倍 |
+| 每次只判断一行更好 | pg-jev 的 `jev.batch_size = 1`：准确率 **+2.4 个百分点**，macro-F1 +0.05，token 用量为 1.8 倍；原始分数更过于自信（ECE 0.126，批量时为 0.089），校准后相同（0.032 对 0.029） |
 | 新增选项会带走答案 | 新增一个"其他"类选项后，**2.5%** 的答案转到了它 |
 | 分数很粗糙 | 概率以 0.01 为刻度，并且有大量恰好为 0 的值 |
 
@@ -58,7 +58,7 @@ pgdocket check --table public.tickets --key id --text subject,body \
   --options billing,technical,security,sales --label-column team --yes
 ```
 
-在两年的 Kubernetes issue 上，把 issue 分派给 10 个团队（SIG）的结果与人工标注的一致率为 **88.8%**；**90% 的 issue 可以自动分派，并以 95% 的置信度保证精确率 ≥ 90%**（若要求精确率 ≥ 95%，则为 56%）（[说明](docs/phase1/kubernetes-triage.md)、[报告](results/check-k8s-sig/report.md)，均为英文）。完整用法：[pgdocket/README.md](pgdocket/README.md)（英文）。
+在两年的 Kubernetes issue 上，把 issue 分派给 10 个团队（SIG）的结果与人工标注的一致率为 **88.8%**；在以 95% 置信度保证精确率 ≥ 90% 的前提下，**用 250 条标注拟合的阈值，在另外 250 条 issue 上自动分派的比例中位数为 79%，精确率为 94%**。用全部 500 条标注时阈值覆盖 90%，但这个数字是在选出阈值的同一批标注上测得的（[留出检验](docs/phase1/held-out.md)、[说明](docs/phase1/kubernetes-triage.md)、[报告](results/check-k8s-sig/report.md)，均为英文）。报告还给出每个 SIG 的 issue 数及其置信区间。完整用法：[pgdocket/README.md](pgdocket/README.md)（英文）。
 
 ## pgdocket 能做什么，以及将要做什么
 
@@ -80,6 +80,7 @@ pgdocket check --table public.tickets --key id --text subject,body \
      - 精确率阈值和召回率阈值分别只在 0.1% 和 0.3% 的抽样中失误，没有任何单元超过 5%。
      - 以同样方式使用 DecideSQL 自己的预期精确率和召回率估计，分别在 37% 和 36% 的抽样中失误；其计数区间只在 23% 的抽样中覆盖了真实值。
      - pgdocket 的计数区间在 96.8% 的抽样中覆盖了真实值，但在一个单元中降到 91%。#52 加上的第二个下限把这个单元提高到 95%（见上文第 3 点）。
+     - **留出检验（#58）：** Jev 不在这 18 个判断器之中，让它回答 DecideSQL 在其文本上的问题（花费 0.46 美元）；pgdocket 的任何设计都没有依据它的判断来选择。在它的 21 个单元上，pgdocket 的阈值分别只在 0.0% 和 0.2% 的抽样中失误（最差单元 1.8%），计数区间在 97.5% 的抽样中覆盖了真实值。即使用 pgdocket 自己抽取的同一批随机标注，DecideSQL 的规则仍在 30–33% 的抽样中失误。在两者都会自动接受行的常见问题上，pgdocket 接受了任何阈值所能达到的 81–85%，DecideSQL 为 97–100%，但失误率为 26–43%（[详情](docs/phase1/fair-replay.md)，英文）。
      - 代价：只用 200 条随机标注时，对于答“是”的行占 13% 或更少的问题，pgdocket 无法认证任何阈值；它自动判为“否”的行也远少于理想阈值所能做到的（[详情](docs/phase1/deciders.md)，英文）。
      - 对于这些少见的问题，`label --band` 现在在模型得分最高的一段行中随机抽取标注（#53）。这样抽取的 200 条标注在 42% 的抽样中认证了阈值，自动接受的行达到任何阈值所能达到的 60%，失误率为 0.1%（[详情](docs/phase1/rare-thresholds.md)，英文）。
      - 标注抽取之后，表因新的车辆、电影或商品增长到原来的四倍时（#54），阈值仍然成立：失误率为 0.2% 和 0.4%，没有单元高于 5%。但计数区间在 36–38 个单元中显著低于 95%，主要是影评（88%，而非 95%）。表这样增长之后，请重新抽取标注（[详情](docs/phase1/clusters.md)，英文）。

@@ -49,7 +49,7 @@ psql -c "SELECT key, answer, confidence, auto FROM docket.v_triage WHERE status 
 | Change `team` on 5,000 rows (not judged) | **0 rows** queued |
 | Edit the text of 1,000 rows | exactly **1,000** queued, shown as `pending`, re-judged in ~3 s; ledger holds 101,000 judgments for 100,000 rows |
 
-The simulator answers in about a millisecond, so 620 rows/s measures pgdocket's own overhead. With Jev (≈ 0.2–0.3 s per call at 32 in parallel), expect roughly 100–150 rows/s. That's about 11–17 minutes and ~$4 for 100,000 Kubernetes-length rows.
+The simulator answers in about a millisecond, so 620 rows/s measures pgdocket's own overhead. *Corrected 2026-12-11 (#59):* this page first projected 100–150 rows/s with Jev, which was never measured. Measured runs with Jev gave 33–47 rows a second at 16–32 requests in flight, so 100,000 Kubernetes-length rows take about 50 minutes and ~$4 ([cost and speed](cost.md)).
 
 **Phase 1 exit criterion** ("a 100k-row table judged once and read in milliseconds; no superuser"): met.
 

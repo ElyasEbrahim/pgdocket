@@ -4,7 +4,7 @@
 
 - Text sent: `title, body` · labels: `sig`
 - Backend `https://api.typesafe.ai/v1/systemone` · model `jev-1.13.0` · 1 row(s) per request
-- 500 labeled rows sampled from 2,550 in scope (table: 3,884 rows) · 2026-10-19T14:05:39+00:00 · docket 0.0.1 · re-analysed 2026-10-22T12:08:33+00:00 with docket 0.1.0a2 (no API calls)
+- 500 labeled rows sampled from 2,550 in scope (table: 3,884 rows) · 2026-10-19T14:05:39+00:00 · docket 0.0.1 · re-analysed 2026-12-11T12:57:05+00:00 with docket 0.1.0a2 (no API calls)
 
 ## Recommendations
 
@@ -12,6 +12,25 @@
 2. **Auto-accept answers whose model's top probability is ≥ 0.77.** That covers 90.0 % of rows, with precision ≥ 90.0 % at 95 % confidence (observed 92.4 %). Send the rest to a person.
 3. **Don't auto-accept every answer.** The guarantee holds for the accepted rows together, but these answers are below 90.0 %: *testing* (7 of 13 right, at most 77.6 %). Send them to a person, label more of their rows, or give each answer its own guarantee (`pgdocket calibrate --per-answer`: 48.2 % of rows here). See *Precision per answer*.
 4. **Judge one row per request.** Sending 20 rows per request changed 15.0 % of answers.
+
+## How many rows have each answer
+
+Of the 2,550 rows in scope, by your 500 labels (95 % intervals). The check judges only the labelled rows, so these come from the labels alone: the interval `pgdocket estimate` gives when every judged row is labelled. Once the ledger judges every row, `pgdocket estimate` narrows them with the model's answers.
+
+| answer | labelled | estimate | 95 % interval |
+| --- | ---: | ---: | ---: |
+| node | 167 | 852 | 746 – 957 |
+| api-machinery | 114 | 581 | 488 – 675 |
+| scheduling | 64 | 326 | 252 – 401 |
+| network | 43 | 219 | 157 – 282 |
+| storage | 34 | 173 | 117 – 230 |
+| apps | 23 | 117 | 70 – 164 |
+| auth | 17 | 87 | 46 – 127 |
+| cli | 15 | 76 | 38 – 115 |
+| testing | 9 | 46 | 12 – 103 (betting) |
+| instrumentation | 14 | 71 | 34 – 108 |
+
+(betting): fewer than 10 labelled rows with or without that answer, so the interval is by betting: valid at any number of labels, and wider.
 
 ## Agreement with your labels
 

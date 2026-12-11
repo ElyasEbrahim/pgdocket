@@ -4,6 +4,29 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-11
 
+### Measured (a fair DecideSQL replay: a held-out decider, the same labels, #58)
+- **The question.** #51's 269 cells weren't held out, since #52's floor was chosen on them. The two systems got different labels, and "held everywhere" included 200 cells where pgdocket abstained.
+- **The held-out decider.** `jevbench decidejev` (new, $0.46) asked jev-1.14.0 DecideSQL's own questions on every text its deciders answered, one request per text as DecideSQL asks its system-one deciders: 82,408 answers, none missing. Jev isn't among the 18, so no choice in pgdocket was made on it. Only keys and P(yes) are stored.
+- **The replay.** `jevbench fairreplay` (new, no API calls) ran three arms, 500 draws per cell: pgdocket as built, DecideSQL as designed (#51's draws, repeated exactly), and DecideSQL with the same 200 random labels pgdocket drew.
+- **By the rule fixed in #58, pgdocket's guarantees hold on the held-out decider.** On Jev's 21 cells, misses averaged 0.0 % and 0.2 % (worst cell 1.8 %), and count intervals held in 97.5 % (worst cell 93.4 %), with no cell significantly off.
+- **Same labels:** DecideSQL's rules still missed 90 % precision in 30.1 % of draws on the 269 cells, and 33.1 % on Jev's.
+- **The 269-cell result, explained.** On the 200 rare cells, pgdocket accepted nothing and held by abstaining. On the 69 common cells, it accepted 81 % of what any threshold could, at 0.4 % misses, against DecideSQL's 97 % at 26 %. Jev's four common cells: 85 % against 100 %, at 0.1 % against 43 %.
+- **Docs.** [A fair replay](docs/phase1/fair-replay.md) (new), [other deciders](docs/phase1/deciders.md), [cost and speed](docs/phase1/cost.md) and the READMEs.
+
+### Added (counts with intervals in the check report, #60)
+- **`pgdocket check`** now gives each answer's count among the rows in scope, with its 95 % interval, right after the recommendations. The check judges only its labelled sample, so the interval is from the labels alone, as `estimate` gives it when every judged row is labelled: the usual interval with at least 10 labelled rows each way, betting below that, exact when every row in scope is labelled.
+- The six stored checks were re-analysed with no API calls. Their reports gain the section. CFPB's also gains the per-answer section that its 22 October re-analysis predated: *credit reporting* alone reaches 90 % on a threshold of its own.
+
+### Corrected (one cost table, #59)
+- **Two cost figures**, $6–25 per million rows in the README and $24–43 in the frontier review, are replaced by [one table](docs/phase1/cost.md) of measured runs. At one row per request, Jev costs $24–43 per million rows at jev-1.13's list price and judges 33–47 rows a second, so a million rows take 6–8.5 hours. The $6–7 came from pg-jev's short example rows and was never measured here.
+- **The ledger write-up** had projected 100–150 rows a second with Jev; it was never measured, and is corrected to 33–47.
+
+### Measured (the Kubernetes headline, held out, #57)
+- **The question.** The cut at 0.769, its 90 % auto-route share and its 92.4 % precision all came from the same 500 labels. The guarantee holds as designed; the two figures were in-sample.
+- **The test.** `jevbench heldout` (new, no API calls): each stored check's labels split into halves 1,000 times, the cut fitted on one half and measured on the other, by the rule fixed in #57.
+- **Held out, a cut fitted on 250 labels routed a median 79.4 % of issues (71.6–89.6 %) at 94.2 % precision.** The guaranteed precision held at every target in every check where a cut is certified today. In-sample optimism was +0.4 points; the share fell mostly because half the labels give a looser bound.
+- **Docs.** [Held out](docs/phase1/held-out.md) (new). The READMEs give the held-out figure, say that pg-jev already offers one row per request (what Phase 0 added is the measurement), that calibrated errors are out of fold, and that no one outside the project uses pgdocket yet.
+
 ### Measured (guarantees with imperfect labels, #56)
 - **The question.** A threshold is certified against the labels it is given (ADR 0003). DecideSQL's rows carry two: the data's own (form fields, critics' verdicts, star ratings), free, and a strict text reference, which played the careful labeller.
 - **The test.** `jevbench imperfect` (new, no API calls) on the 130 pairs of question and model with both labels, 500 draws on each of two sets, judged by the rule fixed in #56.

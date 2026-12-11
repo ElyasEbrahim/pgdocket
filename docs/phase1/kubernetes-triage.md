@@ -34,6 +34,8 @@ Each check: 500 labeled issues, one row per request, plus 100 re-asked and 100 s
 
 Reports: [SIG routing](../../results/check-k8s-sig/report.md) · [feature request](../../results/check-k8s-feature/report.md) · [CFPB validation](../../results/check-cfpb-product/report.md).
 
+*Update 2026-12-11 (#57):* the auto-route share and observed precision above were measured on the 500 labels that chose the cut. Held out, a cut fitted on 250 labels routed a median 79.4 % of the other 250 issues, at 94.2 % precision. The guaranteed precision held at every target ([held out](held-out.md)). Since #60, each report also gives every answer's count in scope with its interval.
+
 *Update 2026-10-22 (#16):* the reports were re-analysed from their saved answers, with no API calls. Thresholds are now chosen on the model's own score rather than on cross-fitted calibrated scores, the same rule `pgdocket calibrate` uses. Only the thresholds changed. Two targets became reachable:
 - **95 % precision on 56 % of issues.** Jev gave exactly 1.0 to 279 of the 500 issues, and 98.9 % of those were routed right.
 - **85 % precision on 70 % of complaints.**
@@ -44,7 +46,7 @@ Cross-fitting with a different temperature per fold had spread those tied scores
 
 1. **The tool measures what the benchmark measured.** On the same CFPB rows, `pgdocket check` gives 79.8 % accuracy against 79.3 % in Phase 0, with the same calibration error before and after (within noise) and the same cost per row.
 2. **Routing works well on technical text.** Ten SIGs with one-line descriptions: 88.8 % agreement with the labels people applied. The largest groups (node, api-machinery, scheduling, network, storage) are 86–92 % recall. Small or fuzzy groups are weaker: auth 59 %, apps 70 %, and "testing" is over-assigned with 40 % precision.
-3. **A guarantee people can use:** a team could auto-route 90 % of incoming issues with precision ≥ 90 % at 95 % confidence, and send 10 % to a person. Or, stricter, 56 % at ≥ 95 %. That's the kind of statement pgdocket is meant to produce.
+3. **A guarantee people can use:** a team could auto-route 90 % of incoming issues with precision ≥ 90 % at 95 % confidence, and send 10 % to a person. The 90 % was measured on the labels that chose the cut; held out, it was 79 % with half the labels ([#57](held-out.md)). Or, stricter, 56 % at ≥ 95 %. That's the kind of statement pgdocket is meant to produce.
 4. **Batching hurts again, on a second dataset.** 20 rows per request changed 15 % of routing answers and cost 8 points of accuracy on the 100 tested issues. That supports ADR 0002's one-row-per-request default.
 5. **One row per request looks much more stable.** Only 1 % of answers changed when asked again, against 2.9–3.8 % between batched runs on CFPB. This is from 100 rows on a different dataset, so it's an indication, not yet a measurement.
 6. **Calibration needs differ by task.** Routing was over-confident mostly because of exact-zero probabilities: clamping them did most of the work, and the fitted temperature was 1.00. The yes/no question was already fairly well calibrated (0.037).

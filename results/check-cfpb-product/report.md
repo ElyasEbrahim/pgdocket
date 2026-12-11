@@ -4,12 +4,30 @@
 
 - Text sent: `narrative` · labels: `product`
 - Backend `https://api.typesafe.ai/v1/systemone` · model `jev-1.13.0` · 1 row(s) per request
-- 500 labeled rows sampled from 2,000 in scope (table: 2,000 rows) · 2026-10-19T14:03:21+00:00 · docket 0.0.1 · re-analysed 2026-10-22T12:08:34+00:00 with docket 0.1.0a2 (no API calls)
+- 500 labeled rows sampled from 2,000 in scope (table: 2,000 rows) · 2026-10-19T14:03:21+00:00 · docket 0.0.1 · re-analysed 2026-12-11T12:57:05+00:00 with docket 0.1.0a2 (no API calls)
 
 ## Recommendations
 
 1. **Don't read the raw scores as probabilities.** Calibration error is 0.133; after a one-parameter calibrator fitted on these labels it is 0.037.
-2. **No threshold reaches 90.0 % precision with this many labels.** The highest target that can be guaranteed here is 85.0 %, for 70.2 % of rows (see the table under Threshold). Otherwise: label more rows, or rephrase the question.
+2. **No threshold reaches 90.0 % precision with this many labels.** The highest target that can be guaranteed here is 85.0 %, for 70.2 % of rows (see the table under Threshold). Giving each answer its own threshold still accepts 51.2 % of rows, each answer with precision ≥ 90.0 %: *credit reporting* (256 rows) (`pgdocket calibrate --per-answer`; see *Precision per answer*).
+
+## How many rows have each answer
+
+Of the 2,000 rows in scope, by your 500 labels (95 % intervals). The check judges only the labelled rows, so these come from the labels alone: the interval `pgdocket estimate` gives when every judged row is labelled. Once the ledger judges every row, `pgdocket estimate` narrows them with the model's answers.
+
+| answer | labelled | estimate | 95 % interval |
+| --- | ---: | ---: | ---: |
+| credit reporting | 297 | 1,188 | 1,102 – 1,274 |
+| debt collection | 64 | 256 | 197 – 315 |
+| mortgage | 24 | 96 | 58 – 134 |
+| credit card | 38 | 152 | 105 – 199 |
+| checking or savings account | 41 | 164 | 116 – 212 |
+| student loan | 10 | 40 | 15 – 65 |
+| money transfer or virtual currency | 12 | 48 | 21 – 75 |
+| vehicle loan or lease | 7 | 28 | 7 – 72 (betting) |
+| payday, title, or personal loan | 7 | 28 | 7 – 68 (betting) |
+
+(betting): fewer than 10 labelled rows with or without that answer, so the interval is by betting: valid at any number of labels, and wider.
 
 ## Agreement with your labels
 
@@ -80,6 +98,22 @@ What each precision target allows (each with the same 95 % guarantee):
 | 80.0 % | 85.6 % | 0.790 |
 | 75.0 % | 100.0 % | 0.330 |
 | 70.0 % | 100.0 % | 0.330 |
+
+### Precision per answer
+
+No single threshold reaches 90.0 %, but some answers do on a threshold of their own (51.2 % of all rows together; `pgdocket calibrate --per-answer`).
+
+| answer | answered | own threshold | own guarantee accepts |
+| --- | ---: | ---: | ---: |
+| credit reporting | 256 | 0.400 | 256 |
+| credit card | 77 | – | 0 |
+| debt collection | 56 | – | 0 |
+| checking or savings account | 46 | – | 0 |
+| mortgage | 28 | – | 0 |
+| student loan | 12 | – | 0 |
+| payday, title, or personal loan | 11 | – | 0 |
+| money transfer or virtual currency | 7 | – | 0 |
+| vehicle loan or lease | 7 | – | 0 |
 
 ## Cost
 
