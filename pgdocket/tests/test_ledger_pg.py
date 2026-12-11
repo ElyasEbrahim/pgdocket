@@ -64,7 +64,7 @@ def test_install_is_idempotent_and_needs_no_superuser(env):
     with psycopg.connect(env["owner"]) as c:
         assert c.execute("SELECT rolsuper FROM pg_roles WHERE rolname = current_user").fetchone()[0] is False
     assert ledger.install(env["owner"]) == ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011",
-                                            "012", "013", "014", "015", "016", "017", "018"]
+                                            "012", "013", "014", "015", "016", "017", "018", "019"]
     assert ledger.install(env["owner"]) == []
 
 
@@ -1727,3 +1727,75 @@ def test_labels_drawn_within_the_top_band_certify_a_rare_answer(env, capsys, tmp
     assert f"from the {k} labels in the top band" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         ledger.draw_band(env["owner"], "triage", 10, out=str(tmp_path / "x.csv"))   # a choice decision has no band
+
+
+def test_the_review_queue_certifies_a_threshold_from_review_and_audit_labels(env, capsys, tmp_path):
+    """#55: 200 labels at random give a precision and a recall threshold. The review queue then holds every row of the
+    band between them and 100 of the accepted rows, drawn at random. Labelled through a CSV, it moves the threshold into
+    the band, and the rows `auto` accepts keep the target. Estimates keep to the labels drawn at random."""
+    import csv
+
+    import numpy as np
+
+    from pgdocket import cli
+    rng = np.random.default_rng(55)
+    N = 3000
+    yes = rng.random(N) < 0.4
+    p = np.where(yes, rng.uniform(0.5, 1.0, N), rng.uniform(0.0, 0.6, N))
+    with psycopg.connect(env["owner"], autocommit=True) as c:
+        c.execute("CREATE TABLE shop.queue (id int PRIMARY KEY, p text, truth text)")
+        with c.cursor() as cur:
+            cur.executemany("INSERT INTO shop.queue VALUES (%s, %s, %s)",
+                            [(i + 1, f"{p[i]:.6f}", "yes" if yes[i] else "no") for i in range(N)])
+    spec = {"kind": "noul", "question": "the row is yes", "backend": env["url"], "model": "fake", "batch_size": 1}
+    ledger.create(env["owner"], "queued", "shop.queue", "id", ["p"], spec)
+    Worker(env["owner"], poll=0.1, log=lambda *a: None).run(once=True)
+    ledger.import_labels(env["owner"], "queued", column="truth", sample=200, positive="yes")
+    base = ledger.calibrate(env["owner"], "queued", recall_target=0.9)
+    t1, r1 = base["threshold"], base["recall_threshold"]
+    assert t1 is not None and r1 is not None and r1 < t1
+    with pytest.raises(SystemExit, match="no review queue"):
+        ledger.calibrate(env["owner"], "queued", recall_target=0.9, with_review=True)
+
+    out = tmp_path / "queue.csv"
+    capsys.readouterr()
+    cli.main(["label", "--dsn", env["owner"], "queued", "--review-queue", "--audit", "100", "--out", str(out)])
+    assert "rows to label written" in capsys.readouterr().out
+    rows = list(csv.DictReader(open(out, newline="")))
+    with psycopg.connect(env["owner"]) as c:
+        labelled = {k for (k,) in c.execute("SELECT row_key FROM docket.label WHERE decision_id = "
+                                            "(SELECT id FROM docket.decision WHERE name = 'queued')")}
+    band = {str(i + 1) for i in range(N) if r1 <= round(p[i], 6) < t1} - labelled
+    parts = {r["key"]: r["drawn"] for r in rows}
+    assert {k for k, v in parts.items() if v == "review queue: band v1"} == band
+    audited = [k for k, v in parts.items() if v == "review queue: audit v1"]
+    assert len(audited) == 100 and all(round(p[int(k) - 1], 6) >= t1 and k not in labelled for k in audited)
+    assert all(r["label"] == "" for r in rows)
+    for r in rows:                                                           # labelled by hand, from the truth
+        r["label"] = "yes" if yes[int(r["key"]) - 1] else "no"
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    cli.main(["label", "--dsn", env["owner"], "queued", "--csv", str(out), "--positive", "yes"])
+    assert f"{len(rows)} labels imported for queued (from the review queue)" in capsys.readouterr().out
+
+    with pytest.raises(SystemExit, match="other bands"):                    # the queue was drawn with a recall target
+        ledger.calibrate(env["owner"], "queued", with_review=True)
+    cal = ledger.calibrate(env["owner"], "queued", recall_target=0.9, with_review=True)
+    assert cal["threshold_from"] == "review" and cal["base_threshold"] == t1 and cal["recall_threshold"] == r1
+    q = cal["review_queue"]
+    assert q["band"] == len(band) == q["band_labelled"] and q["audit"] == q["audit_labelled"] == 100
+    t = cal["threshold"]
+    assert t is not None and t < t1                                          # more rows accepted than before
+    acc = np.round(p, 6) >= t
+    assert yes[acc].mean() >= 0.9 and cal["coverage"] == pytest.approx(acc.mean())
+    with psycopg.connect(env["owner"]) as c:
+        auto = {int(k) for (k,) in c.execute("SELECT key FROM docket.v_queued WHERE auto AND answer = 'yes'")}
+    assert auto == {i + 1 for i in np.flatnonzero(acc)}
+    assert ledger.estimate(env["owner"], "queued")[0]["labels"] == 200       # estimates keep to random labels
+    capsys.readouterr()
+    cli.main(["calibrate", "--dsn", env["owner"], "queued", "--recall-target", "0.9", "--with-review"])
+    assert "from the review queue" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        ledger.draw_review(env["owner"], "triage", out=str(tmp_path / "x.csv"))   # a choice decision has no bands

@@ -4,6 +4,16 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-11
 
+### Added (thresholds from the review queue, #55)
+- **The idea.** A decision in use produces labels `calibrate` used to leave out: people review the rows between the two thresholds, and audits label rows `auto` accepted. Drawn as one queue under one calibration, they are a stratified sample with known probabilities: every row of the review band, and a random sample of the accepted rows.
+- **`pgdocket label NAME --review-queue --out FILE [--audit N]`** writes the active version's review band and N accepted rows drawn at random (100 by default), blind. `label --csv FILE` imports them as review labels; `--from-column COL` copies them from a column instead.
+  - The queue leaves out rows whose labels could have set the bands, and records the candidate thresholds and the accepted rows above each. Migration 019 adds `docket.review_queue`, `docket.review` and the label kind `review`.
+- **`calibrate --with-review`** takes the yes threshold from the queue: each part's Clopper–Pearson bound at α/2, weighted by its rows at or above the candidate, in `calibrate`'s fixed sequence, never below the band. A row of the queue without a label counts as wrong. The recall threshold, estimates and drift checks keep to labels drawn at random. `promote` says when the old threshold came from a queue.
+- **Chosen** by `jevbench reviewqueue` (new, no API calls) by the rule fixed in #55, on DecideSQL's 269 cells with half of each as the table. It was valid on both sets, with misses at 0.02–0.03 % and no cell significantly above 5 %. It accepted 16.4 % of rows against 14.8 % for the same extra labels drawn at random: 1.105 times, just over the 1.1 the rule asked for.
+  - Where 200 labels at random certified nothing, it certified a threshold in 26.5 % of draws, accepting 61 % of what any threshold could, with no extra label.
+  - On the other 69 cells: 58.2 % of rows against 57.8 %.
+- **Docs.** [The review queue](docs/phase1/review-queue.md) (new), `pgdocket/README.md`, REFERENCES and the READMEs.
+
 ### Measured (guarantees when a table grows by new clusters, #54)
 - **The question.** A label drawn with `--sample N` stays `random` for good, but tables grow. When the new rows come from new clusters (a new customer's tickets, a new product's reviews), the old labels are a random sample of the old clusters only.
 - **The test.** `jevbench clusters` (new, no API calls) on DecideSQL's 269 cells, whose texts belong to 300 vehicles, 500 movies and 1,250 products.

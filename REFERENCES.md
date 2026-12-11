@@ -2,7 +2,7 @@
 
 Every source pgdocket builds on, applies or measures itself against, grouped by the feature it shaped. Each entry says where it is used. Titles and authors of arXiv papers were checked against arXiv's metadata when they were added (most on 2026-10-27); venues are given where the paper or its arXiv record states one.
 
-[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Clustered rows](#clustered-rows) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
+[At a glance](#at-a-glance) · [Built on](#built-on) · [Data](#data) · [Thresholds and calibration](#thresholds-and-calibration) · [Counts](#counts-with-error-bars) · [Shares by group](#shares-by-group) · [Weighted shares](#weighted-shares) · [Several models](#several-models) · [Review planning](#review-planning) · [Recall targets](#recall-targets) · [Comparing versions](#comparing-versions) · [Drift checks](#drift-checks) · [Audits](#audits) · [Rows that steer the model](#rows-that-steer-the-model) · [Other backends](#other-backends) · [Other deciders](#other-deciders) · [Clustered rows](#clustered-rows) · [The review queue](#the-review-queue) · [Jev in applied studies](#jev-in-applied-studies) · [Landscape](#landscape)
 
 ## At a glance
 
@@ -24,6 +24,7 @@ The work behind each feature; details and links in the sections below.
 | [Other backends](#other-backends) (`check --backend URL`, `jevbench backends`) | Laya (Convai Innovations, 2026), open weights, run locally and measured against Jev on the same labels. Earlier comparisons of the two reviewed their published specifications (dos Santos Barbosa, 2026). |
 | [Other deciders](#other-deciders) (`jevbench decidesql`) | DecideSQL's 1.0 million recorded decisions from 18 deciders (Hassanzadeh, Vu & Subramanian, 2026). pgdocket's thresholds and counts were replayed on them, and compared with the numbers DecideSQL shows from its own calibration: Platt scaling on labels stratified by score. |
 | [Clustered rows](#clustered-rows) (`jevbench clusters`) | Whether guarantees hold when a table grows by new clusters, the failure Certified Selective Automation (Gan et al., 2026) and Cluster-Robust PPI (Broska & Howes, 2026) found elsewhere. Cluster-aware arms: TaskBoot, Cluster-Robust PPI++, and Korn & Graubard's (1998) effective sample size. |
+| [The review queue](#the-review-queue) (`label --review-queue`, `calibrate --with-review`) | Thresholds from the labels a decision in use produces: the review band, labelled in full, and an audit of the accepted rows. An exact stratified bound, where auditing LLM judges from positive and unlabelled outputs (Zhang et al., 2026) and adaptive human auditing (Gao et al., 2026) give estimates. |
 | [Design](#built-on) | pg-jev (realZachi) and TypeSafe's Jev, which pgdocket builds on. winkrun's list of pg-jev caveats (4 October 2026) shaped the design. |
 
 ## Built on
@@ -205,6 +206,13 @@ The work behind each feature; details and links in the sections below.
 - Gan, C., Liang, Y., Zhang, Q. & Ni, S. (2026). *Certified Selective Automation of LLM Agent Evaluation.* [arXiv:2609.34320](https://arxiv.org/abs/2609.34320). Certificates that treat clustered trajectories as independent can fail when tasks are resampled. Its task-level bootstrap, TaskBoot, is #54's arm CB, tested in `calibrate`'s fixed sequence.
 - Broska, D. & Howes, M. (2026). *Cluster-Robust Prediction-Powered Inference.* [arXiv:2610.09601](https://arxiv.org/abs/2610.09601). PPI++ with closed-form standard errors for partly labelled clusters: #54's arm CR for counts.
 - Korn, E. L. & Graubard, B. I. (1998). *Confidence intervals for proportions with small expected number of positive counts estimated from survey data.* Survey Methodology 24(2), 193–201. Clopper–Pearson on an effective sample size, with a degrees-of-freedom adjustment: #54's arm DE.
+
+## The review queue
+
+*`jevbench reviewqueue` ([review labels](docs/phase1/review-queue.md), #55).*
+
+- Zhang, Z., Hung, Y.-T., Ding, L. & Yeh, C.-K. (2026). *Quantifying and Auditing LLM Evaluation via Positive–Unlabeled Learning.* [arXiv:2606.19057](https://arxiv.org/abs/2606.19057). Audits an LLM judge from human-verified positives and unlabelled outputs. It estimates quality and certifies no threshold.
+- Gao, H., Hu, J., Liu, P. & Zhou, W. (2026). *Anytime-Valid Empirical Likelihood Inference from LLM Annotations with Adaptive Human Auditing.* [arXiv:2611.15197](https://arxiv.org/abs/2611.15197). Estimates a mean of human labels from audits chosen adaptively, under a floor on the audit probability. #55 bounds a threshold's precision instead, from strata whose probabilities are known.
 
 ## Jev in applied studies
 

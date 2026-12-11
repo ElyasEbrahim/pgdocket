@@ -4,11 +4,13 @@ import json
 import os
 from importlib import resources
 
+import numpy as np
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from . import band as band_mod
 from . import calibration
+from . import review as review_mod
 from .spec import validate
 
 MIGRATION_TABLE = "CREATE SCHEMA IF NOT EXISTS docket; " \
@@ -119,8 +121,10 @@ def import_labels(dsn, name, column=None, csv_path=None, sample=None, seed="1", 
                     continue
                 drawn = (r.get("drawn") or "").strip()
                 in_band = band_mod.parse(drawn)                  # drawn within a band (#53): its version and cut
+                queued = review_mod.parse(drawn)                 # drawn into the review queue (#55)
                 kind = ("weighted" if drawn == "by weight" else "stratified" if stratified else
-                        "audit" if r["key"] in audited else "band" if in_band else "random" if random else "manual")
+                        "audit" if r["key"] in audited else "band" if in_band else "review" if queued else
+                        "random" if random else "manual")
                 rows.append((d["id"], r["key"], label, "csv:" + os.path.basename(csv_path), kind,
                              [stratified] if kind == "stratified" else None,
                              in_band[0] if in_band else None, in_band[1] if in_band else None))
@@ -169,8 +173,78 @@ def draw_band(dsn, name, n, seed="1", column=None, positive=None, out=None):
         return {**info, "n": cur.rowcount}
 
 
+# Kinds of label that can set the bands a review queue is drawn under (#55): calibrate fits on labels drawn at random,
+# whole columns and, with --include-manual, hand-picked ones; a band's labels (#53) set the threshold.
+SET_BANDS = ("random", "all", "manual", "band")
+
+
+def draw_review(dsn, name, audit=review_mod.AUDIT, seed="1", column=None, positive=None, out=None):
+    """The review queue of a yes/no decision, under the bands of its current calibration (#55): every row of the review
+    band, between the recall threshold and the precision threshold, and `audit` rows drawn at random among the rows the
+    threshold accepts. Rows whose labels could have set the bands are left out. The queue records the candidate
+    thresholds and how many accepted rows are at or above each, for `calibrate --with-review`; drawing again replaces
+    it. With `out`, the queue is written to a CSV to label, blind; with `column`, its labels are copied from that
+    column. Returns the bands, the queue's parts and how many rows were written or labelled."""
+    from . import groups
+    with connect(dsn) as conn:
+        d = _decision(conn, name)
+        if d["spec"]["kind"] != "noul":
+            raise SystemExit("--review-queue is for yes/no decisions; this decision is a choice")
+        if column and positive is None:
+            raise SystemExit("a yes/no decision needs --positive: the label value that means yes")
+        cal = conn.execute("SELECT calibration FROM docket.version WHERE decision_id = %s AND version = %s",
+                           (d["id"], d["version"])).fetchone()[0]
+        if not cal or "fitted_at" not in cal:
+            raise SystemExit(f"calibrate {name} first: the queue is drawn under a calibration's bands")
+        t1 = cal.get("base_threshold") if cal.get("threshold_from") == "review" else cal.get("threshold")
+        lo = cal.get("recall_threshold")
+        rows = conn.execute(
+            """SELECT c.row_key, j.score FROM docket.current c JOIN docket.judgment j ON j.id = c.judgment_id
+               WHERE c.decision_id = %(d)s AND c.version = %(v)s AND j.score IS NOT NULL
+                 AND NOT EXISTS (SELECT 1 FROM docket.label l WHERE l.decision_id = %(d)s AND l.row_key = c.row_key
+                                   AND l.sampling = ANY(%(kinds)s))
+               ORDER BY md5(c.row_key || ':review:' || %(seed)s)""",
+            {"d": d["id"], "v": d["version"], "kinds": list(SET_BANDS), "seed": str(seed)}).fetchall()
+        if not rows:
+            raise SystemExit("no judged rows outside the labels the calibration used: run the worker first")
+        hi = float("inf") if t1 is None else t1
+        low = float("-inf") if lo is None else lo
+        band = [(k, s) for k, s in rows if low <= s < hi]
+        accepted = [(k, s) for k, s in rows if s >= hi]
+        audited = accepted[:max(0, int(audit))]                    # the first in a random order: a random sample
+        cands = review_mod.candidates([s for _, s in rows])
+        acc_scores = np.sort([s for _, s in accepted]) if accepted else np.array([])
+        above = [int(len(acc_scores) - np.searchsorted(acc_scores, t, "left")) for t in cands]
+        conn.execute("DELETE FROM docket.review_queue WHERE decision_id = %s AND version = %s", (d["id"], d["version"]))
+        conn.execute("INSERT INTO docket.review_queue (decision_id, version, fitted_at, threshold, lo, candidates, "
+                     "accepted_above, accepted) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                     (d["id"], d["version"], cal["fitted_at"], t1, lo, cands, above, len(accepted)))
+        frame = [(k, "band", s) for k, s in band] + [(k, "audit", s) for k, s in audited]
+        with conn.cursor() as cur:
+            cur.executemany("INSERT INTO docket.review (decision_id, version, row_key, part, score) "
+                            "VALUES (%s, %s, %s, %s, %s)", [(d["id"], d["version"], k, part, s) for k, part, s in frame])
+        info = {"version": d["version"], "threshold": t1, "lo": lo, "band": len(band), "accepted": len(accepted),
+                "audit": len(audited)}
+        if out:
+            take = [(k, None, review_mod.drawn(part, d["version"])) for k, part, _ in frame]
+            return {**info, "n": groups.export(conn, groups.decision(conn, name), None, take, out)}
+        col = sql.Identifier(column)
+        q = sql.SQL("""
+            INSERT INTO docket.label (decision_id, row_key, label, source, sampling)
+            SELECT %(did)s, s.{key}::text, CASE WHEN s.{col}::text = %(pos)s THEN 'yes' ELSE 'no' END, %(src)s, 'review'
+            FROM {table} s JOIN unnest(%(keys)s::text[]) AS k(key) ON k.key = s.{key}::text
+            WHERE s.{col} IS NOT NULL
+            ON CONFLICT (decision_id, row_key) DO UPDATE SET label = EXCLUDED.label, source = EXCLUDED.source,
+                (sampling, strata) = (SELECT x.sampling, x.strata FROM docket.label_sampling(
+                    docket.label.sampling, docket.label.strata, EXCLUDED.sampling, EXCLUDED.strata) x),
+                labeled_at = now()""").format(key=sql.Identifier(d["key"]), col=col, table=sql.SQL(d["source"]))
+        cur = conn.execute(q, {"did": d["id"], "pos": str(positive), "src": f"column:{column}",
+                               "keys": [k for k, _, _ in frame]})
+        return {**info, "n": cur.rowcount}
+
+
 def calibrate(dsn, name, precision_target=0.9, alpha=0.05, include_manual=False, per_answer=False, recall_target=None,
-              harden=False, review=None):
+              harden=False, review=None, with_review=False):
     """Fit a calibrator on labeled rows that have a current answer, and store it on the active version.
 
     Uses labels drawn at random or a whole column. Hand-picked labels ('manual', e.g. the disagreements exported by
@@ -182,10 +256,12 @@ def calibrate(dsn, name, precision_target=0.9, alpha=0.05, include_manual=False,
     choice decisions, #43); the rows `auto` accepts now are queued for the worker to check (`cal["checks_queued"]`).
     `review`: answers that always go to review, whatever their score (#46), such as "yes" on a yes/no decision whose
     rows are written by people who gain from a "yes". A list or "a,b"; each must be an answer of the decision.
+    `with_review` (yes/no decisions): the threshold comes from the review queue (#55), drawn under the bands these
+    labels give: the review band's labels and the audit of the accepted rows (`review.threshold`).
     """
     with connect(dsn) as conn:
         return _calibrate(conn, _decision(conn, name), precision_target, alpha, include_manual, per_answer, recall_target,
-                          harden, review)
+                          harden, review, with_review)
 
 
 def _band_labels(conn, d):
@@ -223,8 +299,33 @@ def harden_enqueue(conn, d, cal):
     return len(keys)
 
 
+def _review_threshold(conn, d, cal, precision_target, alpha):
+    """`calibrate --with-review` (#55): the threshold from the version's review queue. The queue must have been drawn
+    under the bands these labels give now; a row of it without a label counts as wrong."""
+    q = conn.execute("SELECT fitted_at, threshold, lo, candidates, accepted_above, accepted FROM docket.review_queue "
+                     "WHERE decision_id = %s AND version = %s", (d["id"], d["version"])).fetchone()
+    if q is None:
+        raise SystemExit(f"no review queue for v{d['version']}: draw one with pgdocket label NAME --review-queue "
+                         "--out FILE, and label it")
+    same = lambda a, b: (a is None and b is None) or (a is not None and b is not None and abs(a - b) <= 1e-12)
+    if not (same(q[1], cal.get("threshold")) and same(q[2], cal.get("recall_threshold"))):
+        raise SystemExit(f"the review queue was drawn under other bands (threshold {q[1]}, recall threshold {q[2]}); "
+                         "calibrate with the options used then, or draw the queue again")
+    frame = conn.execute(
+        "SELECT r.part, r.score, l.label = 'yes', l.label IS NOT NULL FROM docket.review r LEFT JOIN docket.label l "
+        "ON l.decision_id = r.decision_id AND l.row_key = r.row_key WHERE r.decision_id = %s AND r.version = %s",
+        (d["id"], d["version"])).fetchall()
+    part = {p: ([s for x, s, _, _ in frame if x == p], [bool(y) for x, _, y, _ in frame if x == p]) for p in ("band", "audit")}
+    labelled = {p: sum(bool(h) for x, _, _, h in frame if x == p) for p in ("band", "audit")}
+    t = review_mod.threshold(q[3], q[4], q[5], part["band"], part["audit"], q[1], q[2], precision_target, alpha)
+    info = {"drawn_under": q[0], "lo": q[2], "band": len(part["band"][0]), "band_labelled": labelled["band"],
+            "audit": len(part["audit"][0]), "audit_labelled": labelled["audit"], "accepted": q[5],
+            "yes": int(sum(part["band"][1]) + sum(part["audit"][1]))}
+    return t, info
+
+
 def _calibrate(conn, d, precision_target=0.9, alpha=0.05, include_manual=False, per_answer=False, recall_target=None,
-               harden=False, review=None):
+               harden=False, review=None, with_review=False):
     sampling = ["random", "all", "manual"] if include_manual else ["random", "all"]
     rows = conn.execute(
         "SELECT l.label, j.answer FROM docket.label l "
@@ -236,9 +337,15 @@ def _calibrate(conn, d, precision_target=0.9, alpha=0.05, include_manual=False, 
     # choice labels naming another version's option stay in: they count as wrong for this one
     labels = [r[0] for r in rows] if spec["kind"] == "choice" else [r[0] == "yes" for r in rows]  # yes/no normalised
     band = _band_labels(conn, d) if spec["kind"] == "noul" else None
+    if with_review and spec["kind"] != "noul":
+        raise SystemExit("--with-review is for yes/no decisions")
     cal = calibration.fit(spec, [r[1] for r in rows], labels, precision_target, alpha, per_answer,
                           recall_target, band=band) | {"sampling": sampling}
-    if band is not None:                                    # the share of every judged row that `auto` accepts
+    if with_review:                                         # the threshold from the review queue (#55)
+        t, info = _review_threshold(conn, d, cal, precision_target, alpha)
+        cal.update(base_threshold=cal["threshold"], threshold=t, threshold_from="review", review_queue=info,
+                   observed_precision=None)
+    if band is not None or with_review:                     # the share of every judged row that `auto` accepts
         cal["coverage"] = 0.0 if cal["threshold"] is None else float(conn.execute(
             "SELECT avg((j.score >= %s)::int) FROM docket.current c JOIN docket.judgment j ON j.id = c.judgment_id "
             "WHERE c.decision_id = %s AND c.version = %s", (cal["threshold"], d["id"], d["version"])).fetchone()[0])
@@ -371,7 +478,9 @@ def promote(dsn, name, version, force=False):
     return {"previous": d["version"], "missing": missing, "comparison": comparison, "calibration": cal,
             "calibration_missing": None if cal else why,
             # the old threshold came from labels within v{old}'s band (#53): the new version's scores need a band of their own
-            "band_dropped": bool(prev and prev.get("threshold_from") == "band")}
+            "band_dropped": bool(prev and prev.get("threshold_from") == "band"),
+            # the old threshold came from v{old}'s review queue (#55): the new version's bands need a queue of their own
+            "review_dropped": bool(prev and prev.get("threshold_from") == "review")}
 
 
 def retire(dsn, name, version):

@@ -113,11 +113,17 @@ def main(argv=None):
     src = lb.add_mutually_exclusive_group(required=True)
     src.add_argument("--from-column")
     src.add_argument("--csv")
-    src.add_argument("--out", help="with --band: write the rows drawn to this CSV to label (blind), instead of importing")
+    src.add_argument("--out", help="with --band or --review-queue: write the rows drawn to this CSV to label (blind), "
+                                   "instead of importing")
     lb.add_argument("--sample", type=int, default=None, help="with --from-column: a random sample of this many rows")
     lb.add_argument("--band", action="store_true",
                     help="yes/no decisions: draw the --sample rows at random within the top band of the model's scores "
                          "(the rows it answers yes, and at least that many), for calibrate's threshold on a rare answer")
+    lb.add_argument("--review-queue", action="store_true",
+                    help="yes/no decisions: the review queue under the current calibration's bands (#55), every row of "
+                         "the review band and --audit rows drawn at random among those it accepts; then calibrate "
+                         "--with-review takes its threshold from them")
+    lb.add_argument("--audit", type=int, default=100, help="with --review-queue: accepted rows drawn for the audit")
     lb.add_argument("--seed", default="1")
     lb.add_argument("--positive", help="yes/no decisions: the label value that means yes")
     lb.add_argument("--random", action="store_true",
@@ -134,6 +140,9 @@ def main(argv=None):
                     help="choice: one threshold and guarantee per answer (answers with too few labels get no auto)")
     ca.add_argument("--include-manual", action="store_true",
                     help="also fit on hand-picked labels (e.g. exported disagreements); may bias the guarantee")
+    ca.add_argument("--with-review", action="store_true",
+                    help="yes/no: the threshold from the review queue's labels (pgdocket label NAME --review-queue), "
+                         "the review band and an audit of the accepted rows (#55)")
     ca.add_argument("--review", metavar="ANSWERS",
                     help="answers that always go to review, whatever their score (comma-separated): e.g. yes on a "
                          "yes/no decision whose rows are written by people who gain from a yes")
@@ -319,6 +328,19 @@ def _ledger_command(a):
         totals = Worker(a.dsn, api_key=os.environ.get("TYPESAFE_API_KEY") or None, claim_size=a.claim_size,
                         concurrency=a.concurrency, max_usd=a.max_usd, poll=a.poll).run(once=a.once)
         print(json.dumps(totals))
+    elif a.cmd == "label" and a.review_queue:
+        if a.csv or a.random or a.stratified or a.band or a.sample:
+            sys.exit("--review-queue draws the review band and --audit N accepted rows: with --out FILE, or "
+                     "--from-column COL and --positive")
+        r = ledger.draw_review(a.dsn, a.name, a.audit, a.seed, column=a.from_column, positive=a.positive, out=a.out)
+        fmt = lambda x: "none" if x is None else f"{x:.3f}"
+        what = (f"the review band of v{r['version']} (P(yes) from {fmt(r['lo'])} to {fmt(r['threshold'])}: "
+                f"{r['band']:,} rows) and {r['audit']:,} of the {r['accepted']:,} rows it accepts, drawn at random")
+        if a.out:
+            print(f"{r['n']:,} rows to label written to {a.out}, blind (no AI answer): {what}\n"
+                  f"  then: pgdocket label {a.name} --csv {a.out} --positive VALUE; pgdocket calibrate {a.name} --with-review")
+        else:
+            print(f"{r['n']:,} labels imported for {a.name} from {what}")
     elif a.cmd == "label" and a.band:
         if not a.sample or a.csv or a.random or a.stratified:
             sys.exit("--band draws --sample N rows within the top band of the scores: with --from-column COL (and "
@@ -333,7 +355,7 @@ def _ledger_command(a):
             print(f"{r['n']} labels imported for {a.name}, drawn at random within {where}")
     elif a.cmd == "label":
         if a.out:
-            sys.exit("--out writes the rows a band draw takes: add --band and --sample N")
+            sys.exit("--out writes the rows a draw takes: add --band and --sample N, or --review-queue")
         if a.stratified and (a.from_column or a.random):
             sys.exit("--stratified goes with --csv, for a file from pgdocket estimate --by COL --draw")
         n = ledger.import_labels(a.dsn, a.name, column=a.from_column, csv_path=a.csv, sample=a.sample, seed=a.seed,
@@ -347,7 +369,11 @@ def _ledger_command(a):
                 marked = [(r.get("drawn") or "").strip() for r in csv.DictReader(f) if (r.get("label") or "").strip()]
             weighted = sum(x == "by weight" for x in marked)
             in_band = sum(band_mod.parse(x) is not None for x in marked)
-            if weighted:
+            from . import review as review_mod
+            queued = sum(review_mod.parse(x) is not None for x in marked)
+            if queued:                                    # the review queue (#55)
+                kind = "from the review queue" if queued >= n else f"{queued:,} from the review queue, the rest {kind}"
+            elif weighted:
                 kind = "drawn by weight" if weighted >= n else f"{weighted:,} drawn by weight, the rest {kind}"
             elif in_band:                                 # drawn within the top band of the scores (#53)
                 kind = ("drawn within the top band" if in_band >= n
@@ -357,7 +383,7 @@ def _ledger_command(a):
         try:
             cal = ledger.calibrate(a.dsn, a.name, a.precision_target, include_manual=a.include_manual,
                                    per_answer=a.per_answer, recall_target=a.recall_target, harden=a.harden,
-                                   review=a.review)
+                                   review=a.review, with_review=a.with_review)
         except ValueError as e:                       # too few labelled rows with an answer: say why, no traceback
             if "labeled rows" not in str(e):
                 sys.exit(f"{a.name}: {e}")
@@ -457,6 +483,9 @@ def _ledger_command(a):
         if r.get("band_dropped"):
             print(f"  v{r['previous']}'s threshold came from labels within the top band of its scores; v{a.version}'s "
                   f"scores differ, so draw its own band (pgdocket label {a.name} --band --sample N ...) and calibrate again")
+        if r.get("review_dropped"):
+            print(f"  v{r['previous']}'s threshold came from its review queue; v{a.version}'s bands differ, so draw its own "
+                  f"(pgdocket label {a.name} --review-queue --out FILE), label it and calibrate --with-review")
     elif a.cmd == "retire":
         ledger.retire(a.dsn, a.name, a.version)
         print(f"{a.name} v{a.version} retired: it no longer judges new or changed rows")
@@ -696,6 +725,14 @@ def _threshold_summary(cal):
         ok = sum(t is not None for t in cal["thresholds"].values())
         return (f"per answer: {ok} of {len(cal['thresholds'])} answers certified at ≥ {tgt} precision (95 % confidence "
                 f"each); {100 * cal['coverage']:.1f} % of labelled rows auto")
+    if cal.get("threshold_from") == "review":              # from the review queue (#55)
+        q = cal["review_queue"]
+        src = (f"review queue: {q['band_labelled']:,} of the band's {q['band']:,} rows labelled, and {q['audit_labelled']:,} "
+               f"of {q['audit']:,} drawn for the audit among the {q['accepted']:,} rows accepted before")
+        if cal["threshold"] is None:
+            return f"no threshold reaches {tgt} precision with the {src}: `auto` is false everywhere"
+        return (f"auto when the model's score ≥ {cal['threshold']:.3f}: {100 * cal['coverage']:.1f} % of judged rows, "
+                f"precision ≥ {tgt} (95 % confidence), from the {src}")
     if cal.get("threshold_from") == "band":                # from labels drawn within the top band (#53)
         b = cal["band"]
         src = f"{b['labels']} labels in the top band (P(yes) ≥ {b['cut']:.3f}), {b['yes']} of them yes"

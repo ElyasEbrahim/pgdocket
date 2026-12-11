@@ -1,0 +1,381 @@
+{
+ "draws": 500,
+ "labels": 200,
+ "audit": 100,
+ "target": 0.9,
+ "alpha": 0.05,
+ "verdict": {
+  "P": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.0010557620817843868,
+     "significantly_above": [],
+     "passes": true
+    },
+    "confirmation": {
+     "mean_miss": 0.0010706319702602231,
+     "significantly_above": [],
+     "passes": true
+    }
+   },
+   "valid": true,
+   "accepted": 0.1461787117880156
+  },
+  "R": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.0009293680297397769,
+     "significantly_above": [],
+     "passes": true
+    },
+    "confirmation": {
+     "mean_miss": 0.0008773234200743495,
+     "significantly_above": [],
+     "passes": true
+    }
+   },
+   "valid": true,
+   "accepted": 0.1481690503435979
+  },
+  "S": {
+   "tests": {
+    "selection": {
+     "mean_miss": 0.00023048327137546468,
+     "significantly_above": [],
+     "passes": true
+    },
+    "confirmation": {
+     "mean_miss": 0.0003345724907063197,
+     "significantly_above": [],
+     "passes": true
+    }
+   },
+   "valid": true,
+   "accepted": 0.16380182324055675
+  },
+  "decision": "build S"
+ },
+ "tables": {
+  "All cells, both sets": {
+   "P/cell": {
+    "miss": 0.0010631970260223049,
+    "claims": 0.22095167286245354,
+    "accepted": 0.1461787117880156
+   },
+   "P/table": {
+    "miss": 0.0010594795539033458,
+    "claims": 0.22095167286245354,
+    "accepted": 0.14617780383307244
+   },
+   "P/coming": {
+    "miss": 0.001308550185873606,
+    "claims": 0.22095167286245354,
+    "accepted": 0.1461796194585737
+   },
+   "R/cell": {
+    "miss": 0.0009033457249070631,
+    "claims": 0.2191449814126394,
+    "accepted": 0.1481690503435979
+   },
+   "R/table": {
+    "miss": 0.0009219330855018587,
+    "claims": 0.2191449814126394,
+    "accepted": 0.14816669058191148
+   },
+   "R/coming": {
+    "miss": 0.0012973977695167286,
+    "claims": 0.2191449814126394,
+    "accepted": 0.1481714097874661
+   },
+   "S/cell": {
+    "miss": 0.0002825278810408922,
+    "claims": 0.4358252788104089,
+    "accepted": 0.16380182324055675
+   },
+   "S/table": {
+    "miss": 3.345724907063197e-05,
+    "claims": 0.4358252788104089,
+    "accepted": 0.16381125284613324
+   },
+   "S/coming": {
+    "miss": 0.006758364312267658,
+    "claims": 0.4358252788104089,
+    "accepted": 0.16379239311729443
+   },
+   "labels": {
+    "extra": 22.10424907063197,
+    "review": 2362.7169219330854,
+    "stage1_certified": 0.22095167286245354
+   },
+   "achievable": 0.20540218997962853
+  },
+  "The 200 cells where 200 labels at random certified nothing in #51": {
+   "P/cell": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "P/table": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "P/coming": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "R/cell": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "R/table": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "R/coming": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "S/cell": {
+    "miss": 0.00026000000000000003,
+    "claims": 0.265015,
+    "accepted": 0.019596736717672897
+   },
+   "S/table": {
+    "miss": 0.0,
+    "claims": 0.265015,
+    "accepted": 0.01961427158601571
+   },
+   "S/coming": {
+    "miss": 0.00666,
+    "claims": 0.265015,
+    "accepted": 0.019579201832587018
+   },
+   "labels": {
+    "extra": 0.0,
+    "review": 2938.4868699999997,
+    "stage1_certified": 0.0
+   },
+   "achievable": 0.03230739829542048
+  },
+  "The other 69 cells": {
+   "P/cell": {
+    "miss": 0.004144927536231885,
+    "claims": 0.8613913043478261,
+    "accepted": 0.5698851227677709
+   },
+   "P/table": {
+    "miss": 0.004130434782608696,
+    "claims": 0.8613913043478261,
+    "accepted": 0.5698815830593694
+   },
+   "P/coming": {
+    "miss": 0.005101449275362319,
+    "claims": 0.8613913043478261,
+    "accepted": 0.569888661367483
+   },
+   "R/cell": {
+    "miss": 0.0035217391304347826,
+    "claims": 0.8543478260869566,
+    "accepted": 0.5776445585859107
+   },
+   "R/table": {
+    "miss": 0.0035942028985507246,
+    "claims": 0.8543478260869566,
+    "accepted": 0.5776353589352781
+   },
+   "R/coming": {
+    "miss": 0.005057971014492753,
+    "claims": 0.8543478260869566,
+    "accepted": 0.5776537569975128
+   },
+   "S/cell": {
+    "miss": 0.00034782608695652176,
+    "claims": 0.930927536231884,
+    "accepted": 0.5817875812779013
+   },
+   "S/table": {
+    "miss": 0.00013043478260869567,
+    "claims": 0.930927536231884,
+    "accepted": 0.581773517368213
+   },
+   "S/coming": {
+    "miss": 0.007043478260869565,
+    "claims": 0.930927536231884,
+    "accepted": 0.5818016432178957
+   },
+   "labels": {
+    "extra": 86.17453623188405,
+    "review": 693.8185217391305,
+    "stage1_certified": 0.8613913043478261
+   },
+   "achievable": 0.7071262238468983
+  }
+ },
+ "by_domain": {
+  "vehicles": {
+   "P/cell": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "P/table": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "P/coming": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "R/cell": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "R/table": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "R/coming": {
+    "miss": 0.0,
+    "claims": 0.0,
+    "accepted": 0.0
+   },
+   "S/cell": {
+    "miss": 0.00019393939393939395,
+    "claims": 0.19939393939393937,
+    "accepted": 0.013618477901114036
+   },
+   "S/table": {
+    "miss": 0.0,
+    "claims": 0.19939393939393937,
+    "accepted": 0.013640414920361117
+   },
+   "S/coming": {
+    "miss": 0.004363636363636364,
+    "claims": 0.19939393939393937,
+    "accepted": 0.013596540885264227
+   },
+   "labels": {
+    "extra": 0.0,
+    "review": 2771.254109090909,
+    "stage1_certified": 0.0
+   },
+   "achievable": 0.024535050205754087
+  },
+  "movies": {
+   "P/cell": {
+    "miss": 0.004833333333333334,
+    "claims": 0.735638888888889,
+    "accepted": 0.38479412427510945
+   },
+   "P/table": {
+    "miss": 0.005111111111111111,
+    "claims": 0.735638888888889,
+    "accepted": 0.38477251850183763
+   },
+   "P/coming": {
+    "miss": 0.006138888888888889,
+    "claims": 0.735638888888889,
+    "accepted": 0.38481572790259766
+   },
+   "R/cell": {
+    "miss": 0.0043055555555555555,
+    "claims": 0.7265277777777778,
+    "accepted": 0.3925960525028236
+   },
+   "R/table": {
+    "miss": 0.004611111111111111,
+    "claims": 0.7265277777777778,
+    "accepted": 0.3925837650390543
+   },
+   "R/coming": {
+    "miss": 0.006722222222222222,
+    "claims": 0.7265277777777778,
+    "accepted": 0.3926083381355605
+   },
+   "S/cell": {
+    "miss": 0.0006666666666666666,
+    "claims": 0.8686111111111111,
+    "accepted": 0.4413508485440218
+   },
+   "S/table": {
+    "miss": 0.00025,
+    "claims": 0.8686111111111111,
+    "accepted": 0.4412715884995227
+   },
+   "S/coming": {
+    "miss": 0.013055555555555556,
+    "claims": 0.8686111111111111,
+    "accepted": 0.4414301045659362
+   },
+   "labels": {
+    "extra": 73.62508333333334,
+    "review": 1249.603472222222,
+    "stage1_certified": 0.735638888888889
+   },
+   "achievable": 0.5631702223087974
+  },
+  "products": {
+   "P/cell": {
+    "miss": 0.0016470588235294118,
+    "claims": 0.4846029411764706,
+    "accepted": 0.3745512499569449
+   },
+   "P/table": {
+    "miss": 0.0014852941176470588,
+    "claims": 0.4846029411764706,
+    "accepted": 0.37455909654456365
+   },
+   "P/coming": {
+    "miss": 0.0019264705882352942,
+    "claims": 0.4846029411764706,
+    "accepted": 0.37454340338033537
+   },
+   "R/cell": {
+    "miss": 0.0012941176470588234,
+    "claims": 0.4822794117647059,
+    "accepted": 0.3782943625342087
+   },
+   "R/table": {
+    "miss": 0.0012058823529411764,
+    "claims": 0.4822794117647059,
+    "accepted": 0.37829153272247396
+   },
+   "R/coming": {
+    "miss": 0.0015735294117647058,
+    "claims": 0.4822794117647059,
+    "accepted": 0.37829719205806184
+   },
+   "S/cell": {
+    "miss": 0.00029411764705882356,
+    "claims": 0.7803970588235294,
+    "accepted": 0.38127957427119363
+   },
+   "S/table": {
+    "miss": 0.0,
+    "claims": 0.7803970588235294,
+    "accepted": 0.3813056083495212
+   },
+   "S/coming": {
+    "miss": 0.009235294117647059,
+    "claims": 0.7803970588235294,
+    "accepted": 0.3812535402663221
+   },
+   "labels": {
+    "extra": 48.46382352941176,
+    "review": 1960.7088088235294,
+    "stage1_certified": 0.4846029411764706
+   },
+   "achievable": 0.4548643796684404
+  }
+ },
+ "rare_cells": 200
+}
