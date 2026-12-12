@@ -1,7 +1,7 @@
 """A fair replay of pgdocket and DecideSQL: a held-out decider, and the same labels for both (#58)
 
 #51 compared the two systems on DecideSQL's 269 cells, each drawing its labels as designed. A fair replay adds two
-things. Jev's decisions (`decidejev`), a decider that no choice in pgdocket was made on, form cells built exactly as
+things. Jev's decisions (`decidejev`), answers that no choice in pgdocket was made on, form cells built exactly as
 #51 built them. And a third arm gives DecideSQL the same 200 random labels that pgdocket drew in that draw.
 
 Arms, 500 draws per cell, no model calls:

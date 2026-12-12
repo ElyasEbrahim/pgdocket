@@ -43,7 +43,7 @@
   reviewqueue thresholds from the review queue's labels and audits (#55, no API calls)
   imperfect   guarantees with imperfect labels: a free proxy and a few careful labels (#56, no API calls)
   heldout     the checks' cuts fitted on half the labels, measured on the other half (#57, no API calls)
-  decidejev   Jev on DecideSQL's texts and questions, a decider #52 never saw (#58; about $0.35, needs --yes)
+  decidejev   Jev on DecideSQL's texts and questions, answers #52 never saw (#58; about $0.35, needs --yes)
   fairreplay  pgdocket and DecideSQL on the held-out decider and on the same labels (#58, no API calls)
 """
 import argparse

@@ -16,7 +16,7 @@
   - 9,448 product reviews × 2. Twelve product reviews couldn't be rebuilt from the source and were left out.
 - Each text went in one request with all its questions, as DecideSQL asks its system-one deciders.
 - That made 82,408 answers, none missing, for $0.46, at about 45 requests a second.
-- Jev is not among DecideSQL's 18 deciders, so no choice in pgdocket was made on its decisions.
+- Jev is not among DecideSQL's 18 deciders, so these answers are new: no choice in pgdocket was made on them. Earlier choices did use Jev's answers on other data (CFPB complaints, Kubernetes issues), so what is held out is the answers, not the model.
 - Its 21 cells were built exactly as #51 built cells.
 - Only keys and P(yes) are stored ([results/fair-replay/jev](../../results/fair-replay/jev/)).
 
@@ -73,7 +73,7 @@ On Jev's 21 cells, pgdocket's guarantees **hold**, by the rule fixed in #58:
 
 ## Limits
 
-- **One held-out decider and 21 cells,** 17 of them rare. Its four common cells are the held-out test of thresholds that actually accept rows.
+- **One held-out set of answers and 21 cells,** 17 of them rare. The model behind them, Jev, is the one pgdocket was first measured on. Its four common cells are the held-out test of thresholds that actually accept rows.
 - **Same texts and labels.** Jev's decisions are new, but the rows and references are the ones #52 saw through other deciders. New texts with new labels would be a stronger hold-out. Check 5 of the plan, a run on non-public data, is that test.
 - **DecideSQL's code was reimplemented, not run,** as in #51. A test checks that the reimplementation repeats #51's draws exactly.
 

@@ -1,4 +1,4 @@
-"""Jev on DecideSQL's texts and questions: a decider that #52 never saw (#58)
+"""Jev on DecideSQL's texts and questions: answers that #52 never saw (#58)
 
 Every text that DecideSQL's deciders answered goes to Jev in one request with all of its domain's questions. That is how
 DecideSQL asks its system-one deciders (`deciders.py`: the state is the text, and the questions are q0, q1, ... of type

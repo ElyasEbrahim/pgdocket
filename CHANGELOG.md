@@ -6,7 +6,7 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ### Measured (a fair DecideSQL replay: a held-out decider, the same labels, #58)
 - **The question.** #51's 269 cells weren't held out, since #52's floor was chosen on them. The two systems got different labels, and "held everywhere" included 200 cells where pgdocket abstained.
-- **The held-out decider.** `jevbench decidejev` (new, $0.46) asked jev-1.14.0 DecideSQL's own questions on every text its deciders answered, one request per text as DecideSQL asks its system-one deciders: 82,408 answers, none missing. Jev isn't among the 18, so no choice in pgdocket was made on it. Only keys and P(yes) are stored.
+- **The held-out decider.** `jevbench decidejev` (new, $0.46) asked jev-1.14.0 DecideSQL's own questions on every text its deciders answered, one request per text as DecideSQL asks its system-one deciders: 82,408 answers, none missing. Jev isn't among the 18, so no choice in pgdocket was made on these answers (earlier choices used Jev's answers on other data). Only keys and P(yes) are stored.
 - **The replay.** `jevbench fairreplay` (new, no API calls) ran three arms, 500 draws per cell: pgdocket as built, DecideSQL as designed (#51's draws, repeated exactly), and DecideSQL with the same 200 random labels pgdocket drew.
 - **By the rule fixed in #58, pgdocket's guarantees hold on the held-out decider.** On Jev's 21 cells, misses averaged 0.0 % and 0.2 % (worst cell 1.8 %), and count intervals held in 97.5 % (worst cell 93.4 %), with no cell significantly off.
 - **Same labels:** DecideSQL's rules still missed 90 % precision in 30.1 % of draws on the 269 cells, and 33.1 % on Jev's.
