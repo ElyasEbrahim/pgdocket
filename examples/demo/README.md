@@ -1,0 +1,37 @@
+# A walkthrough on real Kubernetes issues
+
+`walkthrough.sh` takes one decision ("which Kubernetes SIG should handle this issue?") through pgdocket:
+1. check it;
+2. run it live;
+3. label it;
+4. get a guarantee and counts;
+5. try a change as a shadow version.
+
+It runs on 3,884 kubernetes/kubernetes issues with the SIG labels the maintainers applied, in its own database (`pgdocket_demo`), recreated on every run.
+
+**Every answer comes through `jevbench recorder`,** so the walkthrough runs two ways:
+
+```bash
+MODE=record examples/demo/walkthrough.sh   # calls Jev once, about $0.05 (capped at $0.12), and keeps every answer
+examples/demo/walkthrough.sh               # replays the kept answers: no network, no API key, the same results
+```
+
+The answers recorded on 14 December 2026 (jev-1.14.0) are in `results/demo/recording.jsonl`. It holds keys and answers only, no issue text. The issues themselves are fetched once with `python -m jevbench.ghissues` into `data/raw/`, which stays out of the repository ([how](../../docs/phase1/kubernetes-triage.md)).
+
+## What it shows (from the recorded run)
+
+| Step | What you see |
+| --- | --- |
+| **A1. Check** 500 labelled issues | Calibration error 0.071 → 0.040. A cut at 0.73 auto-accepts 90.2 % at a guaranteed ≥ 90 % precision (92.5 % observed). *testing* is flagged: 7 of 11 right. Each SIG's count among 2,550 issues, with its interval: *node* 852 (746–957); *testing* 46 (12–103), by betting |
+| **A2. Live** | 300 issues inserted at 10 a second are answered as they arrive and stored with their version (`docket.v_triage`) |
+| **A3. Labels and a guarantee** | 200 labels: calibration error 0.041 → 0.026, and the `auto` column certified at ≥ 90 % precision. On all 300 live issues, 91.3 % of the auto-routed ones were right |
+| **A4. Counts** | `pgdocket estimate`: each SIG's true count among the 300, with its interval; betting where labels are few |
+| **B1. A shadow version** | Without the SIG descriptions, 3.0 % of answers change, against 0.5 % when the same version is asked again: 2.5 % [0.5, 5.0] are due to the change. Where the versions disagree, all 6 rows labelled: the old version right 3 times, the new one never. Accuracy −1.5 points [−3.5, 0.0], for 14 % fewer tokens. The verdict is "no clear difference", and the old version stays active |
+
+Replayed with no API key, every figure above comes out the same. Only a token average differs slightly (1,036 against 1,038 per row).
+
+## Limits
+
+- **The issues are public.** The model may have seen older ones in training. On issues newer than the model, it did at least as well ([#61](../../docs/phase1/fresh-issues.md)).
+- **Replay repeats one run exactly,** the model's noise included. To measure that noise again, record a new run.
+- **Rows that steer the model** (an author who plants instructions) need live calls for new text: `pgdocket check --steer`, see [steering](../../docs/phase1/steering.md).

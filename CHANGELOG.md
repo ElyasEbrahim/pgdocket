@@ -4,6 +4,30 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-14
 
+### Added (a walkthrough that replays offline)
+- **[examples/demo](examples/demo/README.md)** takes one decision on real Kubernetes issues through every step, in its own database. The steps:
+  - check 500 labelled issues;
+  - run it live on 300 arriving issues;
+  - label 200 and calibrate;
+  - estimate counts;
+  - compare a shadow version without the SIG descriptions.
+- **Recorded once** through `jevbench recorder` for $0.054 (jev-1.14.0, 1,296 answers, `results/demo/recording.jsonl`).
+- **Replayed with no API key,** every figure came out the same.
+- **On the 300 live issues,** the certified `auto` column was right on 91.3 %. The shadow version changed 2.5 % [0.5, 5.0] of answers beyond noise, and the old version stays.
+
+### Measured (issues newer than the model, #61)
+- **The question.** Every guarantee so far was measured on public data the model may have seen in training.
+- **The test.** `pgdocket check` ran on the 261 kubernetes/kubernetes issues filed from 15 October to 13 December 2026, after jev-1.14.0's release, with one in-scope SIG label each. It used jev-1.14.0 and ran through `jevbench recorder`, so the run replays exactly. It cost $0.012.
+- **Agreement.** 94.6 % [92.0, 96.9], against 91.7 % for the same model on 300 issues from the first half of 2026. No sign that public data flattered the model.
+- **Held out** (#57's split, by the rule fixed in #61): at 90 %, a cut was certified in every split and auto-routed a median 98.5 %, at 95.5 % pooled precision. The claim holds. 95 % was certified too rarely to test.
+- **Replay.** Replayed offline with no key, the check returned the same 261 answers.
+- **Docs.** [Issues newer than the model](docs/phase1/fresh-issues.md) (new) and the READMEs.
+
+### Changed (the recorder replays re-asks faithfully)
+- **Occurrences.** A request sent again in one run (a re-ask, as `compare` and the drift checks make on purpose) is recorded and replayed as its own occurrence, so replay keeps the model's run-to-run noise where a run measures it.
+- **Restarting the count.** Counting restarts with the server, or on `POST /reset`. Replay past the last recorded occurrence serves the last one.
+- **`--store`** can be set from the compose file (`RECORDER_STORE`).
+
 ### Added (a recorder for offline runs)
 - **`jevbench recorder`** is a `/v1/systemone` server that records a model's answers once and replays them exactly.
   - **Record mode:** it forwards what isn't recorded yet and keeps the answer.

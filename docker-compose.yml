@@ -83,7 +83,7 @@ services:
       PYTHONPATH: /work/harness:/work
       TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
     entrypoint: ["python", "-m", "jevbench.cli", "recorder"]
-    command: ["--mode", "${RECORDER_MODE:-replay}", "--max-usd", "${RECORDER_MAX_USD:-0.25}"]
+    command: ["--mode", "${RECORDER_MODE:-replay}", "--max-usd", "${RECORDER_MAX_USD:-0.25}", "--store", "${RECORDER_STORE:-results/demo/recording.jsonl}"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/health', timeout=2)"]
       interval: 2s

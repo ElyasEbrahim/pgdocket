@@ -1,0 +1,32 @@
+[
+  {
+    "name": "node"
+  },
+  {
+    "name": "api-machinery"
+  },
+  {
+    "name": "scheduling"
+  },
+  {
+    "name": "network"
+  },
+  {
+    "name": "storage"
+  },
+  {
+    "name": "apps"
+  },
+  {
+    "name": "auth"
+  },
+  {
+    "name": "cli"
+  },
+  {
+    "name": "testing"
+  },
+  {
+    "name": "instrumentation"
+  }
+]

@@ -44,7 +44,7 @@ pip install "git+https://github.com/ElyasEbrahim/pgdocket"      # Python 3.10+; 
 pgdocket --version
 ```
 
-Or as a container: `docker build -t pgdocket .` from this repository. **New here?** The [5-minute quickstart](examples/quickstart/README.md) runs Postgres, the worker and 60 synthetic support tickets with Docker, through to calibration and trying a change before switching it on. It costs well under $0.01 in API calls.
+Or as a container: `docker build -t pgdocket .` from this repository. **New here?** The [5-minute quickstart](examples/quickstart/README.md) runs Postgres, the worker and 60 synthetic support tickets with Docker, through to calibration and trying a change before switching it on. It costs well under $0.01 in API calls. **On real data, offline:** [examples/demo](examples/demo/README.md) takes a decision on Kubernetes issues from check to shadow version, replaying recorded answers with no API key.
 
 ## Try it on your own data: `pgdocket check`
 
@@ -56,7 +56,7 @@ pgdocket check --table public.tickets --key id --text subject,body \
   --options billing,technical,security,sales --label-column team --yes
 ```
 
-On two years of Kubernetes issues, routing to 10 teams (SIGs) agreed with the human labels **88.8 %** of the time. With precision ≥ 90 % guaranteed at 95 % confidence, **a cut fitted on 250 labels auto-routed a median 79 % of the other 250 issues, at 94 % precision**. On all 500 labels the cut covers 90 %, but that figure was measured on the labels that chose it ([held out](docs/phase1/held-out.md), [write-up](docs/phase1/kubernetes-triage.md), [report](results/check-k8s-sig/report.md)). The report also gives each SIG's count of issues with its confidence interval. Full usage: [pgdocket/README.md](pgdocket/README.md).
+On two years of Kubernetes issues, routing to 10 teams (SIGs) agreed with the human labels **88.8 %** of the time. With precision ≥ 90 % guaranteed at 95 % confidence, **a cut fitted on 250 labels auto-routed a median 79 % of the other 250 issues, at 94 % precision**. On all 500 labels the cut covers 90 %, but that figure was measured on the labels that chose it ([held out](docs/phase1/held-out.md), [write-up](docs/phase1/kubernetes-triage.md), [report](results/check-k8s-sig/report.md)). The report also gives each SIG's count of issues with its confidence interval. On 261 issues filed after jev-1.14 was released, which it can't have seen, it agreed with the labels 94.6 % of the time (91.7 % on older issues), and the held-out guarantee held ([details](docs/phase1/fresh-issues.md)). Full usage: [pgdocket/README.md](pgdocket/README.md).
 
 ## What pgdocket does, and will do
 

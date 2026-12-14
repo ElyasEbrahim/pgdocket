@@ -46,7 +46,7 @@ pip install "git+https://github.com/ElyasEbrahim/pgdocket"      # 需要 Python 
 pgdocket --version
 ```
 
-也可以使用容器：在本仓库中运行 `docker build -t pgdocket .`。**第一次使用？** [5 分钟快速上手](examples/quickstart/README.md)（英文）会用 Docker 启动 Postgres、worker 和 60 条合成的客服工单，一直演示到校准，以及在切换之前先试用一项修改。API 费用远低于 0.01 美元。
+也可以使用容器：在本仓库中运行 `docker build -t pgdocket .`。**第一次使用？** [5 分钟快速上手](examples/quickstart/README.md)（英文）会用 Docker 启动 Postgres、worker 和 60 条合成的客服工单，一直演示到校准，以及在切换之前先试用一项修改。API 费用远低于 0.01 美元。**真实数据、离线运行：** [examples/demo](examples/demo/README.md)（英文）在 Kubernetes issue 上把一个判断从检查一直走到影子版本，回放已录制的答案，无需 API 密钥。
 
 ## 在你自己的数据上试用：`pgdocket check`
 
@@ -58,7 +58,7 @@ pgdocket check --table public.tickets --key id --text subject,body \
   --options billing,technical,security,sales --label-column team --yes
 ```
 
-在两年的 Kubernetes issue 上，把 issue 分派给 10 个团队（SIG）的结果与人工标注的一致率为 **88.8%**；在以 95% 置信度保证精确率 ≥ 90% 的前提下，**用 250 条标注拟合的阈值，在另外 250 条 issue 上自动分派的比例中位数为 79%，精确率为 94%**。用全部 500 条标注时阈值覆盖 90%，但这个数字是在选出阈值的同一批标注上测得的（[留出检验](docs/phase1/held-out.md)、[说明](docs/phase1/kubernetes-triage.md)、[报告](results/check-k8s-sig/report.md)，均为英文）。报告还给出每个 SIG 的 issue 数及其置信区间。完整用法：[pgdocket/README.md](pgdocket/README.md)（英文）。
+在两年的 Kubernetes issue 上，把 issue 分派给 10 个团队（SIG）的结果与人工标注的一致率为 **88.8%**；在以 95% 置信度保证精确率 ≥ 90% 的前提下，**用 250 条标注拟合的阈值，在另外 250 条 issue 上自动分派的比例中位数为 79%，精确率为 94%**。用全部 500 条标注时阈值覆盖 90%，但这个数字是在选出阈值的同一批标注上测得的（[留出检验](docs/phase1/held-out.md)、[说明](docs/phase1/kubernetes-triage.md)、[报告](results/check-k8s-sig/report.md)，均为英文）。报告还给出每个 SIG 的 issue 数及其置信区间。在 jev-1.14 发布之后提交的 261 个 issue 上（模型不可能见过这些数据），它与标注的一致率为 94.6%（在较早的 issue 上为 91.7%），留出检验下保证依然成立（[详情](docs/phase1/fresh-issues.md)，英文）。完整用法：[pgdocket/README.md](pgdocket/README.md)（英文）。
 
 ## pgdocket 能做什么，以及将要做什么
 

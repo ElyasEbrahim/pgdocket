@@ -104,9 +104,9 @@ def summarise(rows, target):
     return s
 
 
-def run(results="results", out="results/heldout", splits=1000):
+def run(results="results", out="results/heldout", splits=1000, checks=CHECKS):
     report = {"splits": splits, "alpha": ALPHA, "checks": {}}
-    for name in CHECKS:
+    for name in checks:
         score, correct, positives, cfg = load(os.path.join(results, name))
         entry = {"question": cfg.question, "kind": cfg.kind, "n": len(score), "targets": {}}
         for t in TARGETS:

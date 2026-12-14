@@ -6,8 +6,10 @@ Point pgdocket at it (`--backend http://recorder:8090/v1/systemone`) and every r
 - replay: only recorded answers are served. Anything else gets 404, so a demo never calls out by surprise.
 
 Answers are keyed by a SHA-256 of the request body (the model, the rows' text and the question), canonicalised so key
-order doesn't matter. Only the key and the answer are stored, never the request, so the store holds no row text.
-Replaying returns exactly the recorded answer, which removes the model's run-to-run noise from a demo.
+order doesn't matter, and by occurrence: the second time a run sends the same request (a re-ask, as `compare` and the
+drift checks make on purpose) is recorded and replayed as the second answer, not the first. Counting restarts with
+the server, or on POST /reset. Replay past the last recorded occurrence serves the last one. Only keys and answers are
+stored, never the request, so the store holds no row text. A replayed run gets exactly the recorded answers in order.
 
 TypeSafe's key goes only to TypeSafe: with another upstream (a local model, a test server) it is never sent. Recording
 stops at `max_usd`, counted from the answers' input tokens at jev-1.13's list price.
@@ -37,7 +39,7 @@ def is_typesafe(url):
 
 
 class Store:
-    """Recorded answers in a JSON-lines file: {"key": ..., "answer": ...} per line, appended as they arrive."""
+    """Recorded answers in a JSON-lines file: {"key": ..., "n": occurrence, "answer": ...} per line, appended."""
 
     def __init__(self, path):
         self.path, self.lock, self.answers = path, threading.Lock(), {}
@@ -46,21 +48,25 @@ class Store:
                 for line in f:
                     if line.strip():
                         r = json.loads(line)
-                        self.answers[r["key"]] = r["answer"]
+                        self.answers.setdefault(r["key"], {})[int(r.get("n", 1))] = r["answer"]
 
-    def get(self, key):
-        return self.answers.get(key)
+    def get(self, key, n):
+        return self.answers.get(key, {}).get(n)
 
-    def put(self, key, answer):
+    def last(self, key):
+        got = self.answers.get(key)
+        return got[max(got)] if got else None
+
+    def put(self, key, n, answer):
         with self.lock:
-            if key in self.answers:
+            if n in self.answers.get(key, {}):
                 return
-            self.answers[key] = answer
+            self.answers.setdefault(key, {})[n] = answer
             with open(self.path, "a") as f:
-                f.write(json.dumps({"key": key, "answer": answer}, separators=(",", ":")) + "\n")
+                f.write(json.dumps({"key": key, "n": n, "answer": answer}, separators=(",", ":")) + "\n")
 
     def __len__(self):
-        return len(self.answers)
+        return sum(len(v) for v in self.answers.values())
 
 
 class Recorder:
@@ -71,7 +77,7 @@ class Recorder:
         self.api_key = api_key if is_typesafe(upstream) else None      # never to anyone else
         if mode == "record" and is_typesafe(upstream) and not api_key:
             raise ValueError("record mode against TypeSafe needs TYPESAFE_API_KEY")
-        self.tokens, self.forwarded, self.lock = 0, 0, threading.Lock()
+        self.tokens, self.forwarded, self.lock, self.seen = 0, 0, threading.Lock(), {}
 
     @property
     def spent(self):
@@ -83,16 +89,21 @@ class Recorder:
             key = request_key(body)
         except (ValueError, UnicodeDecodeError):
             return 400, {"error": "the request body is not JSON"}
-        hit = self.store.get(key)
+        with self.lock:
+            n = self.seen[key] = self.seen.get(key, 0) + 1          # this request's occurrence in the run
+        hit = self.store.get(key, n)
         if hit is not None:
             return 200, hit
         if self.mode == "replay":
+            last = self.store.last(key)
+            if last is not None:
+                return 200, last
             return 404, {"error": "not recorded: run this request once with the recorder in record mode"}
         if self.spent >= self.max_usd:
             return 402, {"error": f"recording stopped at ${self.spent:.4f}: the cap is ${self.max_usd}"}
         status, answer = self._forward(body)
         if status == 200:
-            self.store.put(key, answer)
+            self.store.put(key, n, answer)
             with self.lock:
                 self.forwarded += 1
                 self.tokens += int((answer.get("usage") or {}).get("input_tokens", 0))
@@ -130,6 +141,10 @@ def make_server(recorder, host="0.0.0.0", port=8090):
             self.wfile.write(out)
 
         def do_POST(self):
+            if self.path.rstrip("/") == "/reset":                 # a new run: occurrences count from 1 again
+                with recorder.lock:
+                    recorder.seen.clear()
+                return self._send(200, {"reset": True})
             if not self.path.rstrip("/").endswith("/v1/systemone"):
                 return self._send(404, {"error": "only POST /v1/systemone"})
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0))

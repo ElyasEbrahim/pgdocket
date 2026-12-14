@@ -1,0 +1,121 @@
+{
+  "splits": 1000,
+  "alpha": 0.05,
+  "checks": {
+    "check-k8s-fresh": {
+      "question": "Which Kubernetes SIG (special interest group) should handle this issue?",
+      "kind": "choice",
+      "n": 261,
+      "targets": {
+        "0.95": {
+          "all_500": {
+            "share": 0.9042145593869731,
+            "n": 236,
+            "right": 231,
+            "precision": 0.9788135593220338,
+            "recall": null,
+            "threshold": 0.86
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 0.067,
+            "share_median": 0.9236641221374046,
+            "share_p10": 0.8824427480916031,
+            "share_p90": 0.9709923664122138,
+            "precision_median": 0.9590163934426229,
+            "precision_p10": 0.937984496124031,
+            "precision_p90": 0.9664985994397759,
+            "precision_pooled": 0.9544725478099938,
+            "below_target": 0.2835820895522388,
+            "fit_share_median": 0.9461538461538461,
+            "fit_precision_median": 0.991869918699187,
+            "optimism_mean": 0.036432300372197364,
+            "threshold_median": 0.7380000000000002,
+            "stands": true
+          }
+        },
+        "0.9": {
+          "all_500": {
+            "share": 1.0,
+            "n": 261,
+            "right": 247,
+            "precision": 0.946360153256705,
+            "recall": null,
+            "threshold": 0.45
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.9847328244274809,
+            "share_p10": 0.9389312977099237,
+            "share_p90": 1.0,
+            "precision_median": 0.9465648854961832,
+            "precision_p10": 0.9312977099236641,
+            "precision_p90": 0.984,
+            "precision_pooled": 0.955141077833082,
+            "below_target": 0.0,
+            "fit_share_median": 1.0,
+            "fit_precision_median": 0.959349593495935,
+            "optimism_mean": 0.002004101020209279,
+            "threshold_median": 0.53,
+            "stands": true
+          }
+        },
+        "0.85": {
+          "all_500": {
+            "share": 1.0,
+            "n": 261,
+            "right": 247,
+            "precision": 0.946360153256705,
+            "recall": null,
+            "threshold": 0.45
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.9923664122137404,
+            "share_p10": 0.9847328244274809,
+            "share_p90": 1.0,
+            "precision_median": 0.9465648854961832,
+            "precision_p10": 0.9312977099236641,
+            "precision_p90": 0.9689922480620154,
+            "precision_pooled": 0.949431936186088,
+            "below_target": 0.0,
+            "fit_share_median": 1.0,
+            "fit_precision_median": 0.9461538461538461,
+            "optimism_mean": -0.0036411823270442634,
+            "threshold_median": 0.52,
+            "stands": true
+          }
+        },
+        "0.8": {
+          "all_500": {
+            "share": 1.0,
+            "n": 261,
+            "right": 247,
+            "precision": 0.946360153256705,
+            "recall": null,
+            "threshold": 0.45
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.9923664122137404,
+            "share_p10": 0.9847328244274809,
+            "share_p90": 1.0,
+            "precision_median": 0.9465648854961832,
+            "precision_p10": 0.9312977099236641,
+            "precision_p90": 0.9689922480620154,
+            "precision_pooled": 0.9494323251592258,
+            "below_target": 0.0,
+            "fit_share_median": 1.0,
+            "fit_precision_median": 0.9461538461538461,
+            "optimism_mean": -0.0036762003965438075,
+            "threshold_median": 0.52,
+            "stands": true
+          }
+        }
+      }
+    }
+  }
+}

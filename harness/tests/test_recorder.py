@@ -51,14 +51,18 @@ def test_record_then_replay_exactly(tmp_path, upstream):
     store = tmp_path / "rec.jsonl"
     rec = R.Recorder(R.Store(str(store)), "record", url, api_key="k", max_usd=1.0)
     s1, a1 = rec.handle(_body())
-    s2, a2 = rec.handle(_body())                    # recorded: not forwarded again
-    assert s1 == s2 == 200 and a1 == a2 and seen["hits"] == 1
-    assert rec.spent == pytest.approx(1000 * R.USD_PER_INPUT_TOKEN)
+    s2, a2 = rec.handle(_body())                    # a re-ask: recorded as the second occurrence
+    assert s1 == s2 == 200 and seen["hits"] == 2 and a1 != a2
+    assert rec.spent == pytest.approx(2000 * R.USD_PER_INPUT_TOKEN)
     assert ROW_TEXT not in store.read_text()        # only keys and answers
+
+    again = R.Recorder(R.Store(str(store)), "record", url, max_usd=1.0)    # a rerun in record mode: nothing paid
+    assert again.handle(_body()) == (200, a1) and again.handle(_body()) == (200, a2) and seen["hits"] == 2
+
     replay = R.Recorder(R.Store(str(store)), "replay", url)
-    assert replay.handle(_body()) == (200, a1)
+    assert [replay.handle(_body()) for _ in range(3)] == [(200, a1), (200, a2), (200, a2)]   # past the last: the last
     status, err = replay.handle(_body(text="another issue"))
-    assert status == 404 and "not recorded" in err["error"] and seen["hits"] == 1
+    assert status == 404 and "not recorded" in err["error"] and seen["hits"] == 2
 
 
 def test_cap_stops_recording(tmp_path, upstream):
@@ -93,6 +97,8 @@ def test_server_round_trip(tmp_path, upstream):
         c.request("GET", "/health")
         h = json.loads(c.getresponse().read())
         assert h["mode"] == "record" and h["recorded"] == 1 and h["forwarded"] == 1
+        c.request("POST", "/reset", body=b"{}")
+        assert json.loads(c.getresponse().read()) == {"reset": True} and rec.seen == {}
     finally:
         srv.shutdown()
 
@@ -108,7 +114,10 @@ def test_pgdocket_backend_talks_to_it(tmp_path, upstream):
         b = Backend(f"http://127.0.0.1:{srv.server_address[1]}/v1/systemone", api_key="k", model="m")
         assert b.api_key is None and not b.paid
         first = b.judge([{"body": ROW_TEXT}], "noul", "Which SIG?")
-        again = b.judge([{"body": ROW_TEXT}], "noul", "Which SIG?")
-        assert first == again and seen["hits"] == 1
+        b2 = R.Recorder(R.Store(str(tmp_path / "rec.jsonl")), "replay", url)          # replayed offline
+        assert b2.handle(json.dumps({"model": "m", "state": {"rows": [{"body": ROW_TEXT}], "condition": "Which SIG?"},
+                                     "questions": {"r0": __import__("pgdocket.backend", fromlist=["x"])
+                                                   .build_question("noul", "Which SIG?", None, 0)}}).encode()
+                         )[1]["answers"]["r0"] == first[0] and seen["hits"] == 1
     finally:
         srv.shutdown()

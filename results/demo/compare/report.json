@@ -1,0 +1,116 @@
+{
+  "n": 200,
+  "changed": 0.03,
+  "noise": 0.005,
+  "excess": 0.025,
+  "excess_ci": [
+    0.005,
+    0.05
+  ],
+  "transitions": [
+    {
+      "old": "api-machinery",
+      "new": "storage",
+      "rows": 2
+    },
+    {
+      "old": "testing",
+      "new": "storage",
+      "rows": 1
+    },
+    {
+      "old": "node",
+      "new": "network",
+      "rows": 1
+    },
+    {
+      "old": "api-machinery",
+      "new": "apps",
+      "rows": 1
+    },
+    {
+      "old": "testing",
+      "new": "cli",
+      "rows": 1
+    }
+  ],
+  "counts_old": {
+    "node": 75,
+    "api-machinery": 47,
+    "scheduling": 41,
+    "auth": 9,
+    "network": 8,
+    "storage": 6,
+    "testing": 5,
+    "cli": 4,
+    "apps": 4,
+    "instrumentation": 1
+  },
+  "counts_new": {
+    "node": 74,
+    "api-machinery": 44,
+    "scheduling": 41,
+    "auth": 9,
+    "storage": 9,
+    "network": 9,
+    "cli": 5,
+    "apps": 5,
+    "testing": 3,
+    "instrumentation": 1
+  },
+  "tokens_per_row_old": 1037.775,
+  "tokens_per_row_new": 897.5,
+  "labels": 200,
+  "disagreements": 6,
+  "disagreements_labelled": 6,
+  "disagreements_right": {
+    "current": 3,
+    "new": 0,
+    "neither": 3
+  },
+  "sign_test_p": 0.25,
+  "accuracy_old": 0.945,
+  "accuracy_new": 0.93,
+  "gain_from": "disagreements",
+  "accuracy_gain": -0.015,
+  "accuracy_gain_ci": [
+    -0.035,
+    0.0
+  ],
+  "calibration_labels": 200,
+  "calibration": {
+    "current": {
+      "n_labels": 200,
+      "precision_target": 0.9,
+      "ece_raw": 0.04130000000000006,
+      "ece_calibrated": 0.026451877917596713,
+      "threshold": 0.36,
+      "auto_share": 1.0,
+      "mode": "overall",
+      "thresholds": null,
+      "below_target": []
+    },
+    "new": {
+      "n_labels": 200,
+      "precision_target": 0.9,
+      "ece_raw": 0.05525000000000005,
+      "ece_calibrated": 0.03696819339117757,
+      "threshold": 0.5895,
+      "auto_share": 0.95,
+      "mode": "overall",
+      "thresholds": null,
+      "below_target": [
+        "auth",
+        "storage"
+      ]
+    }
+  },
+  "verdict": "no clear difference",
+  "reasons": [
+    "The new version changes 3.0 % of answers, against 0.5 % when the current one is simply asked again: 2.5 % more [0.5 %, 5.0 %] are due to the change.",
+    "The versions disagree on 6 of 200 rows, all labelled: the current one was right on 3, the new one on 0, neither on 3 (exact sign test p = 0.25). Accuracy difference: -1.5 pp [-3.5 pp, +0.0 pp]. No difference is detectable: the new version is between 3.5 pp less and 0.0 pp more accurate.",
+    "Auto-accept at \u2265 90 % precision (95 % confidence), each version calibrated on the same 200 labels as `calibrate` would use: current 100.0 % of compared rows, new 95.0 %.",
+    "Answers whose auto-accepted rows are demonstrably below the target: current: none; new: auth, storage.",
+    "Tokens per row: 1038 \u2192 898 (-14 %). Promote for the saving only if losing up to 3.5 pp of accuracy is acceptable."
+  ]
+}

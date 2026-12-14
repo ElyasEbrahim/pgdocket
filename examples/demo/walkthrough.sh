@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# A walkthrough on real Kubernetes issues: check a decision, run it live, label, get a guarantee and counts, then
+# try a change as a shadow version. Run from the repository root, with Docker.
+#
+#   MODE=record examples/demo/walkthrough.sh    # calls Jev once (about $0.05, capped) and keeps every answer
+#   examples/demo/walkthrough.sh                # replays the kept answers: no network, no API key, same results
+#
+# It needs the Kubernetes issues in data/raw/github_kubernetes.jsonl (`python -m jevbench.ghissues`, see
+# docs/phase1/kubernetes-triage.md). It runs in its own database, pgdocket_demo, recreated on every run.
+set -euo pipefail
+
+MODE="${MODE:-replay}"
+STORE="${STORE:-results/demo/recording.jsonl}"
+DB=postgresql://postgres:bench@db:5432/pgdocket_demo
+REC=http://recorder:8090/v1/systemone
+Q="Which Kubernetes SIG (special interest group) should handle this issue?"
+COMPOSE=(docker compose -f docker-compose.yml)
+if [ -f misc/dns-pin.yml ]; then COMPOSE+=(-f misc/dns-pin.yml); fi       # a local DNS workaround, when present
+
+pg()    { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" --entrypoint python bench -m pgdocket "$@"; }
+bench() { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" bench "$@"; }
+sql()   { "${COMPOSE[@]}" exec -T db psql -U postgres -d pgdocket_demo -c "$1"; }
+value() { "${COMPOSE[@]}" exec -T db psql -U postgres -d pgdocket_demo -tAc "$1"; }
+step()  { printf '\n== %s\n' "$*"; }
+
+step "0. A fresh database with the Kubernetes issues; the recorder in $MODE mode"
+"${COMPOSE[@]}" up -d --wait db
+"${COMPOSE[@]}" exec -T db psql -U postgres -q -c "DROP DATABASE IF EXISTS pgdocket_demo" -c "CREATE DATABASE pgdocket_demo"
+bench load-github
+bench replay --create-only
+pg install
+RECORDER_MODE="$MODE" RECORDER_STORE="$STORE" RECORDER_MAX_USD="${MAX_USD:-0.12}" \
+  "${COMPOSE[@]}" --profile demo up -d --wait --force-recreate recorder    # a fresh start: occurrences from 1
+
+step "A1. Can I automate this column? Check 500 labelled issues"
+pg check --table demo.k8s_issues --key number --text title,body --kind choice --question "$Q" \
+  --options-file examples/k8s_sig_options.json --label-column sig --sample 500 \
+  --backend "$REC" --model jev-1.14.0 --yes --out results/demo/check
+sed -n '/## Recommendations/,/## Agreement/p' results/demo/check/report.md
+
+step "A2. Make it a decision. 300 issues arrive, 10 a second, and are answered as they come"
+pg create triage --table demo.k8s_live --key number --text title,body --kind choice --question "$Q" \
+  --options-file examples/k8s_sig_options.json --backend "$REC" --model jev-1.14.0
+docker rm -f pgdocket-demo-worker >/dev/null 2>&1 || true
+"${COMPOSE[@]}" --profile tools run -d --name pgdocket-demo-worker -e DATABASE_URL="$DB" \
+  --entrypoint python bench -m pgdocket worker --poll 1 >/dev/null
+bench replay --n 300 --rate 10
+for _ in $(seq 120); do                                                   # let the worker finish what it claimed
+  [ "$(value "SELECT count(*) FROM docket.v_triage WHERE status <> 'judged'")" = "0" ] && break
+  sleep 1
+done
+docker stop pgdocket-demo-worker >/dev/null && docker rm pgdocket-demo-worker >/dev/null
+sql "SELECT status, count(*) FROM docket.v_triage GROUP BY status"
+
+step "A3. Label 200 issues; calibrate for precision >= 90 % at 95 % confidence"
+pg label triage --from-column sig --sample 200
+pg calibrate triage --precision-target 0.9
+sql "SELECT v.auto, count(*) AS issues, round(avg((v.answer = t.sig)::int), 3) AS share_right
+     FROM docket.v_triage v JOIN demo.k8s_live t ON t.number::text = v.key::text GROUP BY v.auto ORDER BY v.auto"
+
+step "A4. How many issues truly belong to each SIG?"
+pg estimate triage
+
+step "B1. Change it without surprises: drop the SIG descriptions, as a shadow version"
+pg revise triage --options-file examples/demo/sig-options-plain.json
+pg compare triage 2 --sample 200 --run --out results/demo/compare
+sed -n '1,30p' results/demo/compare/report.md
+
+step "Done ($MODE)"
+"${COMPOSE[@]}" --profile demo exec -T recorder python -c \
+  "import urllib.request; print(urllib.request.urlopen('http://localhost:8090/health').read().decode())"

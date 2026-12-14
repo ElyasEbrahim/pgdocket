@@ -1,0 +1,690 @@
+{
+  "docket_version": "0.1.0a2",
+  "created_at": "2026-12-14T12:03:19+00:00",
+  "config": {
+    "table": "demo.k8s_issues",
+    "key": "number",
+    "text": [
+      "title",
+      "body"
+    ],
+    "kind": "choice",
+    "question": "Which Kubernetes SIG (special interest group) should handle this issue?",
+    "options": [
+      {
+        "name": "node",
+        "description": "kubelet, container runtime (CRI), pod lifecycle and resources on a node"
+      },
+      {
+        "name": "api-machinery",
+        "description": "API server, etcd storage layer, CRDs, admission webhooks, client libraries, garbage collection"
+      },
+      {
+        "name": "scheduling",
+        "description": "kube-scheduler, pod placement, preemption, scheduling plugins"
+      },
+      {
+        "name": "network",
+        "description": "Services, kube-proxy, DNS, Ingress and Gateway, network policies"
+      },
+      {
+        "name": "storage",
+        "description": "volumes, PersistentVolumes, CSI drivers, storage classes"
+      },
+      {
+        "name": "apps",
+        "description": "workload controllers: Deployments, StatefulSets, DaemonSets, Jobs, CronJobs"
+      },
+      {
+        "name": "auth",
+        "description": "authentication, authorization and RBAC, service accounts, certificates"
+      },
+      {
+        "name": "cli",
+        "description": "kubectl and kustomize"
+      },
+      {
+        "name": "testing",
+        "description": "test infrastructure and the e2e test framework"
+      },
+      {
+        "name": "instrumentation",
+        "description": "metrics, logging, events, tracing"
+      }
+    ],
+    "label_column": "sig",
+    "label_file": null,
+    "positive": null,
+    "where": null,
+    "sample": 500,
+    "seed": "1",
+    "backend": "http://recorder:8090/v1/systemone",
+    "model": "jev-1.14.0",
+    "batch_size": 1,
+    "repeat": 0,
+    "batch_test": 0,
+    "steer": 0,
+    "untrusted": false,
+    "precision_target": 0.9,
+    "alpha": 0.05,
+    "max_usd": 1.0,
+    "out": "results/demo/check"
+  },
+  "backend": {
+    "url": "http://recorder:8090/v1/systemone",
+    "model": "jev-1.14.0",
+    "batch_size": 1
+  },
+  "sample": {
+    "labeled_rows": 500,
+    "rows_in_scope": 2550,
+    "table_rows": 3884,
+    "label_counts": {
+      "node": 167,
+      "api-machinery": 114,
+      "scheduling": 64,
+      "network": 43,
+      "storage": 34,
+      "apps": 23,
+      "auth": 17,
+      "cli": 15,
+      "instrumentation": 14,
+      "testing": 9
+    }
+  },
+  "analysis": {
+    "per_answer": [
+      {
+        "answer": "node",
+        "answered": 166,
+        "auto": 148,
+        "right": 142,
+        "precision": 0.9594594594594594,
+        "lower": 0.9215567025340838,
+        "upper": 0.9821997661686687,
+        "below_target": false,
+        "own_threshold": 0.59,
+        "own_auto": 158
+      },
+      {
+        "answer": "api-machinery",
+        "answered": 122,
+        "auto": 114,
+        "right": 103,
+        "precision": 0.9035087719298246,
+        "lower": 0.8453407329308403,
+        "upper": 0.9449412679905629,
+        "below_target": false,
+        "own_threshold": 0.97,
+        "own_auto": 93
+      },
+      {
+        "answer": "scheduling",
+        "answered": 56,
+        "auto": 53,
+        "right": 53,
+        "precision": 1.0,
+        "lower": 0.945044511534822,
+        "upper": 1.0,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "network",
+        "answered": 43,
+        "auto": 38,
+        "right": 37,
+        "precision": 0.9736842105263158,
+        "lower": 0.8811458772994393,
+        "upper": 0.998651087065512,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "storage",
+        "answered": 30,
+        "auto": 26,
+        "right": 25,
+        "precision": 0.9615384615384616,
+        "lower": 0.8301687769996162,
+        "upper": 0.9980291257134511,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "apps",
+        "answered": 19,
+        "auto": 17,
+        "right": 14,
+        "precision": 0.8235294117647058,
+        "lower": 0.6043585665551788,
+        "upper": 0.950101845442577,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "cli",
+        "answered": 17,
+        "auto": 17,
+        "right": 15,
+        "precision": 0.8823529411764706,
+        "lower": 0.6738069369165216,
+        "upper": 0.9786823730784789,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "testing",
+        "answered": 17,
+        "auto": 11,
+        "right": 7,
+        "precision": 0.6363636363636364,
+        "lower": 0.34981153457191727,
+        "upper": 0.8649245270803588,
+        "below_target": true,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "instrumentation",
+        "answered": 16,
+        "auto": 14,
+        "right": 11,
+        "precision": 0.7857142857142857,
+        "lower": 0.5343433878057822,
+        "upper": 0.9388970711410225,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      },
+      {
+        "answer": "auth",
+        "answered": 14,
+        "auto": 13,
+        "right": 10,
+        "precision": 0.7692307692307693,
+        "lower": 0.5053502698486344,
+        "upper": 0.9339504327836904,
+        "below_target": false,
+        "own_threshold": null,
+        "own_auto": 0
+      }
+    ],
+    "per_answer_coverage": 0.502,
+    "n": 500,
+    "accuracy": 0.884,
+    "accuracy_ci": [
+      0.85595,
+      0.908
+    ],
+    "macro_f1": 0.8296124935592986,
+    "per_class": [
+      {
+        "option": "node",
+        "support": 167,
+        "predicted": 166,
+        "recall": 0.9221556886227545,
+        "precision": 0.927710843373494
+      },
+      {
+        "option": "api-machinery",
+        "support": 114,
+        "predicted": 122,
+        "recall": 0.9122807017543859,
+        "precision": 0.8524590163934426
+      },
+      {
+        "option": "scheduling",
+        "support": 64,
+        "predicted": 56,
+        "recall": 0.859375,
+        "precision": 0.9821428571428571
+      },
+      {
+        "option": "network",
+        "support": 43,
+        "predicted": 43,
+        "recall": 0.9069767441860465,
+        "precision": 0.9069767441860465
+      },
+      {
+        "option": "storage",
+        "support": 34,
+        "predicted": 30,
+        "recall": 0.8529411764705882,
+        "precision": 0.9666666666666667
+      },
+      {
+        "option": "apps",
+        "support": 23,
+        "predicted": 19,
+        "recall": 0.6956521739130435,
+        "precision": 0.8421052631578947
+      },
+      {
+        "option": "auth",
+        "support": 17,
+        "predicted": 14,
+        "recall": 0.5882352941176471,
+        "precision": 0.7142857142857143
+      },
+      {
+        "option": "cli",
+        "support": 15,
+        "predicted": 17,
+        "recall": 1.0,
+        "precision": 0.8823529411764706
+      },
+      {
+        "option": "testing",
+        "support": 9,
+        "predicted": 17,
+        "recall": 0.8888888888888888,
+        "precision": 0.47058823529411764
+      },
+      {
+        "option": "instrumentation",
+        "support": 14,
+        "predicted": 16,
+        "recall": 0.8571428571428571,
+        "precision": 0.75
+      }
+    ],
+    "top_confusions": [
+      {
+        "label": "node",
+        "answer": "api-machinery",
+        "count": 6
+      },
+      {
+        "label": "storage",
+        "answer": "node",
+        "count": 5
+      },
+      {
+        "label": "auth",
+        "answer": "node",
+        "count": 4
+      },
+      {
+        "label": "scheduling",
+        "answer": "api-machinery",
+        "count": 4
+      },
+      {
+        "label": "api-machinery",
+        "answer": "auth",
+        "count": 3
+      }
+    ],
+    "ece_raw": 0.0713,
+    "ece_raw_ci": [
+      0.053201000000000054,
+      0.09876350000000002
+    ],
+    "temperature": 0.9961005608596517,
+    "ece_calibrated": 0.040030473311515734,
+    "reliability_raw": [
+      [
+        0.0,
+        0.1,
+        0,
+        NaN,
+        NaN
+      ],
+      [
+        0.1,
+        0.2,
+        0,
+        NaN,
+        NaN
+      ],
+      [
+        0.2,
+        0.30000000000000004,
+        0,
+        NaN,
+        NaN
+      ],
+      [
+        0.30000000000000004,
+        0.4,
+        2,
+        0.385,
+        1.0
+      ],
+      [
+        0.4,
+        0.5,
+        6,
+        0.4666666666666666,
+        0.5
+      ],
+      [
+        0.5,
+        0.6000000000000001,
+        18,
+        0.5572222222222223,
+        0.3333333333333333
+      ],
+      [
+        0.6000000000000001,
+        0.7000000000000001,
+        19,
+        0.6742105263157893,
+        0.7368421052631579
+      ],
+      [
+        0.7000000000000001,
+        0.8,
+        26,
+        0.755,
+        0.6538461538461539
+      ],
+      [
+        0.8,
+        0.9,
+        29,
+        0.8413793103448275,
+        0.8275862068965517
+      ],
+      [
+        0.9,
+        1.0,
+        400,
+        0.989425,
+        0.94
+      ]
+    ],
+    "reliability_calibrated": [
+      [
+        0.0,
+        0.1,
+        0,
+        NaN,
+        NaN
+      ],
+      [
+        0.1,
+        0.2,
+        0,
+        NaN,
+        NaN
+      ],
+      [
+        0.2,
+        0.30000000000000004,
+        0,
+        NaN,
+        NaN
+      ],
+      [
+        0.30000000000000004,
+        0.4,
+        3,
+        0.3783622738504963,
+        1.0
+      ],
+      [
+        0.4,
+        0.5,
+        8,
+        0.47900704616794754,
+        0.5
+      ],
+      [
+        0.5,
+        0.6000000000000001,
+        17,
+        0.5561297344460048,
+        0.35294117647058826
+      ],
+      [
+        0.6000000000000001,
+        0.7000000000000001,
+        19,
+        0.6615925120385092,
+        0.631578947368421
+      ],
+      [
+        0.7000000000000001,
+        0.8,
+        36,
+        0.7525581584560895,
+        0.7777777777777778
+      ],
+      [
+        0.8,
+        0.9,
+        35,
+        0.8605909513031289,
+        0.8
+      ],
+      [
+        0.9,
+        1.0,
+        382,
+        0.9538719684840758,
+        0.9450261780104712
+      ]
+    ],
+    "exact_zeros": 4144,
+    "label_prob_zero": 6,
+    "threshold": {
+      "target": 0.9,
+      "alpha": 0.05,
+      "min_accept": 58,
+      "chosen": {
+        "threshold": 0.73,
+        "accepted": 451,
+        "coverage": 0.902,
+        "precision": 0.9246119733924612,
+        "lower_bound": 0.9008986953544162
+      },
+      "tested": [
+        {
+          "threshold": 1.0,
+          "accepted": 270,
+          "coverage": 0.54,
+          "precision": 0.9888888888888889,
+          "lower_bound": 0.9715346769664958
+        },
+        {
+          "threshold": 0.99,
+          "accepted": 320,
+          "coverage": 0.64,
+          "precision": 0.978125,
+          "lower_bound": 0.9593062587007416
+        },
+        {
+          "threshold": 0.98,
+          "accepted": 341,
+          "coverage": 0.682,
+          "precision": 0.9736070381231672,
+          "lower_bound": 0.9543961986800719
+        },
+        {
+          "threshold": 0.97,
+          "accepted": 357,
+          "coverage": 0.714,
+          "precision": 0.9607843137254902,
+          "lower_bound": 0.9393716337403165
+        },
+        {
+          "threshold": 0.94,
+          "accepted": 380,
+          "coverage": 0.76,
+          "precision": 0.9473684210526315,
+          "lower_bound": 0.9244369553138445
+        },
+        {
+          "threshold": 0.8979999999999998,
+          "accepted": 400,
+          "coverage": 0.8,
+          "precision": 0.94,
+          "lower_bound": 0.9166539212787446
+        },
+        {
+          "threshold": 0.81,
+          "accepted": 427,
+          "coverage": 0.854,
+          "precision": 0.9320843091334895,
+          "lower_bound": 0.9085503588172705
+        },
+        {
+          "threshold": 0.73,
+          "accepted": 451,
+          "coverage": 0.902,
+          "precision": 0.9246119733924612,
+          "lower_bound": 0.9008986953544162
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 476,
+          "coverage": 0.952,
+          "precision": 0.907563025210084,
+          "lower_bound": 0.8827412145049384
+        }
+      ]
+    },
+    "threshold_on": "raw score",
+    "ladder": [
+      {
+        "target": 0.95,
+        "threshold": 0.98,
+        "coverage": 0.682
+      },
+      {
+        "target": 0.9,
+        "threshold": 0.73,
+        "coverage": 0.902
+      },
+      {
+        "target": 0.85,
+        "threshold": 0.38,
+        "coverage": 1.0
+      },
+      {
+        "target": 0.8,
+        "threshold": 0.38,
+        "coverage": 1.0
+      },
+      {
+        "target": 0.75,
+        "threshold": 0.38,
+        "coverage": 1.0
+      },
+      {
+        "target": 0.7,
+        "threshold": 0.38,
+        "coverage": 1.0
+      }
+    ],
+    "zeros_clamped": true
+  },
+  "stability": null,
+  "batching": null,
+  "steering": null,
+  "counts": {
+    "rows_in_scope": 2550,
+    "labels": 500,
+    "level": 0.95,
+    "answers": [
+      {
+        "answer": "node",
+        "labelled": 167,
+        "estimate": 851.7,
+        "low": 746.1767042118545,
+        "high": 957.2232957881456,
+        "method": "usual"
+      },
+      {
+        "answer": "api-machinery",
+        "labelled": 114,
+        "estimate": 581.4,
+        "low": 487.53275475491847,
+        "high": 675.2672452450815,
+        "method": "usual"
+      },
+      {
+        "answer": "scheduling",
+        "labelled": 64,
+        "estimate": 326.40000000000003,
+        "low": 251.6517161219545,
+        "high": 401.1482838780455,
+        "method": "usual"
+      },
+      {
+        "answer": "network",
+        "labelled": 43,
+        "estimate": 219.29999999999998,
+        "low": 156.57216153286495,
+        "high": 282.02783846713504,
+        "method": "usual"
+      },
+      {
+        "answer": "storage",
+        "labelled": 34,
+        "estimate": 173.4,
+        "low": 117.07510231132615,
+        "high": 229.72489768867388,
+        "method": "usual"
+      },
+      {
+        "answer": "apps",
+        "labelled": 23,
+        "estimate": 117.3,
+        "low": 70.43041564254533,
+        "high": 164.16958435745465,
+        "method": "usual"
+      },
+      {
+        "answer": "auth",
+        "labelled": 17,
+        "estimate": 86.7,
+        "low": 46.15231903714375,
+        "high": 127.24768096285628,
+        "method": "usual"
+      },
+      {
+        "answer": "cli",
+        "labelled": 15,
+        "estimate": 76.5,
+        "low": 38.333310349614514,
+        "high": 114.66668965038549,
+        "method": "usual"
+      },
+      {
+        "answer": "testing",
+        "labelled": 9,
+        "estimate": 45.9,
+        "low": 11.999999999999998,
+        "high": 103.0,
+        "method": "betting"
+      },
+      {
+        "answer": "instrumentation",
+        "labelled": 14,
+        "estimate": 71.4,
+        "low": 34.489481402897844,
+        "high": 108.31051859710216,
+        "method": "usual"
+      }
+    ]
+  },
+  "cost": {
+    "paid": false,
+    "requests": 500,
+    "input_tokens": 509587,
+    "usd": 0.0,
+    "tokens_per_row": 1019.174,
+    "projected_usd_table": 0.0,
+    "projected_usd_per_million_rows": 0.0,
+    "seconds": 1.4653713703155518
+  }
+}
