@@ -73,6 +73,22 @@ services:
       db:
         condition: service_healthy
 
+  recorder:                             # demos: record Jev's answers once, replay them offline (jevbench recorder)
+    image: docket-phase0/harness
+    profiles: ["demo"]
+    working_dir: /work
+    volumes:
+      - ./:/work
+    environment:
+      PYTHONPATH: /work/harness:/work
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+    entrypoint: ["python", "-m", "jevbench.cli", "recorder"]
+    command: ["--mode", "${RECORDER_MODE:-replay}", "--max-usd", "${RECORDER_MAX_USD:-0.25}"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/health', timeout=2)"]
+      interval: 2s
+      retries: 15
+
   laya:
     build:
       context: ./harness

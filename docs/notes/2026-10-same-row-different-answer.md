@@ -93,9 +93,14 @@ Two practical details:
 4. **Don't use 0.5 as the threshold.** Choose it from labeled data, ideally with a stated precision target.
 5. **Before reading anything into a difference between two runs, compare it with run-to-run noise.**
 
-## What I'm building
+## What I built next
 
-These steps are tedious to do by hand, so I'm building **[pgdocket](https://github.com/ElyasEbrahim/pgdocket)**: a layer that keeps AI decisions in Postgres stored, versioned and calibrated. The plan: judge one row per request, keep a ledger of every answer, calibrate on a few hundred of your labels, report counts with confidence intervals, and run on managed Postgres (Supabase, Neon, RDS) without special extensions. None of that is built yet. This benchmark is the first phase, and it decides what gets built.
+These steps are tedious to do by hand, so I built **[pgdocket](https://github.com/ElyasEbrahim/pgdocket)**: a layer that keeps AI decisions in Postgres stored, versioned and calibrated, with no extension and no superuser.
+- It judges one row per request and keeps a ledger of every answer and the version that produced it.
+- It turns a few hundred of your labels into thresholds and counts with stated guarantees.
+- It checks for drift.
+
+On Kubernetes issue routing, a cut fitted on 250 labels routed 79 % of the other issues with no person, at 94 % precision, against a guaranteed 90 %. It is open source. Nobody outside the project uses it yet, and running it on managed hosts (Supabase, Neon) is still to be tested.
 
 **If you classify text stored in Postgres** (support tickets, reviews, complaints, moderation queues), I'd like to hear how you handle this today. I'm happy to run the same calibration check on a sample of your data. Open an issue on the repo to get in touch.
 
@@ -104,13 +109,13 @@ These steps are tedious to do by hand, so I'm building **[pgdocket](https://gith
 - One model version (jev-1.13.0) and one dataset, with consumer-chosen labels.
 - 2,000 rows, so the smallest categories have 24–39 examples.
 - English text only.
-- Run-to-run stability *at* one row per request isn't measured yet.
+- Run-to-run stability *at* one row per request isn't measured here. On 100 Kubernetes issues asked twice, 1 % of answers changed: an indication, not a measurement.
 - I only tested Jev. If you batch several rows into one prompt with another model, the batching effect is worth checking for yourself.
 
 ## Reproduce it
 
 ```bash
-git clone https://github.com/ElyasEbrahim/pgdocket && cd docket
+git clone https://github.com/ElyasEbrahim/pgdocket && cd pgdocket
 make up && make test
 make fetch load                       # CFPB sample → Postgres
 make bench                            # simulated backend, free

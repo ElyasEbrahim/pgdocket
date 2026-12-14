@@ -45,6 +45,7 @@
   heldout     the checks' cuts fitted on half the labels, measured on the other half (#57, no API calls)
   decidejev   Jev on DecideSQL's texts and questions, answers #52 never saw (#58; about $0.35, needs --yes)
   fairreplay  pgdocket and DecideSQL on the held-out decider and on the same labels (#58, no API calls)
+  recorder    a /v1/systemone server that records a model's answers once and replays them offline (demos)
 """
 import argparse
 import json
@@ -173,6 +174,12 @@ def main(argv=None):
     fr.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
     fr.add_argument("--draws", type=int, default=500, help="draws per cell (500 in issue #58)")
     fr.add_argument("--workers", type=int, help="processes (default: one per CPU)")
+    rc = sub.add_parser("recorder")
+    rc.add_argument("--mode", choices=("record", "replay"), default="replay",
+                    help="record: forward what isn't recorded yet and keep the answer; replay: recorded answers only")
+    rc.add_argument("--store", default="results/demo/recording.jsonl", help="recorded answers (keys and answers, no text)")
+    rc.add_argument("--port", type=int, default=8090)
+    rc.add_argument("--max-usd", type=float, default=0.25, help="stop recording past this spend")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -354,6 +361,11 @@ def main(argv=None):
     elif args.cmd == "fairreplay":
         from . import fairreplay
         print("report:", fairreplay.run(args.data, args.draws, args.workers) + "/report.md")
+    elif args.cmd == "recorder":
+        import os
+        from . import recorder
+        os.makedirs(os.path.dirname(args.store) or ".", exist_ok=True)
+        recorder.serve(args.store, args.mode, args.port, max_usd=args.max_usd)
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")

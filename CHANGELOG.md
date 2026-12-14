@@ -2,6 +2,20 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-14
+
+### Added (a recorder for offline runs)
+- **`jevbench recorder`** is a `/v1/systemone` server that records a model's answers once and replays them exactly.
+  - **Record mode:** it forwards what isn't recorded yet and keeps the answer.
+  - **Replay mode:** it serves recorded answers only and answers anything else with 404, so a run never calls out by surprise.
+  - **Keys:** each answer is keyed by a SHA-256 of the request body. Only keys and answers are stored, never row text.
+  - **Safety:** TypeSafe's key goes only to TypeSafe, and recording stops at `--max-usd`.
+- **Running it.** The compose file runs it as the `recorder` service (profile `demo`). Point a decision at `http://recorder:8090/v1/systemone`.
+- **Tests:** a round trip, exact replay, no text stored, the cap, the key, and pgdocket's own client against it.
+
+### Changed
+- **The Phase 0 note** ([*Same row, different answer*](docs/notes/2026-10-same-row-different-answer.md)) now describes pgdocket as built, with the held-out Kubernetes figure, and says no one outside the project uses it yet. Its reproduce block clones into `pgdocket`, not `docket`.
+
 ## 2026-12-11
 
 ### Measured (a fair DecideSQL replay: a held-out decider, the same labels, #58)
