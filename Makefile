@@ -4,7 +4,7 @@
 #   make upstream-test   run pg-jev's own regression suite (v0.2.1) in a throwaway container
 #   make smoke           pg-jev's README queries against the upstream mock
 #   make test            unit tests
-#   make itest           ledger integration tests (non-superuser, against the local Postgres)
+#   make itest           ledger and board integration tests (non-superuser, against the local Postgres)
 #   make fetch load      CFPB sample → Postgres (N rows, default 2000)
 #   make bench           run all experiments on BACKEND (sim | mock | jev) and write the report
 #   make cachecheck      does pg-jev reuse answers across backends in one session?
@@ -49,7 +49,7 @@ test:
 
 itest: up
 	$(COMPOSE) run --rm -e TEST_DATABASE_URL=postgresql://postgres:bench@db:5432/bench --entrypoint python bench \
-		-m pytest -q pgdocket/tests/test_ledger_pg.py
+		-m pytest -q pgdocket/tests/test_ledger_pg.py pgdocket/tests/test_board_pg.py
 
 fetch:
 	$(BENCH) fetch --n $(FETCH_N)

@@ -4,6 +4,26 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-14
 
+### Added (a board to watch a decision, for the demo)
+- **`pgdocket board NAME`** serves a read-only page on this machine that refreshes itself every 2 seconds. It shows:
+  - the share of rows answered without a person, and the guarantee behind it, with how its labels were drawn;
+  - each answer's count with its interval, next to the model's own count;
+  - the latest answers as they arrive;
+  - the versions and what `compare` found;
+  - the drift checks and the audit.
+- **Nothing in-sample.** The calibration's observed precision on its own labels is never shown (#57).
+- **Read-only by construction:**
+  - a read-only connection with a statement timeout;
+  - one repeatable-read snapshot shared by every viewer;
+  - GET and HEAD only, bound to 127.0.0.1;
+  - every value escaped, and a nonce-based Content-Security-Policy.
+- **Waits** for pgdocket and for the decision, so it can be opened before the walkthrough starts. The compose file runs it as the `board` service (profile `demo`).
+- **Watched through the whole walkthrough,** replayed offline: it waited during the rebuild, then followed every step.
+- **Tests:** 9 without a database (rendering, escaping, the states, the server), and 6 on Postgres 14–18 in CI. The Postgres tests cover waiting, a live decision, counts, a shadow version, a drift check, an audit, and a write refused.
+
+### Changed
+- **The walkthrough** drops its database `WITH (FORCE)`, so a board left open doesn't block a new run.
+
 ### Added (a walkthrough that replays offline)
 - **[examples/demo](examples/demo/README.md)** takes one decision on real Kubernetes issues through every step, in its own database. The steps:
   - check 500 labelled issues;

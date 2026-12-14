@@ -16,6 +16,8 @@
   pgdocket drift      have the rows or the model shifted since calibration? (rows: free; model: re-asks labelled rows)
   pgdocket audit      are the answers marked auto still right? blind spot checks with an anytime-valid alarm
   pgdocket status     decisions, queue depth, errors, labels, tokens
+  pgdocket board      a read-only page on this machine that shows a decision as it runs: what is automatic
+                      and its guarantee, counts with intervals, the latest answers, versions and checks
   pgdocket revise     add a shadow version (new question, options or model) without changing answers
   pgdocket compare    judge a sample under both versions; report what changed beyond run-to-run noise
   pgdocket backfill   queue every row for a version
@@ -222,6 +224,14 @@ def main(argv=None):
     au.add_argument("--seed", default="1")
     st = sub.add_parser("status", help="decisions, queue, errors, labels, tokens")
     dsn_arg(st)
+    bd = sub.add_parser("board", help="a read-only page that shows a decision as it runs")
+    dsn_arg(bd)
+    bd.add_argument("name", nargs="?", help="the decision (default: a list of every decision)")
+    bd.add_argument("--host", default="127.0.0.1", help="the address to listen on (it has no login: keep it local)")
+    bd.add_argument("--port", type=int, default=8077)
+    bd.add_argument("--refresh", type=float, default=2.0, metavar="SECONDS", help="how often the page refreshes")
+    bd.add_argument("--latest", type=int, default=12, help="latest answers to list")
+    bd.add_argument("--show", metavar="COLUMN", help="also list this column of the source table beside each answer")
     rv = sub.add_parser("revise", help="add a shadow version; the view keeps showing the active one")
     dsn_arg(rv)
     rv.add_argument("name")
@@ -285,6 +295,15 @@ def main(argv=None):
         reanalyze(a.folder, a.precision_target)
         print(f"report: {a.folder}/report.md")
         return
+    if a.cmd == "board":
+        from . import board
+        if not a.dsn:
+            sys.exit("no database: pass --dsn or set DATABASE_URL")
+        if a.name and not board.NAME.match(a.name):
+            sys.exit(f"{a.name}: not a decision name")
+        if a.latest < 1 or a.refresh <= 0:
+            sys.exit("--latest must be at least 1, and --refresh above 0")
+        return board.serve(a.dsn, a.name, a.host, a.port, latest=a.latest, show=a.show, refresh=a.refresh)
     if a.cmd in ("install", "create", "worker", "label", "calibrate", "estimate", "plan", "drift", "audit", "status", "drop",
                  "revise", "compare", "backfill", "promote", "retire", "versions"):
         if not a.dsn:

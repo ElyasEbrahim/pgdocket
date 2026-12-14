@@ -113,6 +113,7 @@ Status as of 2026-10-17: harness built and validated; real Jev run done; the tec
 - [ ] Docs site / README, quick start for self-hosted, Supabase, Neon and RDS
 - [x] Package and Docker image build and install from GitHub (0.1.0a2). Not published to PyPI until there are users (decision 2026-10-23); the release workflow and docs/RELEASING.md stay ready
 - [ ] SQL part listed on PGXN or database.dev
+- [x] A demo that replays offline: [examples/demo](examples/demo/README.md), recorded once through `jevbench recorder`, and `pgdocket board`, a read-only page that shows the decision as it runs
 - [ ] Case study (CFPB or OSHA narratives) with reproducible notebook
 - [ ] Launch post; link from the pg-jev discussion
 

@@ -16,6 +16,14 @@ MODE=record examples/demo/walkthrough.sh   # calls Jev once, about $0.05 (capped
 examples/demo/walkthrough.sh               # replays the kept answers: no network, no API key, the same results
 ```
 
+**To watch it,** start the board before the walkthrough and open http://localhost:8077:
+
+```bash
+docker compose --profile demo up -d board
+```
+
+The board waits while the database is rebuilt, then shows the 300 issues being answered as they arrive. The guarantee appears after calibration, the counts with their intervals once labels are drawn at random, and the shadow version's verdict after the comparison ([the board](../../pgdocket/README.md#the-board)).
+
 The answers recorded on 14 December 2026 (jev-1.14.0) are in `results/demo/recording.jsonl`. It holds keys and answers only, no issue text. The issues themselves are fetched once with `python -m jevbench.ghissues` into `data/raw/`, which stays out of the repository ([how](../../docs/phase1/kubernetes-triage.md)).
 
 ## What it shows (from the recorded run)

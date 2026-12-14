@@ -65,7 +65,7 @@ jobs:
           cache: pip
           cache-dependency-path: harness/requirements.txt
       - run: pip install -r harness/requirements.txt
-      - run: python -m pytest -q pgdocket/tests/test_ledger_pg.py
+      - run: python -m pytest -q pgdocket/tests/test_ledger_pg.py pgdocket/tests/test_board_pg.py
         env:
           PYTHONPATH: harness:.
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres

@@ -25,7 +25,8 @@ step()  { printf '\n== %s\n' "$*"; }
 
 step "0. A fresh database with the Kubernetes issues; the recorder in $MODE mode"
 "${COMPOSE[@]}" up -d --wait db
-"${COMPOSE[@]}" exec -T db psql -U postgres -q -c "DROP DATABASE IF EXISTS pgdocket_demo" -c "CREATE DATABASE pgdocket_demo"
+"${COMPOSE[@]}" exec -T db psql -U postgres -q -c "DROP DATABASE IF EXISTS pgdocket_demo WITH (FORCE)" \
+  -c "CREATE DATABASE pgdocket_demo"                                      # FORCE: the board may be reading it
 bench load-github
 bench replay --create-only
 pg install

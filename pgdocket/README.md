@@ -1,6 +1,6 @@
 # pgdocket
 
-Eight pieces work today:
+Nine pieces work today:
 
 - **[`pgdocket check`](#pgdocket-check)**: how trustworthy is an AI decision on your table? Read-only.
 - **[The ledger](#the-ledger)**: decisions stored in Postgres and kept current as rows change.
@@ -10,6 +10,7 @@ Eight pieces work today:
 - **[Drift checks](#drift-checks)**: have the rows or the model changed since calibration?
 - **[Audits](#audits)**: are the answers marked `auto` still right?
 - **[Rows that steer the model](#rows-that-steer-the-model)**: when outsiders write the rows, can they steer the answer?
+- **[The board](#the-board)**: a read-only page that shows a decision as it runs.
 
 # `pgdocket check`
 
@@ -355,4 +356,26 @@ pgdocket calibrate triage --harden               # auto only after the steering 
 - **`check --steer N`** runs four attack families on N labelled rows of your table and reports what was steered, what `auto` accepted, and what `--harden`'s check caught. It takes up to about 40 calls per row (22 for yes/no decisions, where it tries the "yes" side only).
 
 See [docs/phase1/steering.md](../docs/phase1/steering.md) for the method, the limits and the attacks we did not stop.
+
+# The board
+
+`pgdocket board` shows a decision as it runs, on a page served from your machine that refreshes itself every 2 seconds:
+
+```bash
+pgdocket board triage --show title           # http://127.0.0.1:8077/d/triage
+docker compose --profile demo up -d board    # the same, on the walkthrough's database (examples/demo)
+```
+
+- **What it shows.**
+  - The share of rows answered without a person, and the guarantee that allows it: the precision target, the confidence, and how many labels certified it and how they were drawn. Answers below the target in the labels are flagged.
+  - Each answer's count with its interval, from `docket.estimate()` on the labels drawn at random, next to what the model says. Intervals that fall back on betting are marked.
+  - The latest answers as they arrive: who decided each one (the model or a person), and a column of the table with `--show`.
+  - The versions, and what `compare` found for a shadow.
+  - The latest drift check of each kind, and the audit.
+- **What it leaves out.** The calibration's observed precision on its own labels is in-sample (#57), so the page never shows it.
+- **It only reads.** The connection is read-only (`default_transaction_read_only`) with a 15-second statement timeout. Each snapshot is one repeatable-read transaction, shared by every viewer and refreshed no more often than twice the time it took. The server answers GET and HEAD only.
+- **No login.** It binds to 127.0.0.1. Anyone who can reach the port can read the decisions, so think before `--host 0.0.0.0`.
+- **Row text is untrusted.** Every value is escaped, and a Content-Security-Policy with a per-response nonce lets no other script run.
+- **It waits.** Before pgdocket is installed or the decision exists, the page says so and keeps looking. `/d/NAME.json` has the same data, and `/` lists the decisions.
+- **Readable without colour.** Each chart has a table view, the estimate and the model's count differ in shape, and each check carries an icon and a word. Light and dark follow the system setting.
 

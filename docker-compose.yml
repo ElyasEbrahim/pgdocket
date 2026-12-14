@@ -89,6 +89,23 @@ services:
       interval: 2s
       retries: 15
 
+  board:                                # demos: the read-only decision board (pgdocket board) on http://localhost:8077
+    image: docket-phase0/harness
+    profiles: ["demo"]
+    working_dir: /work
+    volumes:
+      - ./:/work
+    environment:
+      PYTHONPATH: /work/harness:/work
+      DATABASE_URL: ${BOARD_DATABASE_URL:-postgresql://postgres:bench@db:5432/pgdocket_demo}
+    entrypoint: ["python", "-m", "pgdocket", "board"]
+    command: ["${BOARD_DECISION:-triage}", "--host", "0.0.0.0", "--port", "8077", "--show", "${BOARD_SHOW:-title}"]
+    ports:
+      - "127.0.0.1:8077:8077"            # published on this machine only: the board has no login
+    depends_on:
+      db:
+        condition: service_healthy
+
   laya:
     build:
       context: ./harness
