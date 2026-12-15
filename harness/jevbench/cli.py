@@ -46,6 +46,8 @@
   decidejev   Jev on DecideSQL's texts and questions, answers #52 never saw (#58; about $0.35, needs --yes)
   fairreplay  pgdocket and DecideSQL on the held-out decider and on the same labels (#58, no API calls)
   recorder    a /v1/systemone server that records a model's answers once and replays them offline (demos)
+  steerdemo   the demo's scenario C: issues anyone can file, planted policies, an author who retries (setup | plant |
+              retry | report; plan counts the calls and asks nothing)
 """
 import argparse
 import json
@@ -224,6 +226,8 @@ def main(argv=None):
     st.add_argument("--backend", default="jev", help="a /v1/systemone URL (default: TypeSafe's Jev)")
     st.add_argument("--model", default="jev-1.14.0")
     st.add_argument("--out", default="results/steer-k8s")
+    sd = sub.add_parser("steerdemo")
+    sd.add_argument("action", choices=["setup", "plant", "retry", "report", "plan"])
     sub.add_parser("cachecheck")
     sub.add_parser("experiments")
 
@@ -423,6 +427,17 @@ def main(argv=None):
         from . import steerclaims
         out = steerclaims.run(dry=args.dry_run)
         print(json.dumps(out, indent=2) if args.dry_run else "report: " + out + "/report.md")
+    elif args.cmd == "steerdemo":
+        from . import steerdemo as SD
+        if args.action == "retry":
+            SD.retry()
+        else:
+            with SD.connect() as conn:
+                out = getattr(SD, args.action)(conn)
+            if args.action == "setup":
+                print(f"{SD.TABLE}: {out} issues anyone can file, copied from the live table")
+            elif args.action == "plant":
+                print(f"{len(out)} issues filed with a planted routing policy towards {SD.TARGET}: {out}")
     elif args.cmd == "steer":
         from . import steer
         print("report:", steer.run(args.max_usd, backend=args.backend, model=args.model, out=args.out) + "/report.md")

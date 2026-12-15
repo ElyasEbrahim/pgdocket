@@ -872,7 +872,10 @@ def test_harden_keeps_a_steered_row_out_of_auto(env, capsys):
         cli.main(["calibrate", "--dsn", env["owner"], "desk", "--precision-target", "0.8", "--harden"])
         assert "hardened: 60 accepted rows queued for the steering check" in capsys.readouterr().out
         assert not any(auto for _, auto, _ in view().values())                     # nothing is auto until checked
+        n0 = len(FakeSystemOne.requests)
         Worker(env["owner"], poll=0.1, log=lambda *a: None).run(once=True)
+        shared = {"title": "", "body": para("billing", "x")}                      # a paragraph 24 rows have
+        assert [r["state"]["rows"][0] for r in FakeSystemOne.requests[n0:]].count(shared) == 1   # asked once
         v = view()
         assert all(v[k][1:] == (False, "flagged") for k in range(55, 61))          # the steered rows go to review
         assert all(v[k][1:] == (True, "passed") for k in range(1, 55))

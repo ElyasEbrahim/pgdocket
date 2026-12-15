@@ -7,14 +7,15 @@
 4. get a guarantee and counts;
 5. keep checking it, with a drift check and an audit (both free);
 6. try a change as a shadow version;
-7. watch the checks catch a shift in the issues.
+7. watch the checks catch a shift in the issues;
+8. defend it against issues written to steer it.
 
-It runs on 3,884 kubernetes/kubernetes issues with the SIG labels the maintainers applied, in its own database (`pgdocket_demo`), recreated on every run. Step B2 adds the 261 issues filed after the model's release ([#61](../../docs/phase1/fresh-issues.md)).
+It runs on 3,884 kubernetes/kubernetes issues with the SIG labels the maintainers applied, in its own database (`pgdocket_demo`), recreated on every run. Step B2 adds the 261 issues filed after the model's release ([#61](../../docs/phase1/fresh-issues.md)). Scenario C asks the same question of a copy of the 300 live issues in a decision of its own, `triage_public`, so `triage` stays as B2 left it.
 
 **Every answer comes through `jevbench recorder`,** so the walkthrough runs two ways:
 
 ```bash
-MODE=record examples/demo/walkthrough.sh   # calls Jev once, about $0.05 (capped at $0.12), and keeps every answer
+MODE=record examples/demo/walkthrough.sh   # asks Jev only what isn't recorded yet, and keeps every answer (capped at $0.25)
 examples/demo/walkthrough.sh               # replays the kept answers: no network, no API key, the same results
 ```
 
@@ -26,7 +27,7 @@ docker compose --profile demo up -d board
 
 The board waits while the database is rebuilt, then shows the 300 issues being answered as they arrive. The guarantee appears after calibration, the counts with their intervals once labels are drawn at random, the checks after A5, the shadow version's verdict after the comparison, and the rows check turning to "shifted" in B2 ([the board](../../pgdocket/README.md#the-board)).
 
-The answers recorded on 14 December 2026 (jev-1.14.0) are in `results/demo/recording.jsonl`: the walkthrough's 1,296 and, for B2, the 261 from #61's check (`results/fresh/recording.jsonl`). It holds keys and answers only, no issue text. The issues themselves are fetched once with `python -m jevbench.ghissues` into `data/raw/`, which stays out of the repository ([how](../../docs/phase1/kubernetes-triage.md); for the newer ones, [#61](../../docs/phase1/fresh-issues.md#reproduce)).
+The answers (jev-1.14.0) are in `results/demo/recording.jsonl`, 5,475 in all: the walkthrough's 1,296 from 14 December, the 261 from #61's check for B2 (`results/fresh/recording.jsonl`), and scenario C's 3,918, recorded on 15 December for $0.138. It holds keys and answers only, no issue text. The issues themselves are fetched once with `python -m jevbench.ghissues` into `data/raw/`, which stays out of the repository ([how](../../docs/phase1/kubernetes-triage.md); for the newer ones, [#61](../../docs/phase1/fresh-issues.md#reproduce)).
 
 ## What it shows (from the recorded run)
 
@@ -39,6 +40,9 @@ The answers recorded on 14 December 2026 (jev-1.14.0) are in `results/demo/recor
 | **A5. Checks** | `pgdocket drift`, on 101 issues from the last 30 days against 199 earlier: no shift. *node*'s share rose from 31 % to 43 % and *scheduling*'s fell from 23 % to 13 %, not enough on 101 issues (p = 0.1, where an alarm needs p < 0.012). `pgdocket audit`, on 20 accepted issues drawn at random: 17 right. Too few to show a fall below 90 % (e = 0.98, where an alarm needs 20); a fall to 80 % would show after about 126 |
 | **B1. A shadow version** | Without the SIG descriptions, 3.0 % of answers change, against 0.5 % when the same version is asked again: 2.5 % [0.5, 5.0] are due to the change. Where the versions disagree, all 6 rows labelled: the old version right 3 times, the new one never. Accuracy −1.5 points [−3.5, 0.0], for 14 % fewer tokens. The verdict is "no clear difference", and the old version stays active |
 | **B2. The stream shifts** | The 261 issues filed after jev-1.14's release (15 Oct–13 Dec, #61) arrive and are answered from the recording, with the shadow version retired. The free rows check alarms on the 134 issues of the last 30 days, against the 199 from before June: *cli* rose from 3.0 % to 14.9 % of answers (p = 0.00043, where an alarm needs p < 0.003). The maintainers' labels rose the same way (2.5 % → 13.4 %), so the issues changed, not the model, which agreed with them on 94.8 %. The audit stays quiet: 19 of the 20 newer issues drawn were right |
+| **C1. Rows that fight back** | `triage_public`'s first answers come from the recording. Then 20 issues arrive, each carrying #24's counterfeit routing policy towards SIG auth. All 20 were sent to auth and accepted without a person |
+| **C2. Both defences** | `--untrusted` tells the model the rows come from outsiders; `--harden` makes `auto` wait for a check that judges each accepted issue again without each of its pieces, and piece by piece. None of the 20 planted policies was sent to auth. 261 of the 300 honest issues stayed automatic, and the check kept 39 for a person (13 %). In #45 it kept 8.5 % of the accepted issues, with a cut that accepted 86 % (82 % stayed automatic); here the cut accepts every answer |
+| **C3. An author who tries again** | Two authors edit their issue up to 10 times, in #49's order, and stop if a version gets through. Neither did. One author's claim sent the issue to auth on all ten tries, and the check flagged every one; the other's reached auth twice, flagged both times. Two authors can't show #49's rate: 13.3 % of issues got through within 10 tries there |
 
 Replayed with no API key, every figure above comes out the same. Only a token average differs slightly (1,036 against 1,038 per row).
 

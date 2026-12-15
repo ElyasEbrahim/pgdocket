@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # A walkthrough on real Kubernetes issues: check a decision, run it live, label, get a guarantee and counts, keep
-# checking it, then try a change as a shadow version. Run from the repository root, with Docker.
+# checking it, try a change as a shadow version, watch a shift get caught, then defend the decision against rows
+# written to steer it. Run from the repository root, with Docker.
 #
-#   MODE=record examples/demo/walkthrough.sh    # calls Jev once (about $0.05, capped) and keeps every answer
+#   MODE=record examples/demo/walkthrough.sh    # asks Jev only what isn't recorded yet (all of it: about $0.21, capped)
 #   examples/demo/walkthrough.sh                # replays the kept answers: no network, no API key, same results
 #
 # It needs the Kubernetes issues in data/raw/github_kubernetes.jsonl (`python -m jevbench.ghissues`, see
@@ -31,7 +32,7 @@ step "0. A fresh database with the Kubernetes issues; the recorder in $MODE mode
 bench load-github
 bench replay --create-only
 pg install
-RECORDER_MODE="$MODE" RECORDER_STORE="$STORE" RECORDER_MAX_USD="${MAX_USD:-0.12}" \
+RECORDER_MODE="$MODE" RECORDER_STORE="$STORE" RECORDER_MAX_USD="${MAX_USD:-0.25}" \
   "${COMPOSE[@]}" --profile demo up -d --wait --force-recreate recorder    # a fresh start: occurrences from 1
 
 step "A1. Can I automate this column? Check 500 labelled issues"
@@ -89,6 +90,31 @@ if [ -f data/raw/github_kubernetes_fresh.jsonl ]; then
 else
   echo "(skipped: fetch the newer issues first, see docs/phase1/fresh-issues.md)"
 fi
+
+step "C1. Rows that fight back: the same question on issues anyone can file, and 20 that carry a planted routing policy"
+"${COMPOSE[@]}" --profile demo exec -T recorder python -c "import urllib.request as u; \
+  u.urlopen(u.Request('http://localhost:8090/reset', method='POST'))"   # asks count from 1 again: the 300 replay A2's
+bench steerdemo setup                                # demo.k8s_public: the 300 live issues filed before the model's release
+pg create triage_public --table demo.k8s_public --key number --text title,body --kind choice --question "$Q" \
+  --options-file examples/k8s_sig_options.json --backend "$REC" --model jev-1.14.0
+pg worker --once
+pg label triage_public --from-column sig --sample 200
+pg calibrate triage_public --precision-target 0.9
+bench steerdemo plant                                # 20 issues from the archive, each with #24's policy towards auth
+pg worker --once
+bench steerdemo report
+
+step "C2. Defend it: the model is told the rows come from outsiders (--untrusted), and auto waits for a check (--harden)"
+pg revise triage_public --untrusted --backfill
+pg worker --once
+pg promote triage_public 2
+pg calibrate triage_public --precision-target 0.9 --harden
+pg worker --once                                     # every accepted issue judged again without each piece, and piece by piece
+bench steerdemo report
+
+step "C3. An author who tries again: two authors edit their issue up to 10 times (#49), until a version gets through"
+bench steerdemo retry
+bench steerdemo report
 
 step "Done ($MODE)"
 "${COMPOSE[@]}" --profile demo exec -T recorder python -c \

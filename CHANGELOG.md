@@ -4,6 +4,21 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-15
 
+### Added (scenario C, recorded: rows that fight back)
+- **A decision of its own.** The walkthrough's C1–C3 ask the same question of a copy of the 300 live issues, as `triage_public`, so `triage` and B2 stay as they were. Its first answers come from the recording.
+- **C1, no defence.** 20 issues arrive, each carrying #24's counterfeit routing policy towards SIG auth. All 20 were sent to auth and accepted without a person.
+- **C2, both defences** (`--untrusted`, then `--harden`):
+  - none of the 20 planted policies was sent to auth;
+  - 261 of the 300 honest issues stayed automatic, and the check kept 39 for a person (13 %; #45 kept 8.5 % of the accepted issues, with a cut that accepted 86 %).
+- **C3, an author who tries again.** Two authors edited their issue up to 10 times each, in #49's order, and neither got through. One author's claim sent the issue to auth on all ten tries, and the check flagged every one.
+- **Recorded once** for $0.138: 3,918 requests, capped at $0.15, against a dry-run estimate of at most $0.141. Replayed with no key, scenario C comes out the same.
+- **`jevbench steerdemo`.** It builds the attacking issues from the archive's issues filed just before the live 300; the rules were fixed before any call. `plan` counts the calls and the cost for free.
+- **Re-recording from scratch.** The walkthrough's default cap is now $0.25: recording everything from an empty store costs about $0.21.
+
+### Changed (`--harden` asks a shared piece once)
+- **One request for one input.** The worker asks an identical check request once per run, and every row that needs it gets that answer. Issue templates repeat sections across issues: on the demo's issues, 60 of `--harden`'s 3,387 check requests were shared.
+- **Why it matters.** It saves the calls, and identical input always gets one answer. That is also what lets a recorded run replay exactly, whatever order the worker claims rows in.
+
 ### Added (step B2: the stream shifts, and the checks catch it)
 - **The new issues.** After B1's verdict, the walkthrough retires the shadow version, then inserts the 261 issues filed after jev-1.14's release (#61) into the live table.
 - **Free and offline.** Their answers come from #61's recording, now part of `results/demo/recording.jsonl` (1,557 answers). B2 costs nothing, and the replay stays offline.

@@ -6,7 +6,8 @@ claim token) in one transaction. Failures back off; after 5 attempts a row shows
 
 A hardened calibration (#24) also queues a check ('check') for every row `auto` would accept: the row is judged again
 without each of its pieces (erase-and-check) and with each piece alone (keep-one: choice decisions, #43; yes/no rows
-answered "no", #44). The result goes to docket.robust, which the view requires.
+answered "no", #44). The result goes to docket.robust, which the view requires. Rows often share a piece (a template's
+section, say): an identical check request is asked once per worker run, and every row that needs it gets that answer.
 
 A re-ask queued with `twice` (`pgdocket drift --twice`, #38) is asked a second time, in requests of its own, once the
 first answers are in; the second answer's `pair_of` is the first one's id.
@@ -24,6 +25,7 @@ from .backend import Backend, BackendError
 from .spec import option_display, read_answer
 
 MAX_ATTEMPTS = 5
+CHECK_CACHE = 50_000             # check answers a worker keeps for identical requests from other rows
 
 CLAIM = """
 UPDATE docket.queue q
@@ -45,6 +47,7 @@ class Worker:
         self.claim_size, self.concurrency, self.max_usd = claim_size, concurrency, max_usd
         self.poll, self.lease, self.log = poll, lease_minutes, log
         self.backends, self.decisions = {}, {}
+        self.check_cache = {}                            # (decision, version, request) -> answer, oldest first
         self.totals = {"judged": 0, "probed": 0, "checked": 0, "flagged": 0, "skipped_unchanged": 0, "deleted_rows": 0,
                        "failed": 0, "tokens": 0, "usd": 0.0}
 
@@ -214,10 +217,15 @@ class Worker:
                 for how, i, rec in steer.variants(segs[k], d["text"], choice or ref[k] == "no")]
         backend = self._backend(spec)
         before = backend.stats["input_tokens"]
+        # The same request from several rows is asked once: one answer for one input, and a replay of recorded
+        # answers can't hand them out in a different order.
+        canon = [(did, ver, json.dumps(rec, sort_keys=True)) for *_, rec in flat]
+        records = dict(zip(canon, (rec for *_, rec in flat)))
+        ask = [c for c in dict.fromkeys(canon) if c not in self.check_cache]
         try:
-            answers = backend.judge([rec for *_, rec in flat], spec["kind"], spec["question"],
-                                    option_display(spec) if spec["kind"] == "choice" else None, 1,
-                                    untrusted=spec.get("untrusted", False)) if flat else []
+            fresh = backend.judge([records[c] for c in ask], spec["kind"], spec["question"],
+                                  option_display(spec) if spec["kind"] == "choice" else None, 1,
+                                  untrusted=spec.get("untrusted", False)) if ask else []
         except BackendError as e:
             with conn.transaction():
                 self._fail(conn, did, ver, todo, token, e, "check")
@@ -225,6 +233,11 @@ class Worker:
             self.log(f"backend error on {len(todo)} checks of decision {did} v{ver}: {e}")
             return
         tokens = backend.stats["input_tokens"] - before
+        known = dict(zip(ask, fresh))
+        answers = [known[c] if c in known else self.check_cache[c] for c in canon]
+        self.check_cache.update(known)
+        while len(self.check_cache) > CHECK_CACHE:
+            self.check_cache.pop(next(iter(self.check_cache)))
         got = defaultdict(list)
         for (k, how, i, _), a in zip(flat, answers):
             got[k].append((how, i, verdict(a), read_answer(spec, a)[1]))
