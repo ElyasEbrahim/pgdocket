@@ -10,7 +10,7 @@
   reorder     re-insert bench.items in a seeded order (new batch neighbours), or --restore the original
   batchcontext compare a shuffled-batch run with same-batch runs (no API calls)
   batchsize   compare a single-row run (--batch-size 1) with batched runs (no API calls)
-  load-github load Kubernetes issues (from `python -m jevbench.ghissues`) into demo.k8s_issues
+  load-github load Kubernetes issues (from `python -m jevbench.ghissues`) into demo.k8s_issues (or --table)
   replay      insert recent Kubernetes issues into an empty demo.k8s_live, in order, at a steady rate
   ppivalidate do PPI intervals hold on real model errors? (stored answers, no API calls)
   comparevalidate was `pgdocket compare` right? its verdict against all human labels (no API calls)
@@ -113,6 +113,7 @@ def main(argv=None):
 
     lg = sub.add_parser("load-github")
     lg.add_argument("--input", default="data/raw/github_kubernetes.jsonl")
+    lg.add_argument("--table", default="demo.k8s_issues", help="schema.name to load into (replaced)")
 
     rp = sub.add_parser("replay")
     rp.add_argument("--n", type=int, default=300)
@@ -281,7 +282,7 @@ def main(argv=None):
         print("report:", followup.write(b, followup.render_batch_size(b),
                                         f"results/{batched[0]}/batch_size_{args.experiment}"))
     elif args.cmd == "load-github":
-        print(json.dumps(demo.load_github(args.input), indent=2))
+        print(json.dumps(demo.load_github(args.input, args.table), indent=2))
     elif args.cmd == "replay":
         if args.create_only:
             replay.create_live_table()

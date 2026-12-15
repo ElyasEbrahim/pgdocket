@@ -4,6 +4,13 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-15
 
+### Added (step B2: the stream shifts, and the checks catch it)
+- **The new issues.** After B1's verdict, the walkthrough retires the shadow version, then inserts the 261 issues filed after jev-1.14's release (#61) into the live table.
+- **Free and offline.** Their answers come from #61's recording, now part of `results/demo/recording.jsonl` (1,557 answers). B2 costs nothing, and the replay stays offline.
+- **The rows check alarms.** On the 134 issues of the last 30 days, against the 199 from before June, *cli* rose from 3.0 % to 14.9 % of answers (p = 0.00043; an alarm needs p < 0.003). The labels rose the same way (2.5 % → 13.4 %): the issues changed, not the model.
+- **The audit stays quiet:** 19 of 20 newer issues right.
+- **`jevbench load-github --table`** loads issues into a table of your choice. With #61's rule, it reproduces #61's 261 issues exactly, and the write-up now gives the commands.
+
 ### Changed (the walkthrough keeps checking: step A5)
 - **Step A5** runs between the counts and the shadow version, and neither of its two checks calls the model. The recording is unchanged, and the replay stays offline.
   - **The rows check:** `drift --by created_at --days 30`.

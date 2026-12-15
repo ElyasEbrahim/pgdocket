@@ -6,7 +6,8 @@
 #   examples/demo/walkthrough.sh                # replays the kept answers: no network, no API key, same results
 #
 # It needs the Kubernetes issues in data/raw/github_kubernetes.jsonl (`python -m jevbench.ghissues`, see
-# docs/phase1/kubernetes-triage.md). It runs in its own database, pgdocket_demo, recreated on every run.
+# docs/phase1/kubernetes-triage.md) and, for B2, the newer ones in data/raw/github_kubernetes_fresh.jsonl
+# (docs/phase1/fresh-issues.md). It runs in its own database, pgdocket_demo, recreated on every run.
 set -euo pipefail
 
 MODE="${MODE:-replay}"
@@ -71,6 +72,23 @@ step "B1. Change it without surprises: drop the SIG descriptions, as a shadow ve
 pg revise triage --options-file examples/demo/sig-options-plain.json
 pg compare triage 2 --sample 200 --run --out results/demo/compare
 sed -n '1,30p' results/demo/compare/report.md
+
+step "B2. The stream shifts: the 261 issues filed after the model's release arrive (#61), and the checks run again"
+if [ -f data/raw/github_kubernetes_fresh.jsonl ]; then
+  pg retire triage 2                                 # the verdict kept the old version: the shadow stops judging
+  bench load-github --input data/raw/github_kubernetes_fresh.jsonl --table demo.k8s_fresh
+  sql "INSERT INTO demo.k8s_live (number, created_at, title, body, sig)
+       SELECT number, created_at, title, body, sig FROM demo.k8s_fresh
+       WHERE created_at >= '2026-10-15' AND created_at < '2026-12-14' AND sig IN (
+         SELECT o->>'name' FROM docket.decision d JOIN docket.version v ON v.decision_id = d.id AND v.version = 1,
+                jsonb_array_elements(v.spec->'options') o WHERE d.name = 'triage')
+       ORDER BY created_at"                          # #61's rule: filed 15 Oct to 13 Dec, one SIG in scope
+  pg worker --once                                   # their answers are in the recording, from #61's check
+  pg drift triage --by created_at --days 30 || echo "-> alarm (exit status 1)"
+  pg audit triage --draw 20 --from-column sig || echo "-> alarm (exit status 1)"
+else
+  echo "(skipped: fetch the newer issues first, see docs/phase1/fresh-issues.md)"
+fi
 
 step "Done ($MODE)"
 "${COMPOSE[@]}" --profile demo exec -T recorder python -c \

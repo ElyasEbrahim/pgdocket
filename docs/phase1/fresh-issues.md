@@ -35,7 +35,12 @@ That is 261 issues. It ran `pgdocket check` as in #11, one row per request, thro
 
 ```bash
 PYTHONPATH=harness python3 -m jevbench.ghissues --start 2026-10 --end 2026-12 --out data/raw/github_kubernetes_fresh.jsonl
-# load demo.k8s_fresh (issues filed 15 Oct–13 Dec with one in-scope SIG), then, replaying the recorded answers:
+docker compose run --rm bench load-github --input data/raw/github_kubernetes_fresh.jsonl --table demo.k8s_fresh_all
+docker compose exec -T db psql -U postgres -d bench -c "CREATE TABLE demo.k8s_fresh AS
+  SELECT number, created_at, title, body, sig FROM demo.k8s_fresh_all
+  WHERE created_at >= '2026-10-15' AND created_at < '2026-12-14'
+    AND sig IN ('node','api-machinery','scheduling','network','storage','apps','auth','cli','testing','instrumentation')"
+# 261 issues: filed 15 Oct–13 Dec, with exactly one sig/ label, in scope. Then, replaying the recorded answers:
 RECORDER_STORE=results/fresh/recording.jsonl docker compose --profile demo up -d recorder
 docker compose run --rm --entrypoint python bench -m pgdocket check --table demo.k8s_fresh --key number \
   --text title,body --kind choice --question "Which Kubernetes SIG (special interest group) should handle this issue?" \
