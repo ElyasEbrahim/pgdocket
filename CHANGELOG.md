@@ -2,6 +2,17 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-15
+
+### Changed (the walkthrough keeps checking: step A5)
+- **Step A5** runs between the counts and the shadow version, and neither of its two checks calls the model. The recording is unchanged, and the replay stays offline.
+  - **The rows check:** `drift --by created_at --days 30`.
+  - **An audit:** 20 accepted issues, labelled from the SIG column.
+- **Results.**
+  - **Rows:** no shift on 101 issues from the last 30 days against 199 earlier (p = 0.1; an alarm needs p < 0.012).
+  - **Audit:** 17 of 20 right, and no alarm (e = 0.98; an alarm needs 20).
+- **On the board,** the checks card now fills in at A5.
+
 ## 2026-12-14
 
 ### Added (a board to watch a decision, for the demo)

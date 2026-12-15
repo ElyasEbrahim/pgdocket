@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# A walkthrough on real Kubernetes issues: check a decision, run it live, label, get a guarantee and counts, then
-# try a change as a shadow version. Run from the repository root, with Docker.
+# A walkthrough on real Kubernetes issues: check a decision, run it live, label, get a guarantee and counts, keep
+# checking it, then try a change as a shadow version. Run from the repository root, with Docker.
 #
 #   MODE=record examples/demo/walkthrough.sh    # calls Jev once (about $0.05, capped) and keeps every answer
 #   examples/demo/walkthrough.sh                # replays the kept answers: no network, no API key, same results
@@ -61,6 +61,11 @@ sql "SELECT v.auto, count(*) AS issues, round(avg((v.answer = t.sig)::int), 3) A
 
 step "A4. How many issues truly belong to each SIG?"
 pg estimate triage
+
+step "A5. Keep checking, for free: are new issues like the earlier ones, and are the accepted answers still right?"
+pg drift triage --by created_at --days 30 || echo "-> alarm (exit status 1)"     # the last 30 days against before
+pg audit triage --draw 20 --from-column sig || echo "-> alarm (exit status 1)"   # 20 accepted issues; the SIG labels
+                                                                                 # stand in for people labelling blind
 
 step "B1. Change it without surprises: drop the SIG descriptions, as a shadow version"
 pg revise triage --options-file examples/demo/sig-options-plain.json
