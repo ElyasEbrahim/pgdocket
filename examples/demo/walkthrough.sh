@@ -23,7 +23,8 @@ pg()    { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" --en
 bench() { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" bench "$@"; }
 sql()   { "${COMPOSE[@]}" exec -T db psql -U postgres -d pgdocket_demo -c "$1"; }
 value() { "${COMPOSE[@]}" exec -T db psql -U postgres -d pgdocket_demo -tAc "$1"; }
-step()  { printf '\n== %s\n' "$*"; }
+step()  { if [ "${PAUSE:-0}" = 1 ]; then read -r -p "(Enter for the next step) " _ </dev/tty; fi
+          printf '\n== %s\n' "$*"; }                               # PAUSE=1: the presenter sets the pace
 
 step "0. A fresh database with the Kubernetes issues; the recorder in $MODE mode"
 "${COMPOSE[@]}" up -d --wait db

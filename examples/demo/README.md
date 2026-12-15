@@ -17,6 +17,7 @@ It runs on 3,884 kubernetes/kubernetes issues with the SIG labels the maintainer
 ```bash
 MODE=record examples/demo/walkthrough.sh   # asks Jev only what isn't recorded yet, and keeps every answer (capped at $0.25)
 examples/demo/walkthrough.sh               # replays the kept answers: no network, no API key, the same results
+PAUSE=1 examples/demo/walkthrough.sh       # the same, waiting for Enter before each step (a booth, a video)
 ```
 
 **To watch it,** start the board before the walkthrough and open http://localhost:8077:
