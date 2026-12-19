@@ -1,6 +1,6 @@
 # Weighted shares: when a query counts a row many times
 
-*2026-10-31 · issue #26 · lineage: sampling in proportion to size (Hansen & Hurwitz, 1943), sequential Poisson sampling (Ohlsson, 1998), sampling over joins (Chaudhuri, Motwani & Narasayya, 1999), prediction-powered inference (PPI++) · evidence: [results/weight-validation](../../results/weight-validation/report.md)*
+*2026-10-31 · issue #26 · lineage: sampling in proportion to size (Hansen & Hurwitz, 1943), sequential Poisson sampling (Ohlsson, 1998), sampling over joins (Chaudhuri, Motwani & Narasayya, 1999), prediction-powered inference (PPI++); the design, labels drawn in proportion to each row's contribution with a PPI estimate, is Kim's contribution-weighted PPI (2026), tested there in simulation · evidence: [results/weight-validation](../../results/weight-validation/report.md)*
 
 Some queries count a judged row more than once. "Share of complaints about debt collection" may be run over judged texts, each standing for every complaint that carries it. "Share of revenue from tickets marked billing" counts each ticket once per dollar. Either way each row gets a weight: how often a join uses it, or what it sums. The share is Σ w·y / Σ w, and three things change:
 
