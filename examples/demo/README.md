@@ -34,7 +34,7 @@ The answers (jev-1.14.0) are in `results/demo/recording.jsonl`, 5,475 in all: th
 
 | Step | What you see |
 | --- | --- |
-| **A1. Check** 500 labelled issues | Calibration error 0.071 → 0.040. A cut is certified at ≥ 90 % precision. Held out, it auto-accepts 77.6 % of issues (71.2–89.6 %), 94.3 % of them right: fitted on 250 labels and measured on the other 250, over 1,000 splits ([#57](../../docs/phase1/held-out.md)'s method, free). On the 500 labels that chose it (a cut at 0.73), it looked like 90.2 % at 92.5 %. *testing* is flagged: 7 of 11 right. Each SIG's count among 2,550 issues, with its interval: *node* 852 (746–957); *testing* 46 (12–103), by betting |
+| **A1. Check** 500 labelled issues | Calibration error 0.071 → 0.040. A cut is certified at ≥ 90 % precision. Held out, it auto-accepts 77.6 % of issues (71.2–89.6 %), 94.3 % of them right: fitted on 250 labels and measured on the other 250, over 1,000 splits ([#57](../../docs/phase1/held-out.md)'s method, free; #57's 79 % was an earlier check, with jev-1.13). On the 500 labels that chose it (a cut at 0.73), it looked like 90.2 % at 92.5 %. *testing* is flagged: 7 of 11 right. Each SIG's count among 2,550 issues, with its interval: *node* 852 (746–957); *testing* 46 (12–103), by betting |
 | **A2. Live** | 300 issues inserted at 10 a second are answered as they arrive and stored with their version (`docket.v_triage`) |
 | **A3. Labels and a guarantee** | 200 labels: calibration error 0.041 → 0.026, and the `auto` column certified at ≥ 90 % precision. On all 300 live issues, 91.3 % of the auto-routed ones were right |
 | **A4. Counts** | `pgdocket estimate`: each SIG's true count among the 300, with its interval; betting where labels are few |
