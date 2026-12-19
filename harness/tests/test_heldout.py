@@ -1,4 +1,5 @@
 """#57: the held-out study reproduces the check's cut on all 500 labels and measures halves that don't overlap."""
+import json
 import os
 
 import numpy as np
@@ -40,3 +41,20 @@ def test_no_threshold_is_reported_as_uncertified():
     correct = np.zeros(200)                                                  # never right: nothing certifies
     s = heldout.summarise(heldout.split_study(score, correct, None, 0.9, splits=5), 0.9)
     assert s["certified"] == 0 and "share_median" not in s
+
+
+def test_the_demo_check_held_out_in_a_sentence(tmp_path):
+    out = heldout.run(results=os.path.join(ROOT, "results"), out=str(tmp_path), splits=20, checks=("demo/check",),
+                      targets=(0.9,), title="Held-out auto rate")
+    with open(os.path.join(out, "summary.json")) as f:
+        entry = json.load(f)["checks"]["demo/check"]
+    assert entry["targets"]["0.9"]["all_500"]["share"] == 0.902                # step A1's in-sample figure
+    line = heldout.sentence("demo/check", entry, 0.9)
+    assert "accepts 90.2 % (92.5 % right)" in line and "Fitted on 250 labels and measured on the other 250" in line
+    with open(os.path.join(out, "report.md")) as f:
+        assert f.readline() == "# Held-out auto rate\n"
+
+
+def test_a_sentence_says_when_nothing_is_certified():
+    entry = {"n": 200, "targets": {"0.9": {"all_500": None, "held_out": {"splits": 5, "certified": 0.0}}}}
+    assert heldout.sentence("x", entry, 0.9).endswith("no cut is certified in any of 5 splits.")

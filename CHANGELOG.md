@@ -2,6 +2,13 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-19
+
+### Changed (the walkthrough's step A1 shows the held-out share)
+- **Held out, step A1's cut accepts 77.6 % of issues, not 90.2 %.** The check's 90.2 % (92.5 % right) is measured on the 500 labels that chose the cut. Fitted on 250 labels and measured on the other 250, over 1,000 splits, a cut accepts a median 77.6 % (71.2–89.6 %), 94.3 % of them right; precision fell below 90 % in 4.4 % of splits. The walkthrough prints both after the check, and its README now quotes the held-out share.
+- **Not #57's 79.4 %.** #57 studied an earlier check of the same question (jev-1.13, `results/check-k8s-sig`). The walkthrough's check is its own run, with jev-1.14, so it gets its own held-out figure.
+- **`jevbench heldout --check FOLDER --target T --out DIR`** runs #57's split study on any stored check, with no API calls, and prints one sentence per check and target. #57's report is unchanged.
+
 ## 2026-12-15
 
 ### Added (scenario C, recorded: rows that fight back)

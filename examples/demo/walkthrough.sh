@@ -41,6 +41,8 @@ pg check --table demo.k8s_issues --key number --text title,body --kind choice --
   --options-file examples/k8s_sig_options.json --label-column sig --sample 500 \
   --backend "$REC" --model jev-1.14.0 --yes --out results/demo/check
 sed -n '/## Recommendations/,/## Agreement/p' results/demo/check/report.md
+# The share above is measured on the labels that chose the cut. Fitted on half and measured on the other half (#57):
+bench heldout --check demo/check --target 0.9 --out results/demo/heldout
 
 step "A2. Make it a decision. 300 issues arrive, 10 a second, and are answered as they come"
 pg create triage --table demo.k8s_live --key number --text title,body --kind choice --question "$Q" \

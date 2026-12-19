@@ -104,12 +104,13 @@ def summarise(rows, target):
     return s
 
 
-def run(results="results", out="results/heldout", splits=1000, checks=CHECKS):
-    report = {"splits": splits, "alpha": ALPHA, "checks": {}}
+def run(results="results", out="results/heldout", splits=1000, checks=CHECKS, targets=TARGETS,
+        title="Held-out auto rate (#57)"):
+    report = {"title": title, "splits": splits, "alpha": ALPHA, "checks": {}}
     for name in checks:
         score, correct, positives, cfg = load(os.path.join(results, name))
         entry = {"question": cfg.question, "kind": cfg.kind, "n": len(score), "targets": {}}
-        for t in TARGETS:
+        for t in targets:
             full = M.precision_threshold(score, correct, t, ALPHA)["chosen"]
             full_row = (dict(_apply(score, correct, positives, full["threshold"]), threshold=full["threshold"])
                         if full else None)
@@ -128,8 +129,24 @@ def _p(x):
     return "–" if x is None else f"{100 * x:.1f} %"
 
 
+def sentence(name, entry, target):
+    """One target of one check in a sentence, for a terminal (the walkthrough's step A1)."""
+    v = entry["targets"][str(target)]
+    a, h, n = v["all_500"], v["held_out"], entry["n"]
+    head = f"{name}, at ≥ {_p(target)} precision: "
+    head += (f"on the {n} labels that chose the cut, it accepts {_p(a['share'])} ({_p(a['precision'])} right). "
+             if a else f"on all {n} labels, no cut is certified. ")
+    if "share_median" not in h:
+        return head + f"Fitted on {n // 2} labels, no cut is certified in any of {h['splits']:,} splits."
+    some = f" A cut was certified in {_p(h['certified'])} of them." if h["certified"] < 1 else ""
+    return head + (f"Fitted on {n // 2} labels and measured on the other {n - n // 2}, a cut accepts a median "
+                   f"{_p(h['share_median'])} ({100 * h['share_p10']:.1f}–{_p(h['share_p90'])} over {h['splits']:,} "
+                   f"splits), {_p(h['precision_median'])} right; below {_p(target)} in {_p(h['below_target'])} of "
+                   f"splits.{some}")
+
+
 def render(r):
-    lines = ["# Held-out auto rate (#57)", "",
+    lines = [f"# {r.get('title', 'Held-out auto rate (#57)')}", "",
              f"Each check's 500 labelled rows, split at random into halves {r['splits']:,} times. The cut is fitted "
              "on one half with `precision_threshold` (α = 0.05), as `check` and `calibrate` fit it, and measured on "
              "the other. No model calls.", ""]

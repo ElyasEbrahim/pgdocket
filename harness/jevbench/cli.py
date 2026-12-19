@@ -42,7 +42,8 @@
   clusters    guarantees when a table grows by new clusters: vehicles, movies, products (#54, no API calls)
   reviewqueue thresholds from the review queue's labels and audits (#55, no API calls)
   imperfect   guarantees with imperfect labels: a free proxy and a few careful labels (#56, no API calls)
-  heldout     the checks' cuts fitted on half the labels, measured on the other half (#57, no API calls)
+  heldout     the checks' cuts fitted on half the labels, measured on the other half (#57, or any check with
+              --check; no API calls)
   decidejev   Jev on DecideSQL's texts and questions, answers #52 never saw (#58; about $0.35, needs --yes)
   fairreplay  pgdocket and DecideSQL on the held-out decider and on the same labels (#58, no API calls)
   recorder    a /v1/systemone server that records a model's answers once and replays them offline (demos)
@@ -169,6 +170,11 @@ def main(argv=None):
     ip.add_argument("--workers", type=int, help="processes (default: one per CPU)")
     ho = sub.add_parser("heldout")
     ho.add_argument("--splits", type=int, default=1000, help="random half splits per check and target (1,000 in #57)")
+    ho.add_argument("--check", action="append", metavar="FOLDER",
+                    help="a check's folder under results/, e.g. demo/check (repeatable; default: #57's three checks)")
+    ho.add_argument("--target", type=float, action="append",
+                    help="a precision target (repeatable; default 0.95, 0.9, 0.85 and 0.8)")
+    ho.add_argument("--out", help="the report's folder (default results/heldout)")
     dj = sub.add_parser("decidejev")
     dj.add_argument("--data", default="data/raw/decidesql", help="DecideSQL's repository and the two sources (#51)")
     dj.add_argument("--max-usd", type=float, default=3.0, help="stop before spending more (the cap in #58)")
@@ -357,7 +363,17 @@ def main(argv=None):
         print("report:", imperfect.run(args.data, args.draws, args.workers) + "/report.md")
     elif args.cmd == "heldout":
         from . import heldout
-        print("report:", heldout.run(splits=args.splits) + "/report.md")
+        if args.check and not args.out:
+            sys.exit("give --out with --check, so #57's report in results/heldout stays as it is")
+        checks, targets = tuple(args.check or heldout.CHECKS), tuple(args.target or heldout.TARGETS)
+        out = heldout.run(out=args.out or "results/heldout", splits=args.splits, checks=checks, targets=targets,
+                          title="Held-out auto rate (#57)" if not args.check else "Held-out auto rate")
+        with open(out + "/summary.json") as f:
+            summary = json.load(f)
+        for name, entry in summary["checks"].items():
+            for t in targets:
+                print(heldout.sentence(name, entry, t))
+        print("report:", out + "/report.md")
     elif args.cmd == "decidejev":
         if not args.yes:
             sys.exit("decidejev calls TypeSafe's API (about $0.35, capped by --max-usd); re-run with --yes")

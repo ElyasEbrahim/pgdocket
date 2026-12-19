@@ -1,0 +1,41 @@
+{
+  "title": "Held-out auto rate",
+  "splits": 1000,
+  "alpha": 0.05,
+  "checks": {
+    "demo/check": {
+      "question": "Which Kubernetes SIG (special interest group) should handle this issue?",
+      "kind": "choice",
+      "n": 500,
+      "targets": {
+        "0.9": {
+          "all_500": {
+            "share": 0.902,
+            "n": 451,
+            "right": 417,
+            "precision": 0.9246119733924612,
+            "recall": null,
+            "threshold": 0.73
+          },
+          "held_out": {
+            "splits": 1000,
+            "certified": 1.0,
+            "share_median": 0.776,
+            "share_p10": 0.712,
+            "share_p90": 0.896,
+            "precision_median": 0.9430051813471503,
+            "precision_p10": 0.91324200913242,
+            "precision_p90": 0.9725274725274725,
+            "precision_pooled": 0.9396073420892459,
+            "below_target": 0.044,
+            "fit_share_median": 0.764,
+            "fit_precision_median": 0.9433962264150944,
+            "optimism_mean": 0.0031271717048241654,
+            "threshold_median": 0.9279999999999999,
+            "stands": true
+          }
+        }
+      }
+    }
+  }
+}
