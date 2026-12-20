@@ -2,6 +2,13 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-20
+
+### Changed (#18's cells, with the interval pgdocket ships)
+- **On #18's Kubernetes cells, `estimate` holds under random labels.** #18's research harness, a plain normal interval with no floor, covered 41–69 % on *storage*, *scheduling* and *auth* at 50 labels. On the same 500 issues and answers, `estimate` with both floors held 97.9–99.9 % at 50–100 labels and 98.7–100 % at 200–300, mostly by betting, at 1.8–5.2 times #18's width. Read from #52's stored results; no new runs. These are cells the floors were checked on, not fresh ones ([rare answers](docs/phase1/rare-answers.md)).
+- **Why it matters.** A replay of #18's cells measures #18's research interval, not `estimate`. The write-up now says so, and what `estimate` does on the same cells.
+- **README.zh-CN.md** names the model beside the Kubernetes figure (jev-1.13) and gives the demo's held-out 77.6 % (jev-1.14), as README.md has since 19 Dec.
+
 ## 2026-12-19
 
 ### Changed (the walkthrough's step A1 shows the held-out share)
