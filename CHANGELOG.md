@@ -2,6 +2,12 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-20
+
+### Changed (`check` says where its share was measured)
+- **The threshold line separates the guarantee from the share.** It now reads: "Auto-accept answers whose … is ≥ 0.73, with precision ≥ 90.0 % at 95 % confidence. Send the rest to a person. On the labels that chose this cut it covers 90.2 % of rows (observed precision 92.5 %); on rows it wasn't fitted on, expect it to cover fewer." Before, "That covers 90.2 % of rows" read as a promise about new rows. Held out, #57's cut covered a median 79 % where its labels showed 90 %, and the walkthrough's 77.6 % where they showed 90.2 %; the precision guarantee held in both.
+- Reports already stored under `results/` keep the old wording; a new run, the walkthrough's included, prints the new one.
+
 ## 2026-12-19
 
 ### Changed (the walkthrough's step A1 shows the held-out share)

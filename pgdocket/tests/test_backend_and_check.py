@@ -136,6 +136,19 @@ def test_recommendation_when_calibration_does_not_help_yet():
     assert "doesn't improve it yet" in text and "Don't read the raw scores" not in text
 
 
+def test_recommendation_says_the_share_is_measured_on_its_own_labels():
+    """The share a cut covers is measured on the labels that chose it; held out it is smaller (#57)."""
+    from pgdocket.check import recommendations
+    r = {"config": {"kind": "choice"}, "sample": {"labeled_rows": 500}, "stability": None, "batching": None,
+         "analysis": {"ece_raw": 0.04, "ece_calibrated": 0.04, "threshold_on": "raw score",
+                      "threshold": {"chosen": {"threshold": 0.73, "coverage": 0.902, "precision": 0.925},
+                                    "target": 0.9, "alpha": 0.05}}}
+    text = " ".join(recommendations(r))
+    assert "≥ 0.73,** with precision ≥ 90.0 % at 95 % confidence" in text
+    assert "On the labels that chose this cut it covers 90.2 % of rows (observed precision 92.5 %)" in text
+    assert "expect it to cover fewer" in text and "That covers" not in text
+
+
 def test_recommendations_when_no_threshold_reaches_the_target():
     from pgdocket.check import recommendations
     top = {"threshold": 0.74, "accepted": 75, "coverage": 0.15, "precision": 23 / 75, "lower_bound": 0.22}
