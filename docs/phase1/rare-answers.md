@@ -206,6 +206,33 @@ All five candidates passed. The cell #51 found held in 95.0 % with the floor, ag
 - **On the Kubernetes and CFPB answers:** betting rose from 60 % to 67 % of draws, and intervals were 4 % wider (at most 1.9 times).
 - **`estimate --by`:** #30's rounds by region and by year, which draw labels until every group is within ± 5 or ± 3 points, took 2.8 % more labels in all, −2 % to +8 % per query. The exception was mortgage by region at ± 3: +31 % with Jev and +15 % with Laya. Every group reached its target in every run, and 97.2–100 % of groups' intervals held, against 97.0–100 % before.
 
+## #18's cells, with the interval pgdocket ships
+
+#18 (October) tested labelling where the model is unsure, on the 500 Kubernetes issues of `results/check-k8s-sig` (jev-1.13). Its harness used a plain normal interval with no floor, and it under-covered even with labels drawn at random: *scheduling* 64–91 %, *storage* 41–85 %, *auth* 69–91 % at 50–150 labels. The design was not adopted, and the product never used that interval, so a replay of #18's cells measures #18's research harness, not `estimate`.
+
+The same 500 issues, the same answers and the same true counts are cells of #52's third set, with labels drawn at random and the interval `estimate` gives today (both floors, betting below them; 2,000 draws per cell, [results](../../results/disagree-floor/results.json)):
+
+| answer (true count) | labels | #18's plain interval, random labels | `estimate`, both floors | draws on betting | half-width, rows |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| node (167) | 50 | 90.3 % | 98.2 % | 90 % | ± 67 |
+| node (167) | 100 | 92.3 % | 99.2 % | 43 % | ± 35 |
+| api-machinery (114) | 50 | 90.5 % | 97.9 % | 94 % | ± 63 |
+| api-machinery (114) | 100 | 94.6 % | 98.4 % | 47 % | ± 33 |
+| scheduling (64) | 50 | 64.4 % | 99.0 % | 100 % | ± 54 |
+| scheduling (64) | 100 | 85.5 % | 98.9 % | 96 % | ± 35 |
+| storage (34) | 50 | 41.1 % | 99.8 % | 100 % | ± 43 |
+| storage (34) | 100 | 66.9 % | 99.0 % | 100 % | ± 29 |
+| auth (17) | 50 | 68.8 % | 99.8 % | 100 % | ± 35 |
+| auth (17) | 100 | 87.2 % | 99.9 % | 100 % | ± 24 |
+
+At 200 and 300 labels, `estimate` held 98.7–100 % in all ten cells. #18 also ran 150 labels, which #52's set doesn't.
+
+**What this shows, and what it doesn't.**
+- **The interval pgdocket ships holds on #18's cells under random labels.** It does so by betting: where #18's interval failed, nearly every draw falls below a floor, and the interval is 1.8–5.2 times as wide as #18's (widest on *storage*).
+- **The draws differ.** #18 labelled each row independently with probability n / 500; #52 draws exactly n rows without replacement. Both are random labels on the same rows.
+- **Not fresh evidence.** These cells belong to the set the floors were checked on (#30, #52). They answer what `estimate` reports on these data, not how it does on data it hasn't seen; #58's held-out cells do that.
+- **Uncertainty-guided labels are not covered.** `estimate`'s guarantee assumes labels drawn at random, and pgdocket doesn't offer the other design.
+
 ## How this relates to other work
 
 - **Betting confidence intervals** (Waudby-Smith & Ramdas, 2024) estimate the mean of a bounded variable at any sample size. pgdocket uses their hedged capital process for sampling without replacement, with their predictable plug-in bets for confidence sequences, at most ¾ of the largest safe bet. Their aGRAPA bets, which the audits use (#23), gave intervals up to 63 % wider here.
