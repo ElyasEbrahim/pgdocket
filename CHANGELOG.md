@@ -4,6 +4,10 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-20
 
+### Changed (`check` says where its share was measured)
+- **The threshold line separates the guarantee from the share.** It now reads: "Auto-accept answers whose … is ≥ 0.73, with precision ≥ 90.0 % at 95 % confidence. Send the rest to a person. On the labels that chose this cut it covers 90.2 % of rows (observed precision 92.5 %); on rows it wasn't fitted on, expect it to cover fewer." Before, "That covers 90.2 % of rows" read as a promise about new rows. Held out, #57's cut covered a median 79 % where its labels showed 90 %, and the walkthrough's 77.6 % where they showed 90.2 %; the precision guarantee held in both.
+- Reports already stored under `results/` keep the old wording; a new run, the walkthrough's included, prints the new one.
+
 ### Changed (#18's cells, with the interval pgdocket ships)
 - **On #18's Kubernetes cells, `estimate` holds under random labels.** #18's research harness, a plain normal interval with no floor, covered 41–69 % on *storage*, *scheduling* and *auth* at 50 labels. On the same 500 issues and answers, `estimate` with both floors held 97.9–99.9 % at 50–100 labels and 98.7–100 % at 200–300, mostly by betting, at 1.8–5.2 times #18's width. Read from #52's stored results; no new runs. These are cells the floors were checked on, not fresh ones ([rare answers](docs/phase1/rare-answers.md)).
 - **Why it matters.** A replay of #18's cells measures #18's research interval, not `estimate`. The write-up now says so, and what `estimate` does on the same cells.

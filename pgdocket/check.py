@@ -474,9 +474,10 @@ def recommendations(r):
         score = (("model's top probability" if cfg["kind"] == "choice" else "model's yes-probability")
                  if a.get("threshold_on") == "raw score" else
                  ("calibrated confidence" if cfg["kind"] == "choice" else "calibrated probability"))
-        out.append(f"**Auto-accept answers whose {score} is ≥ {c['threshold']:.2f}.** That covers {_pct(c['coverage'])} of rows{extra}, with precision "
-                   f"≥ {_pct(th['target'])} at {100 * (1 - th['alpha']):.0f} % confidence (observed {_pct(c['precision'])}). "
-                   "Send the rest to a person.")
+        out.append(f"**Auto-accept answers whose {score} is ≥ {c['threshold']:.2f},** with precision ≥ {_pct(th['target'])} "
+                   f"at {100 * (1 - th['alpha']):.0f} % confidence. Send the rest to a person. On the labels that chose this "
+                   f"cut it covers {_pct(c['coverage'])} of rows{extra} (observed precision {_pct(c['precision'])}); on rows "
+                   "it wasn't fitted on, expect it to cover fewer.")
     else:
         best = next((l for l in a.get("ladder", []) if l["coverage"] > 0), None)
         caught = f", catching {_pct(best['recall'])} of the real yeses" if best and "recall" in best else ""
