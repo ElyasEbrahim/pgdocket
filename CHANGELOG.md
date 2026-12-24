@@ -2,6 +2,11 @@
 
 Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repository.
 
+## 2026-12-24
+
+### Changed (PostgreSQL 19)
+- **CI now runs the ledger tests on PostgreSQL 19** (19.0, released 19 November) as well as 14–18, as a non-superuser. All 47 passed on 19, as on 18. The READMEs now say 14–19. 14 stays in the list: it is past end of life (12 November) but still widely run.
+
 ## 2026-12-20
 
 ### Changed (`check` says where its share was measured)

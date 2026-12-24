@@ -37,7 +37,7 @@ Status as of 2026-10-17: harness built and validated; real Jev run done; the tec
 - [x] Backend adapters: Jev and any `/v1/systemone` server (mock, simulator)
 - [x] `create_decision`, `backfill`, `docket.v_<name>` views with a `pending` state
 - [x] Calibration in the database (labels from a column or CSV; parametric calibrator; guaranteed threshold)
-- [x] CI: PostgreSQL 14–18 as a non-superuser
+- [x] CI: PostgreSQL 14–19 as a non-superuser (19 added 24 Dec)
 - [ ] Smoke test on a real Supabase / Neon project (needs an account)
 
 **Exit:** a 100k-row table judged once and read in milliseconds; works unchanged on Supabase. *Met for the first part (0.14 ms reads at 100,000 rows); Supabase itself not yet tested, though CI runs with the same no-superuser permissions.*
