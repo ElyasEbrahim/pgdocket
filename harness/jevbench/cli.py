@@ -184,11 +184,14 @@ def main(argv=None):
     fr.add_argument("--draws", type=int, default=500, help="draws per cell (500 in issue #58)")
     fr.add_argument("--workers", type=int, help="processes (default: one per CPU)")
     rc = sub.add_parser("recorder")
-    rc.add_argument("--mode", choices=("record", "replay"), default="replay",
-                    help="record: forward what isn't recorded yet and keep the answer; replay: recorded answers only")
+    rc.add_argument("--mode", choices=("record", "replay", "estimate"), default="replay",
+                    help="record: forward what isn't recorded yet and keep the answer; replay: recorded answers only; "
+                         "estimate: call nothing, count what record would forward, answering with --stand-in's answers")
     rc.add_argument("--store", default="results/demo/recording.jsonl", help="recorded answers (keys and answers, no text)")
     rc.add_argument("--port", type=int, default=8090)
-    rc.add_argument("--max-usd", type=float, default=0.25, help="stop recording past this spend")
+    rc.add_argument("--max-usd", type=float, default=0.25, help="never spend past this, input and output tokens counted")
+    rc.add_argument("--record-models", default="", help="comma-separated: the only models record mode may call")
+    rc.add_argument("--stand-in", default="", help="estimate mode: the recorded model whose answers stand in")
     sub.add_parser("groupvalidate")
     sub.add_parser("weightvalidate")
     sub.add_parser("multivalidate")
@@ -386,7 +389,9 @@ def main(argv=None):
         import os
         from . import recorder
         os.makedirs(os.path.dirname(args.store) or ".", exist_ok=True)
-        recorder.serve(args.store, args.mode, args.port, max_usd=args.max_usd)
+        recorder.serve(args.store, args.mode, args.port, max_usd=args.max_usd,
+                       record_models=[m.strip() for m in args.record_models.split(",") if m.strip()] or None,
+                       stand_in=args.stand_in or None)
     elif args.cmd == "groupvalidate":
         from . import groupvalidate
         print("report:", groupvalidate.run() + "/report.md")

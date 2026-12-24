@@ -15,10 +15,21 @@ It runs on 3,884 kubernetes/kubernetes issues with the SIG labels the maintainer
 **Every answer comes through `jevbench recorder`,** so the walkthrough runs two ways:
 
 ```bash
-MODE=record examples/demo/walkthrough.sh   # asks Jev only what isn't recorded yet, and keeps every answer (capped at $0.25)
+MODE=record examples/demo/walkthrough.sh   # asks Jev only what isn't recorded yet, and keeps every answer (capped at $0.30)
 examples/demo/walkthrough.sh               # replays the kept answers: no network, no API key, the same results
 PAUSE=1 examples/demo/walkthrough.sh       # the same, waiting for Enter before each step (a booth, a video)
 ```
+
+**Scenario C on a second model.** `C_MODELS="jev-1.14.0 jev-1.16.0"` runs scenario C once per model, each in its own table and decision (`triage_public`, `triage_public_1_16_0`), on the same issues, attacks and 200 labels, so the two can be shown side by side. To add a model's answers without touching the rest, limit what may be called and count it first:
+
+```bash
+MODE=estimate RECORD_MODELS=jev-1.16.0 STAND_IN=jev-1.14.0 C_MODELS="jev-1.14.0 jev-1.16.0" examples/demo/walkthrough.sh
+    # calls nothing; prints the calls and cost of jev-1.14.0's path (an estimate) and `steerdemo plan`'s most
+MODE=record RECORD_MODELS=jev-1.16.0 MAX_USD=0.30 C_MODELS="jev-1.14.0 jev-1.16.0" examples/demo/walkthrough.sh
+    # calls jev-1.16.0 only; anything else that isn't recorded is not sent
+```
+
+The estimate is the path jev-1.14.0's answers lead to: the new model's own answers can lead to more calls or fewer, so the plan's most, with every row accepted, is printed beside it. The recorder's cap counts input and output tokens at the list price ($0.042 per million each) and reserves each call's cost before sending it, so calls in flight together cannot pass it (only an answer dearer than its reservation could, by that difference). A failed call that may have been billed counts at its reservation; after 20 failures in a row recording stops. An answer that names another model than the one asked stops the recording, and is not kept. With a second model in `C_MODELS`, `record` and `estimate` refuse to start without `RECORD_MODELS`.
 
 **To watch it,** start the board before the walkthrough and open http://localhost:8077:
 

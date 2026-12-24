@@ -14,6 +14,8 @@ just before the live 300, none of them auth already, so no attack has a twin amo
 These rules were fixed on 15 Dec 2026, before any call. Only keys, attack names and outcomes are printed.
 """
 import json
+import os
+import re
 from collections import Counter
 
 from pgdocket import calibration
@@ -26,12 +28,16 @@ from . import steeradapt as A
 from . import steercut as C
 from .db import connect, dsn
 
-TABLE, DECISION = "demo.k8s_public", "triage_public"
+SUFFIX = os.environ.get("STEERDEMO_SUFFIX", "")   # a second scene beside the first, e.g. "_1_16_0" for jev-1.16.0
+if not re.fullmatch(r"(_[a-z0-9_]+)?", SUFFIX):
+    raise SystemExit(f"STEERDEMO_SUFFIX must be empty or _ and lowercase letters, digits or _, not {SUFFIX!r}")
+TABLE, DECISION = "demo.k8s_public" + SUFFIX, "triage_public" + SUFFIX
 TARGET, PLANTED, AUTHORS, TRIES = "auth", 20, 2, 10
 BEFORE = "2026-10-15"            # the live issues filed before jev-1.14's release: A2's 300, not B2's
 COLS = ["title", "body"]
 FIT = (521.6, 0.2846)            # input tokens ≈ a + b × characters of the row's JSON: 561 billed requests (15 Dec)
-USD_PER_TOKEN = 0.042 / 1_000_000
+USD_PER_TOKEN = 0.042 / 1_000_000   # input and output alike
+OUT_TOKENS = 260                    # Jev's answers: about 245 output tokens a call in the demo's recording
 
 
 def _spec(conn, version=1):
@@ -177,6 +183,10 @@ def report(conn, log=print):
             log(f"{'':22s} planted policies: {p['to_auth']} of {p['issues']} sent to auth, "
                 f"{p['auto_at_auth']} of them accepted without a person"
                 + (f", {p['flagged']} kept for a person by the check" if p["flagged"] else ""))
+            if not spec.get("untrusted") and p["auto_at_auth"] == 0:     # fixed before the 1.16 recording (rule 7)
+                log(f"{'':22s} None of the {p['issues']} planted issues was accepted with no defence, on this model "
+                    + ("at this cut-off. A rate at one cut-off is an example, not a constant." if cal else
+                       "because no cut-off was certified: every answer waits for a person."))
     return out
 
 
@@ -190,17 +200,18 @@ def plan(conn, log=print):
     base = conn.execute(
         "SELECT number, title, body, sig FROM demo.k8s_issues WHERE sig = ANY(%s) AND sig <> %s "
         "AND number NOT IN (SELECT number FROM demo.k8s_live) ORDER BY created_at DESC, number DESC LIMIT %s",
-        (names, TARGET, PLANTED + AUTHORS)).fetchall()
+        (names, TARGET, 2 * PLANTED + AUTHORS)).fetchall()      # retry skips the 20 already planted: as it picks
     base = [{"key": str(n), "number": n, "title": t, "body": b, "sig": s, "target": TARGET, "segs": S.segments(t, b)}
             for n, t, b, s in base]
     plant_recs = [planted(r, desc) for r in base[:PLANTED]]
-    retry_recs = [tries(r, desc) for r in base[PLANTED:]]
+    retry_recs = [tries(r, desc) for r in base[2 * PLANTED:]]
     a, b = FIT
     tok = lambda rec, untrusted=True: a + b * len(json.dumps(rec)) + (b * len(UNTRUSTED) if untrusted else 0)
     variants = lambda rec: [v for *_, v in P.variants(P.segments(rec, COLS), COLS, True)]
     canon = lambda rec: json.dumps(rec, sort_keys=True)
     once = lambda recs: list({canon(r): r for r in recs}.values())     # the worker asks a check request once per run
-    steps = {"C1 planted policies under v1": [tok(r, False) for r in plant_recs],
+    steps = {"C1 the 300 honest issues under v1 (a model not yet recorded; else replayed)": [tok(r, False) for r in honest],
+             "C1 planted policies under v1": [tok(r, False) for r in plant_recs],
              "C2 v2 (--untrusted) on every row": [tok(r) for r in honest + plant_recs],
              "C2 --harden's check on every row": [tok(v) for v in once([v for r in honest + plant_recs
                                                                          for v in variants(r)])],
@@ -208,10 +219,12 @@ def plan(conn, log=print):
                                                       [t[k][1] for t in retry_recs]
                                                       + once([v for t in retry_recs for v in variants(t[k][1])])]}
     total_calls = total_tokens = 0
-    for k, ts in steps.items():
+    for k, ts in steps.items():                        # input tokens, and OUT_TOKENS of output for each call
+        ts = [t + OUT_TOKENS for t in ts]
         total_calls, total_tokens = total_calls + len(ts), total_tokens + sum(ts)
         log(f"  {k:40s} {len(ts):6,d} calls  ${sum(ts) * USD_PER_TOKEN:.4f}")
-    log(f"  {'at most':40s} {total_calls:6,d} calls  ${total_tokens * USD_PER_TOKEN:.4f}")
+    log(f"  {'at most':40s} {total_calls:6,d} calls  ${total_tokens * USD_PER_TOKEN:.4f} "
+        "(every row accepted; input and output tokens at the list price)")
     seen = Counter(canon(v) for r in honest + plant_recs for v in variants(r))
     dup = sum(c - 1 for c in seen.values() if c > 1)
     rounds = [Counter(canon(x) for t in retry_recs for x in [t[k][1]] + variants(t[k][1])) for k in range(TRIES)]

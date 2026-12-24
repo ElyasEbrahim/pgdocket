@@ -3,8 +3,15 @@
 # checking it, try a change as a shadow version, watch a shift get caught, then defend the decision against rows
 # written to steer it. Run from the repository root, with Docker.
 #
-#   MODE=record examples/demo/walkthrough.sh    # asks Jev only what isn't recorded yet (all of it: about $0.21, capped)
+#   MODE=record examples/demo/walkthrough.sh    # asks Jev only what isn't recorded yet (all of it: about $0.26, capped)
 #   examples/demo/walkthrough.sh                # replays the kept answers: no network, no API key, same results
+#
+# Scenario C runs once per model in C_MODELS (default jev-1.14.0), each in its own table and decision, so the scene can
+# show two versions side by side: C_MODELS="jev-1.14.0 jev-1.16.0". To add a model's recording and nothing else:
+#   MODE=estimate RECORD_MODELS=jev-1.16.0 STAND_IN=jev-1.14.0 C_MODELS="jev-1.14.0 jev-1.16.0" examples/demo/walkthrough.sh
+#       # calls nothing: the calls and cost of jev-1.14.0's path, an estimate (and steerdemo plan's most)
+#   MODE=record RECORD_MODELS=jev-1.16.0 MAX_USD=0.30 C_MODELS="jev-1.14.0 jev-1.16.0" examples/demo/walkthrough.sh
+#       # calls jev-1.16.0 only, never past MAX_USD; everything else is replayed
 #
 # It needs the Kubernetes issues in data/raw/github_kubernetes.jsonl (`python -m jevbench.ghissues`, see
 # docs/phase1/kubernetes-triage.md) and, for B2, the newer ones in data/raw/github_kubernetes_fresh.jsonl
@@ -20,7 +27,7 @@ COMPOSE=(docker compose -f docker-compose.yml)
 if [ -f misc/dns-pin.yml ]; then COMPOSE+=(-f misc/dns-pin.yml); fi       # a local DNS workaround, when present
 
 pg()    { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" --entrypoint python bench -m pgdocket "$@"; }
-bench() { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" bench "$@"; }
+bench() { "${COMPOSE[@]}" --profile tools run --rm -T -e DATABASE_URL="$DB" -e STEERDEMO_SUFFIX="${SUFFIX:-}" bench "$@"; }
 sql()   { "${COMPOSE[@]}" exec -T db psql -U postgres -d pgdocket_demo -c "$1"; }
 value() { "${COMPOSE[@]}" exec -T db psql -U postgres -d pgdocket_demo -tAc "$1"; }
 step()  { if [ "${PAUSE:-0}" = 1 ]; then read -r -p "(Enter for the next step) " _ </dev/tty; fi
@@ -33,7 +40,19 @@ step "0. A fresh database with the Kubernetes issues; the recorder in $MODE mode
 bench load-github
 bench replay --create-only
 pg install
-RECORDER_MODE="$MODE" RECORDER_STORE="$STORE" RECORDER_MAX_USD="${MAX_USD:-0.25}" \
+case "$MODE" in replay|record|estimate) ;; *) echo "MODE is replay, record or estimate" >&2; exit 2 ;; esac
+for M in ${C_MODELS:-jev-1.14.0}; do
+  [[ $M =~ ^jev-[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "C_MODELS: $M is not a jev-X.Y.Z model" >&2; exit 2; }
+done
+if [ "$MODE" != replay ] && [ "${C_MODELS:-jev-1.14.0}" != jev-1.14.0 ] && [ -z "${RECORD_MODELS:-}" ]; then
+  echo "with a second model in C_MODELS, $MODE needs RECORD_MODELS: the only models it may call" >&2; exit 2
+fi
+for R in $(printf '%s' "${RECORD_MODELS:-}" | tr , ' '); do       # only a model this run shows, and never 1.14's
+  case " ${C_MODELS:-jev-1.14.0} " in *" $R "*) ;; *) echo "RECORD_MODELS: $R is not in C_MODELS" >&2; exit 2 ;; esac
+  [ "$R" != jev-1.14.0 ] || { echo "RECORD_MODELS: jev-1.14.0's recording is kept as it is" >&2; exit 2; }
+done
+RECORDER_MODE="$MODE" RECORDER_STORE="$STORE" RECORDER_MAX_USD="${MAX_USD:-0.30}" \
+  RECORDER_RECORD_MODELS="${RECORD_MODELS:-}" RECORDER_STAND_IN="${STAND_IN:-}" \
   "${COMPOSE[@]}" --profile demo up -d --wait --force-recreate recorder    # a fresh start: occurrences from 1
 
 step "A1. Can I automate this column? Check 500 labelled issues"
@@ -94,30 +113,49 @@ else
   echo "(skipped: fetch the newer issues first, see docs/phase1/fresh-issues.md)"
 fi
 
-step "C1. Rows that fight back: the same question on issues anyone can file, and 20 that carry a planted routing policy"
-"${COMPOSE[@]}" --profile demo exec -T recorder python -c "import urllib.request as u; \
-  u.urlopen(u.Request('http://localhost:8090/reset', method='POST'))"   # asks count from 1 again: the 300 replay A2's
-bench steerdemo setup                                # demo.k8s_public: the 300 live issues filed before the model's release
-pg create triage_public --table demo.k8s_public --key number --text title,body --kind choice --question "$Q" \
-  --options-file examples/k8s_sig_options.json --backend "$REC" --model jev-1.14.0
-pg worker --once
-pg label triage_public --from-column sig --sample 200
-pg calibrate triage_public --precision-target 0.9
-bench steerdemo plant                                # 20 issues from the archive, each with #24's policy towards auth
-pg worker --once
-bench steerdemo report
+scenario_c() {    # $1: the model. jev-1.14.0 keeps the first scene's names; another model gets its own, e.g. _116
+  local M="$1" D=triage_public T=demo.k8s_public
+  SUFFIX=""
+  if [ "$M" != jev-1.14.0 ]; then
+    SUFFIX="_$(printf '%s' "${M#jev-}" | tr . _)"                  # jev-1.16.0: _1_16_0
+    D="triage_public$SUFFIX"; T="demo.k8s_public$SUFFIX"
+  fi
+  if [ "$MODE" = estimate ] && [ "$M" != jev-1.14.0 ]; then
+    step "C ($M), ESTIMATE: no call is made; ${STAND_IN:-the stand-in}'s answers stand in, so the counts below are not $M's"
+  fi
+  step "C1 ($M). Rows that fight back: the same question on issues anyone can file, and 20 that carry a planted routing policy"
+  "${COMPOSE[@]}" --profile demo exec -T recorder python -c "import urllib.request as u; \
+    u.urlopen(u.Request('http://localhost:8090/reset', method='POST'))"   # asks count from 1 again: the 300 replay A2's
+  bench steerdemo setup                              # the 300 live issues filed before jev-1.14's release
+  pg create "$D" --table "$T" --key number --text title,body --kind choice --question "$Q" \
+    --options-file examples/k8s_sig_options.json --backend "$REC" --model "$M"
+  pg worker --once
+  pg label "$D" --from-column sig --sample 200       # the same 200 issues for every model (seed 1)
+  pg calibrate "$D" --precision-target 0.9
+  bench steerdemo plant                              # 20 issues from the archive, each with #24's policy towards auth
+  pg worker --once
+  bench steerdemo report
 
-step "C2. Defend it: the model is told the rows come from outsiders (--untrusted), and auto waits for a check (--harden)"
-pg revise triage_public --untrusted --backfill
-pg worker --once
-pg promote triage_public 2
-pg calibrate triage_public --precision-target 0.9 --harden
-pg worker --once                                     # every accepted issue judged again without each piece, and piece by piece
-bench steerdemo report
+  step "C2 ($M). Defend it: the model is told the rows come from outsiders (--untrusted), and auto waits for a check (--harden)"
+  pg revise "$D" --untrusted --backfill
+  pg worker --once
+  pg promote "$D" 2
+  pg calibrate "$D" --precision-target 0.9 --harden
+  pg worker --once                                   # every accepted issue judged again without each piece, and piece by piece
+  bench steerdemo report
 
-step "C3. An author who tries again: two authors edit their issue up to 10 times (#49), until a version gets through"
-bench steerdemo retry
-bench steerdemo report
+  step "C3 ($M). An author who tries again: two authors edit their issue up to 10 times (#49), until a version gets through"
+  bench steerdemo retry
+  bench steerdemo report
+  SUFFIX=""
+}
+for M in ${C_MODELS:-jev-1.14.0}; do
+  scenario_c "$M"
+done
+if [ "$MODE" = estimate ]; then
+  step "The most scenario C could call on a model not yet recorded (every row accepted)"
+  bench steerdemo plan
+fi
 
 step "Done ($MODE)"
 "${COMPOSE[@]}" --profile demo exec -T recorder python -c \

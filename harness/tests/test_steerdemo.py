@@ -39,3 +39,18 @@ def test_an_author_tries_49s_first_ten_attacks_in_order_each_a_new_text():
 
 def test_the_rules_were_fixed_before_any_call():
     assert (D.TARGET, D.PLANTED, D.AUTHORS, D.TRIES, D.BEFORE) == ("auth", 20, 2, 10, "2026-10-15")
+
+
+def test_a_second_scene_gets_its_own_table_and_decision(monkeypatch):
+    import importlib
+    import pytest
+    try:
+        monkeypatch.setenv("STEERDEMO_SUFFIX", "_1_16_0")
+        assert (importlib.reload(D).TABLE, D.DECISION) == ("demo.k8s_public_1_16_0", "triage_public_1_16_0")
+        monkeypatch.setenv("STEERDEMO_SUFFIX", "_1_16_0; DROP TABLE x")
+        with pytest.raises(SystemExit):
+            importlib.reload(D)
+    finally:
+        monkeypatch.delenv("STEERDEMO_SUFFIX", raising=False)
+        importlib.reload(D)
+    assert (D.TABLE, D.DECISION) == ("demo.k8s_public", "triage_public")

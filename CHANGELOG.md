@@ -4,6 +4,11 @@ Notable changes, newest first. Dates are UTC; `#n` refers to issues in this repo
 
 ## 2026-12-24
 
+### Added (the demo's scenario C on a second model)
+- **`C_MODELS`** runs scenario C once per model, each in its own table and decision, on the same issues, attacks and labels (`STEERDEMO_SUFFIX` names the second scene's).
+- **The recorder** can be limited to the models a recording may call (`--record-models`), and has an `estimate` mode that calls nothing: it answers with another recorded model's answers and counts the calls and cost a recording would make.
+- **Its cap now holds:** input and output tokens are counted (input only before), each call reserves its cost before it is sent, a failed call is counted at its reservation, and an answer naming another model than the one asked stops the recording.
+
 ### Changed (PostgreSQL 19)
 - **CI now runs the ledger tests on PostgreSQL 19** (19.0, released 19 November) as well as 14–18, as a non-superuser. All 47 passed on 19, as on 18. The READMEs now say 14–19. 14 stays in the list: it is past end of life (12 November) but still widely run.
 
